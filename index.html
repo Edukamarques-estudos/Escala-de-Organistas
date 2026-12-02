@@ -101,35 +101,51 @@
       font-weight: 600;
     }
 
-    /* Cabeçalho Oficial */
+    /* Cabeçalho: Nome à Esquerda, Logo à Direita */
     header {
       background: var(--bg-card);
       border: 1px solid var(--border-color);
       border-radius: 12px;
-      padding: 16px 12px;
+      padding: 14px 18px;
       margin-bottom: 14px;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .header-title-box {
+      text-align: left;
+      flex: 1;
+    }
+
+    header h1 {
+      font-size: 1.38rem;
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--text-main);
+    }
+
+    .header-subtitle {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 2px;
     }
 
     .logo-box {
       display: flex;
-      justify-content: center;
+      justify-content: flex-end;
       align-items: center;
-      margin-bottom: 10px;
+      flex-shrink: 0;
     }
 
     .ccb-logo-svg {
-      width: 230px;
-      max-width: 85%;
+      width: 175px;
+      max-width: 38vw;
       height: auto;
       display: block;
-    }
-
-    h1 {
-      font-size: 1.38rem;
-      font-weight: 700;
-      line-height: 1.3;
-      color: var(--text-main);
     }
 
     /* Abas */
@@ -319,28 +335,50 @@
       padding: 10px;
     }
 
+    /* Cabeçalho do Print: Título à Esquerda, Logo à Direita */
     .print-header {
       display: none;
-      text-align: center;
-      margin-bottom: 14px;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--border-color);
     }
 
-    .print-header .ccb-logo-svg {
-      width: 190px;
-      margin: 0 auto 8px auto;
+    .print-header-left {
+      text-align: left;
+      flex: 1;
     }
 
-    .print-header h3 {
-      font-size: 1.15rem;
+    .print-header-left h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
       color: var(--text-main);
-      line-height: 1.3;
+      line-height: 1.2;
+    }
+
+    .print-header-left .print-local {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
     }
 
     .print-subtitle {
-      font-size: 0.92rem;
-      color: var(--text-muted);
-      margin-top: 2px;
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 0.82rem;
+      color: #ffffff;
+      background: var(--primary);
+      padding: 2px 8px;
+      border-radius: 4px;
       font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .print-header-right .ccb-logo-svg {
+      width: 125px;
+      max-width: none;
     }
 
     table {
@@ -514,6 +552,10 @@
       min-width: 175px;
     }
 
+    .print-cell-text {
+      display: none;
+    }
+
     /* Botões + e - na tabela */
     .row-actions-group {
       display: inline-flex;
@@ -626,25 +668,68 @@
       margin-right: 6px;
     }
 
-    /* Modo de Captura do Print */
+    /* ============================================================
+       MODO DE CAPTURA DO PRINT OTIMIZADO PARA TELA DE CELULAR
+       ============================================================ */
+    #area-print.printing-mode {
+      width: 440px !important;
+      max-width: none !important;
+      padding: 12px !important;
+      margin: 0 !important;
+      border-radius: 0 !important;
+    }
+
+    .printing-mode .table-wrapper {
+      overflow: visible !important;
+      width: 100% !important;
+    }
+
     .printing-mode .no-print,
-    .printing-mode .th-filter-badge {
+    .printing-mode .th-filter-badge,
+    .printing-mode td select {
       display: none !important;
     }
-    .printing-mode .print-header {
-      display: block !important;
+
+    .printing-mode .print-cell-text {
+      display: inline !important;
     }
+
+    .printing-mode .print-header {
+      display: flex !important;
+    }
+
     .printing-mode.hide-empty-rows tr.empty-row {
       display: none !important;
     }
-    .printing-mode select {
-      border: none !important;
-      background: transparent !important;
-      appearance: none;
-      -webkit-appearance: none;
-      padding: 0 !important;
-      font-weight: 500;
+
+    .printing-mode table {
+      width: 100% !important;
+      table-layout: auto !important;
+      font-size: 11.5px !important;
+    }
+
+    .printing-mode th {
+      font-size: 10px !important;
+      padding: 5px 5px !important;
+      white-space: nowrap !important;
+    }
+
+    .printing-mode td {
+      padding: 5px 5px !important;
+      line-height: 1.25 !important;
       color: var(--text-main) !important;
+      font-weight: 500 !important;
+    }
+
+    .printing-mode td:nth-child(1),
+    .printing-mode td:nth-child(2) {
+      white-space: nowrap !important;
+      font-weight: 700 !important;
+    }
+
+    .printing-mode td:nth-child(4),
+    .printing-mode td:nth-child(5) {
+      font-weight: 600 !important;
     }
   </style>
 </head>
@@ -657,8 +742,13 @@
       <button class="btn-theme" onclick="toggleTheme()" id="themeBtn">🌙 Tema Escuro</button>
     </div>
 
-    <!-- Cabeçalho com Logo e Título -->
+    <!-- Cabeçalho: Nome à Esquerda e Logo Oficial CCB à Direita -->
     <header>
+      <div class="header-title-box">
+        <h1>Rodízio de Organistas</h1>
+        <div class="header-subtitle">Jd. Souza Ramos</div>
+      </div>
+
       <div class="logo-box" id="headerLogoContainer">
         <svg class="ccb-logo-svg" viewBox="0 0 500 250" xmlns="http://www.w3.org/2000/svg">
           <rect x="0" y="0" width="500" height="250" fill="var(--logo-fill-bg)"/>
@@ -676,7 +766,6 @@
           <text x="250" y="178" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="33" letter-spacing="1" fill="var(--logo-stroke)">BRASIL</text>
         </svg>
       </div>
-      <h1>Rodízio de Organistas<br>Jd. Souza Ramos</h1>
     </header>
 
     <!-- 3 Abas Principais -->
@@ -719,19 +808,22 @@
       <!-- Opção de ocultar dias em branco + Botão Print -->
       <div class="print-bar">
         <label class="checkbox-label">
-          <input type="checkbox" id="ocultarVaziosPrint" />
+          <input type="checkbox" id="ocultarVaziosPrint" checked />
           Ocultar dias em branco no print
         </label>
 
         <button class="btn-whatsapp" onclick="gerarPrintWhatsApp()">📲 Preparar Print / WhatsApp</button>
       </div>
 
-      <!-- Área da Planilha (Capturada no Print) -->
+      <!-- Área da Planilha (Capturada no Print otimizado para celular) -->
       <div id="area-print">
         <div class="print-header" id="printHeader">
-          <div id="printLogoClone"></div>
-          <h3>Rodízio de Organistas - Jd. Souza Ramos</h3>
-          <div class="print-subtitle" id="printMesTitulo"></div>
+          <div class="print-header-left">
+            <h3>Rodízio de Organistas</h3>
+            <div class="print-local">Jd. Souza Ramos</div>
+            <div class="print-subtitle" id="printMesTitulo"></div>
+          </div>
+          <div class="print-header-right" id="printLogoClone"></div>
         </div>
 
         <div class="table-wrapper">
@@ -745,8 +837,8 @@
                   </div>
                 </th>
                 <th>
-                  <div class="th-excel-box" id="boxFiltroDia" onclick="abrirPopoverFiltro('dia', this, event)" title="Filtrar DIA DA SEMANA (vários itens)">
-                    <span class="th-excel-title">DIA DA SEMANA</span>
+                  <div class="th-excel-box" id="boxFiltroDia" onclick="abrirPopoverFiltro('dia', this, event)" title="Filtrar DIA (vários itens)">
+                    <span class="th-excel-title"><span class="no-print">DIA DA SEMANA</span><span class="print-cell-text">DIA</span></span>
                     <span class="th-filter-badge" id="badgeDia">▼</span>
                   </div>
                 </th>
@@ -850,7 +942,6 @@
     let editandoEvIndex = null;
     let ignorarProximoRemoto = false;
 
-    // Estado dos filtros múltiplos (null = todos selecionados / sem filtro ativo; Set = conjunto de valores permitidos)
     const filtrosMulti = {
       data: null,
       dia: null,
@@ -1180,7 +1271,7 @@
       atualizarTudo();
     };
 
-    // Calendário (todos os dias do mês + filtros múltiplos estilo Excel no cabeçalho)
+    // Calendário
     function infoData(dataISO) {
       const [ano, mes, dia] = dataISO.split('-').map(Number);
       const dt = new Date(ano, mes - 1, dia);
@@ -1352,7 +1443,7 @@
       });
     }
 
-    // Popover de AutoFiltro com Múltipla Seleção (Checkboxes)
+    // Popover de AutoFiltro Múltiplo (Checkboxes)
     window.abrirPopoverFiltro = function(coluna, headerEl, event) {
       event.stopPropagation();
       const popover = document.getElementById('excelFilterPopover');
@@ -1386,14 +1477,12 @@
       const listEl = document.getElementById('popoverOptionsList');
       listEl.innerHTML = '';
 
-      // Item (Selecionar Tudo)
       const todosMarcados = filtroAtual === null || opcoesDisponiveisPopover.every(v => filtroAtual.has(v));
       const labelAll = document.createElement('label');
       labelAll.className = 'popover-item select-all';
       labelAll.innerHTML = `<input type="checkbox" id="chkSelectAllPopover" ${todosMarcados ? 'checked' : ''} onchange="toggleSelecionarTudoPopover(this.checked)" /> <span>(Selecionar Tudo)</span>`;
       listEl.appendChild(labelAll);
 
-      // Itens individuais
       opcoesDisponiveisPopover.forEach(val => {
         const marcado = filtroAtual === null ? true : filtroAtual.has(val);
         const textoExibicao = val === '' ? '(Em branco)' : val;
@@ -1407,7 +1496,6 @@
       document.getElementById('popoverSearchInput').value = '';
       atualizarContadorPopover();
 
-      // Posiciona logo abaixo do cabeçalho clicado
       const rect = headerEl.getBoundingClientRect();
       popover.classList.add('open');
       const popWidth = popover.offsetWidth || 245;
@@ -1516,7 +1604,6 @@
         const meiaVal = item.meiaHora || '';
         const cultoVal = item.culto || '';
 
-        // Aplica filtros múltiplos de cada coluna
         if (filtrosMulti.data !== null && !filtrosMulti.data.has(inf.ddmm)) return;
         if (filtrosMulti.dia !== null && !filtrosMulti.dia.has(inf.ddd)) return;
         if (filtrosMulti.evento !== null && !filtrosMulti.evento.has(evNorm)) return;
@@ -1549,6 +1636,7 @@
           <td>${inf.ddmm}</td>
           <td>${inf.ddd}</td>
           <td>
+            <span class="print-cell-text">${evNorm}</span>
             <select class="event-select" onchange="aoMudarEventoCelula('${item.id}', this)">
               <option value="">--</option>
               ${optEventos}
@@ -1556,12 +1644,14 @@
             </select>
           </td>
           <td>
+            <span class="print-cell-text">${meiaVal}</span>
             <select onchange="atualizarCelula('${item.id}', 'meiaHora', this.value)">
               <option value="">--</option>
               ${optMeia}
             </select>
           </td>
           <td>
+            <span class="print-cell-text">${cultoVal}</span>
             <select onchange="atualizarCelula('${item.id}', 'culto', this.value)">
               <option value="">--</option>
               ${optCulto}
@@ -1578,7 +1668,7 @@
       });
     };
 
-    // Print / WhatsApp
+    // Print / WhatsApp Otimizado para Tela de Celular
     window.gerarPrintWhatsApp = async function() {
       fecharPopoverFiltro();
       const area = document.getElementById('area-print');
@@ -1590,8 +1680,11 @@
       }
 
       try {
+        await new Promise(r => requestAnimationFrame(r));
         const canvas = await html2canvas(area, {
-          scale: 2,
+          scale: 3,
+          width: 440,
+          windowWidth: 480,
           backgroundColor: localTheme === 'dark' ? '#1e293b' : '#ffffff'
         });
 
@@ -1637,9 +1730,3 @@
   </script>
 </body>
 </html>
-Como funciona o filtro múltiplo na prática:
-Clique diretamente sobre qualquer cabeçalho (DATA, DIA DA SEMANA, EVENTO, MEIA HORA ou CULTO) para abrir a caixa de filtro estilo Excel.
-
-Você pode marcar várias opções ao mesmo tempo (por exemplo, marcar qua e sex no dia da semana, ou marcar duas organistas específicas), usar a barra de pesquisa interna da lista ou clicar em (Selecionar Tudo) e confirmar em OK.
-
-As colunas com filtro ativo ficam destacadas em azul com a contagem de itens selecionados (ex.: ▼ (2)), e o botão Limpar Filtros restaura todas as colunas de uma vez.

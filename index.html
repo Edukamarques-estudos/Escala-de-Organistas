@@ -78,6 +78,12 @@
       flex-wrap: wrap;
     }
 
+    .top-bar-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
     .sync-badge {
       background: var(--sync-bg);
       color: var(--sync-text);
@@ -99,6 +105,130 @@
       font-size: 0.85rem;
       cursor: pointer;
       font-weight: 600;
+    }
+
+    /* Sino de Notificações */
+    .notif-wrapper {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .btn-bell {
+      position: relative;
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      border-radius: 50%;
+      width: 36px;
+      height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+      cursor: pointer;
+    }
+
+    .btn-bell:hover {
+      border-color: var(--primary);
+    }
+
+    .bell-badge {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      background: var(--danger);
+      color: #ffffff;
+      font-size: 0.68rem;
+      font-weight: 800;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 4px;
+      border-radius: 10px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--bg-body);
+    }
+
+    .bell-badge.visible {
+      display: inline-flex;
+    }
+
+    .notif-popover {
+      position: fixed;
+      z-index: 10000;
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+      width: 320px;
+      max-width: 92vw;
+      padding: 12px;
+      text-align: left;
+      display: none;
+    }
+
+    .notif-popover.open {
+      display: block;
+    }
+
+    .notif-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--border-color);
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .notif-clear-btn {
+      background: transparent;
+      border: none;
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .notif-list {
+      max-height: 260px;
+      overflow-y: auto;
+      list-style: none;
+    }
+
+    .notif-item {
+      padding: 7px 6px;
+      border-bottom: 1px dashed var(--border-color);
+      font-size: 0.82rem;
+      line-height: 1.35;
+    }
+
+    .notif-item:last-child {
+      border-bottom: none;
+    }
+
+    .notif-item.unread {
+      background: rgba(59, 130, 246, 0.08);
+      border-radius: 5px;
+    }
+
+    .notif-time {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .notif-empty {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      text-align: center;
+      padding: 16px 6px;
     }
 
     /* Cabeçalho: Nome à Esquerda, Logo à Direita */
@@ -161,11 +291,11 @@
       background: var(--bg-card);
       color: var(--text-main);
       border: 1px solid var(--border-color);
-      padding: 10px 18px;
+      padding: 10px 16px;
       border-radius: 8px;
       font-weight: 600;
       cursor: pointer;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       transition: all 0.2s;
     }
 
@@ -603,9 +733,22 @@
       margin-bottom: 16px;
     }
 
+    .input-group-labeled {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+    }
+
+    .input-group-labeled small {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
     .item-list {
       list-style: none;
-      max-width: 580px;
+      max-width: 680px;
       margin: 0 auto;
     }
 
@@ -613,7 +756,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 9px 12px;
+      padding: 10px 12px;
       border-bottom: 1px solid var(--border-color);
       gap: 8px;
       flex-wrap: wrap;
@@ -627,7 +770,16 @@
       text-align: left;
     }
 
-    .org-phone-tag {
+    .org-nick-badge {
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 12px;
+    }
+
+    .org-meta-tag {
       font-size: 0.8rem;
       color: var(--text-muted);
     }
@@ -666,6 +818,53 @@
       font-weight: 700;
       text-transform: lowercase;
       margin-right: 6px;
+    }
+
+    /* Aba Tutorial */
+    .tutorial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      text-align: left;
+      max-width: 880px;
+      margin: 0 auto;
+    }
+
+    .tutorial-card {
+      background: var(--table-stripe);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 14px;
+    }
+
+    .tutorial-card h3 {
+      font-size: 0.98rem;
+      color: var(--primary);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tutorial-card p, .tutorial-card li {
+      font-size: 0.86rem;
+      line-height: 1.45;
+      color: var(--text-main);
+    }
+
+    .tutorial-card ul {
+      padding-left: 18px;
+      margin-top: 4px;
+    }
+
+    /* Versão sequencial discreta abaixo do calendário */
+    .version-footer {
+      margin-top: 10px;
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+      user-select: none;
+      opacity: 0.75;
     }
 
     /* ============================================================
@@ -739,7 +938,9 @@
     <!-- Barra Superior -->
     <div class="top-bar">
       <div class="sync-badge" id="syncStatus">☁️ Conectando ao Firebase...</div>
-      <button class="btn-theme" onclick="toggleTheme()" id="themeBtn">🌙 Tema Escuro</button>
+      <div class="top-bar-right">
+        <button class="btn-theme" onclick="toggleTheme()" id="themeBtn">🌙 Tema Escuro</button>
+      </div>
     </div>
 
     <!-- Cabeçalho: Nome à Esquerda e Logo Oficial CCB à Direita -->
@@ -768,16 +969,17 @@
       </div>
     </header>
 
-    <!-- 3 Abas Principais -->
+    <!-- 4 Abas Principais -->
     <nav class="tabs">
       <button class="tab-btn active" onclick="openTab('tab-calendario', this)">📅 Calendário</button>
       <button class="tab-btn" onclick="openTab('tab-organistas', this)">🎹 Organistas</button>
       <button class="tab-btn" onclick="openTab('tab-eventos', this)">🕒 Eventos</button>
+      <button class="tab-btn" onclick="openTab('tab-tutorial', this)">📖 Tutorial</button>
     </nav>
 
     <!-- ABA 1: CALENDÁRIO -->
     <section id="tab-calendario" class="section active">
-      <!-- Seletor de Mês / Ano -->
+      <!-- Seletor de Mês / Ano + Sino de Notificações -->
       <div class="controls-bar">
         <label class="field-label" for="selecionarMes">Mês / Ano:</label>
         <select id="selecionarMes" onchange="aoMudarMesAno()">
@@ -803,6 +1005,14 @@
         </select>
 
         <button class="btn-secondary" onclick="limparFiltrosExcel()">Limpar Filtros</button>
+
+        <!-- Sino de Notificações de Alterações -->
+        <div class="notif-wrapper">
+          <button class="btn-bell" id="btnNotifBell" onclick="toggleNotificacoes(this, event)" title="Histórico de alterações do sistema">
+            🔔
+            <span class="bell-badge" id="bellBadgeCount">0</span>
+          </button>
+        </div>
       </div>
 
       <!-- Opção de ocultar dias em branco + Botão Print -->
@@ -867,16 +1077,38 @@
           </table>
         </div>
       </div>
+
+      <!-- Versão sequencial bem pequena abaixo do calendário -->
+      <div class="version-footer" id="versaoSistemaLabel">v1.001</div>
     </section>
 
     <!-- ABA 2: CADASTRO DE ORGANISTAS -->
     <section id="tab-organistas" class="section">
       <h2>Cadastro de Organistas</h2>
       <div class="form-row">
-        <input type="text" id="novaOrganistaNome" placeholder="Nome da organista (ex: Karina)" />
-        <input type="tel" id="novaOrganistaTelefone" placeholder="Telefone / WhatsApp" oninput="mascaraTelefone(this)" maxlength="15" />
-        <button class="btn-primary" id="btnSalvarOrganista" onclick="salvarOrganista()">Cadastrar</button>
-        <button class="btn-secondary" id="btnCancelarOrg" style="display:none;" onclick="cancelarEdicaoOrganista()">Cancelar</button>
+        <div class="input-group-labeled">
+          <small>Nome Completo *</small>
+          <input type="text" id="novaOrganistaNome" placeholder="Ex: Karina da Silva" />
+        </div>
+        <div class="input-group-labeled">
+          <small>Apelido (no Calendário)</small>
+          <input type="text" id="novaOrganistaApelido" placeholder="Ex: Karina" />
+        </div>
+        <div class="input-group-labeled">
+          <small>Aniversário</small>
+          <input type="text" id="novaOrganistaAniversario" placeholder="DD/MM" oninput="mascaraAniversario(this)" maxlength="5" style="width:92px;" />
+        </div>
+        <div class="input-group-labeled">
+          <small>Telefone / WhatsApp</small>
+          <input type="tel" id="novaOrganistaTelefone" placeholder="(11) 99999-9999" oninput="mascaraTelefone(this)" maxlength="15" style="width:155px;" />
+        </div>
+        <div class="input-group-labeled">
+          <small>&nbsp;</small>
+          <div>
+            <button class="btn-primary" id="btnSalvarOrganista" onclick="salvarOrganista()">Cadastrar</button>
+            <button class="btn-secondary" id="btnCancelarOrg" style="display:none;" onclick="cancelarEdicaoOrganista()">Cancelar</button>
+          </div>
+        </div>
       </div>
       <ul class="item-list" id="listaOrganistas"></ul>
     </section>
@@ -905,6 +1137,74 @@
       </div>
       <ul class="item-list" id="listaEventos"></ul>
     </section>
+
+    <!-- ABA 4: TUTORIAL -->
+    <section id="tab-tutorial" class="section">
+      <h2>📖 Tutorial: Como Usar o Sistema</h2>
+      <div class="tutorial-grid">
+        <div class="tutorial-card">
+          <h3>1. 🎹 Cadastrar Organistas</h3>
+          <ul>
+            <li>Acesse a aba <strong>Organistas</strong>.</li>
+            <li>Preencha <strong>Nome Completo</strong>, <strong>Apelido</strong> (que será exibido no calendário), <strong>Aniversário (DD/MM)</strong> e <strong>Telefone/WhatsApp</strong>.</li>
+            <li>Se o apelido ficar em branco, o sistema usa automaticamente o primeiro nome.</li>
+            <li>Clique no ícone verde do WhatsApp na lista para enviar mensagem direta à irmã.</li>
+          </ul>
+        </div>
+
+        <div class="tutorial-card">
+          <h3>2. 🕒 Cadastrar Eventos Fixos</h3>
+          <ul>
+            <li>Acesse a aba <strong>Eventos</strong>.</li>
+            <li>Escolha o <strong>dia da semana</strong>, o <strong>nome do culto/reunião</strong> e o <strong>horário 24h</strong>.</li>
+            <li>Sempre que você abrir um mês novo no calendário, os eventos fixos daquele dia já aparecem preenchidos automaticamente.</li>
+          </ul>
+        </div>
+
+        <div class="tutorial-card">
+          <h3>3. 📅 Preencher o Calendário</h3>
+          <ul>
+            <li>Selecione o <strong>Mês e Ano</strong> no topo da aba <strong>Calendário</strong>.</li>
+            <li>Escolha o <strong>Evento</strong>, a organista da <strong>Meia Hora</strong> e do <strong>Culto</strong> diretamente nas caixas de seleção.</li>
+            <li>Use o botão azul <strong>+</strong> para adicionar um segundo evento no mesmo dia (ex.: Reunião de Jovens e Culto à noite) e o botão <strong>−</strong> para limpar ou remover.</li>
+          </ul>
+        </div>
+
+        <div class="tutorial-card">
+          <h3>4. 🔍 Filtros estilo Excel</h3>
+          <ul>
+            <li>Clique sobre o título de qualquer coluna (<strong>DATA</strong>, <strong>DIA DA SEMANA</strong>, <strong>EVENTO</strong>, <strong>MEIA HORA</strong> ou <strong>CULTO</strong>).</li>
+            <li>Marque <strong>um ou vários itens</strong> ao mesmo tempo e clique em <strong>OK</strong>.</li>
+            <li>Use <strong>Limpar Filtros</strong> para voltar a exibir todos os dias do mês.</li>
+          </ul>
+        </div>
+
+        <div class="tutorial-card">
+          <h3>5. 📲 Gerar Print para WhatsApp</h3>
+          <ul>
+            <li>Marque <strong>Ocultar dias em branco no print</strong> para mostrar apenas os dias que têm culto/evento.</li>
+            <li>Clique em <strong>Preparar Print / WhatsApp</strong>. O sistema monta uma imagem nítida no formato de tela de celular sem cortar colunas.</li>
+          </ul>
+        </div>
+
+        <div class="tutorial-card">
+          <h3>6. 🔔 Sino de Notificações e Nuvem</h3>
+          <ul>
+            <li>Todas as alterações são salvas automaticamente no <strong>Firebase</strong> e sincronizadas entre celular e computador.</li>
+            <li>Clique no <strong>Sino (🔔)</strong> ao lado do seletor de ano para ver o histórico recente de tudo o que foi alterado no sistema.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Popover de Notificações -->
+  <div class="notif-popover" id="notifPopover" onclick="event.stopPropagation()">
+    <div class="notif-header">
+      <span>🔔 Alterações do Sistema</span>
+      <button class="notif-clear-btn" onclick="limparNotificacoes()">Limpar</button>
+    </div>
+    <ul class="notif-list" id="notifList"></ul>
   </div>
 
   <!-- Popover flutuante de AutoFiltro Múltiplo (estilo Excel) -->
@@ -934,6 +1234,7 @@
     };
 
     const STORAGE_KEY = 'rodizio_jd_souza_ramos_firebase_v1';
+    const NOTIF_SEEN_KEY = 'rodizio_notif_last_seen_ts';
     const hoje = new Date();
     const anoAtualStr = String(hoje.getFullYear());
     const mesAtualStr = String(hoje.getMonth() + 1).padStart(2, '0');
@@ -994,12 +1295,26 @@
       return String(texto).replace(/(\d{1,2}):(\d{2})(?:\s*(AM|PM))?/gi, (m) => formatarHorario24h(m));
     }
 
+    function obterApelidoExibicao(org) {
+      if (org.apelido && org.apelido.trim()) return org.apelido.trim();
+      return (org.nome || '').trim().split(/\s+/)[0] || '';
+    }
+
     function normalizarOrganistas(lista) {
       if (!Array.isArray(lista)) return [];
-      return lista.map(item => typeof item === 'string'
-        ? { nome: item, telefone: '' }
-        : { nome: item?.nome || '', telefone: item?.telefone || '' }
-      ).filter(o => o.nome.trim() !== '');
+      return lista.map(item => {
+        if (typeof item === 'string') {
+          return { nome: item, apelido: item.split(/\s+/)[0], aniversario: '', telefone: '' };
+        }
+        const nome = (item?.nome || '').trim();
+        const apelido = (item?.apelido || '').trim() || nome.split(/\s+/)[0] || '';
+        return {
+          nome,
+          apelido,
+          aniversario: item?.aniversario || '',
+          telefone: item?.telefone || ''
+        };
+      }).filter(o => o.nome !== '');
     }
 
     function normalizarEventos(lista) {
@@ -1022,11 +1337,15 @@
     let sharedData = cacheLocal ? {
       organistas: normalizarOrganistas(cacheLocal.organistas),
       eventos: normalizarEventos(cacheLocal.eventos),
-      escala: Array.isArray(cacheLocal.escala) ? cacheLocal.escala : []
+      escala: Array.isArray(cacheLocal.escala) ? cacheLocal.escala : [],
+      notificacoes: Array.isArray(cacheLocal.notificacoes) ? cacheLocal.notificacoes : [],
+      versaoSeq: Number(cacheLocal.versaoSeq) || 1
     } : {
-      organistas: [{ nome: 'Karina', telefone: '' }],
+      organistas: [{ nome: 'Karina', apelido: 'Karina', aniversario: '', telefone: '' }],
       eventos: [],
-      escala: []
+      escala: [],
+      notificacoes: [],
+      versaoSeq: 1
     };
 
     let localTheme = localStorage.getItem('rodizio_theme') || 'light';
@@ -1034,6 +1353,92 @@
     function setSyncStatus(msg) {
       document.getElementById('syncStatus').textContent = msg;
     }
+
+    function formatarDataHoraAgora() {
+      const d = new Date();
+      const dd = String(d.getDate()).padStart(2, '0');
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const hh = String(d.getHours()).padStart(2, '0');
+      const min = String(d.getMinutes()).padStart(2, '0');
+      return `${dd}/${mm} às ${hh}:${min}`;
+    }
+
+    function registrarAlteracao(descricao) {
+      if (!Array.isArray(sharedData.notificacoes)) sharedData.notificacoes = [];
+      sharedData.versaoSeq = (Number(sharedData.versaoSeq) || 1) + 1;
+      sharedData.notificacoes.unshift({
+        id: Date.now() + Math.random(),
+        ts: Date.now(),
+        texto: descricao,
+        dataHora: formatarDataHoraAgora()
+      });
+      if (sharedData.notificacoes.length > 40) {
+        sharedData.notificacoes = sharedData.notificacoes.slice(0, 40);
+      }
+    }
+
+    function atualizarVersaoVisual() {
+      const seq = Number(sharedData.versaoSeq) || 1;
+      const formatada = `v1.${String(seq).padStart(3, '0')}`;
+      const el = document.getElementById('versaoSistemaLabel');
+      if (el) el.textContent = formatada;
+    }
+
+    function renderNotificacoes() {
+      const lista = Array.isArray(sharedData.notificacoes) ? sharedData.notificacoes : [];
+      const lastSeen = Number(localStorage.getItem(NOTIF_SEEN_KEY) || 0);
+      const naoLidas = lista.filter(n => (n.ts || 0) > lastSeen).length;
+
+      const badge = document.getElementById('bellBadgeCount');
+      if (naoLidas > 0) {
+        badge.textContent = naoLidas > 9 ? '9+' : naoLidas;
+        badge.classList.add('visible');
+      } else {
+        badge.classList.remove('visible');
+      }
+
+      const ul = document.getElementById('notifList');
+      if (lista.length === 0) {
+        ul.innerHTML = '<li class="notif-empty">Nenhuma alteração registrada ainda.</li>';
+        return;
+      }
+
+      ul.innerHTML = lista.map(n => {
+        const isUnread = (n.ts || 0) > lastSeen;
+        return `<li class="notif-item ${isUnread ? 'unread' : ''}">
+          ${n.texto}
+          <span class="notif-time">${n.dataHora || ''}</span>
+        </li>`;
+      }).join('');
+    }
+
+    window.toggleNotificacoes = function(btnEl, event) {
+      event.stopPropagation();
+      fecharPopoverFiltro();
+      const pop = document.getElementById('notifPopover');
+      if (pop.classList.contains('open')) {
+        pop.classList.remove('open');
+        return;
+      }
+
+      // Marca como lidas ao abrir o sino
+      localStorage.setItem(NOTIF_SEEN_KEY, String(Date.now()));
+      renderNotificacoes();
+
+      const rect = btnEl.getBoundingClientRect();
+      pop.classList.add('open');
+      const popW = pop.offsetWidth || 320;
+      let leftPos = rect.right - popW;
+      if (leftPos < 10) leftPos = 10;
+      pop.style.top = `${rect.bottom + 6}px`;
+      pop.style.left = `${leftPos}px`;
+    };
+
+    window.limparNotificacoes = function() {
+      sharedData.notificacoes = [];
+      salvarDados();
+      renderNotificacoes();
+    };
 
     onValue(dbRef, (snapshot) => {
       if (ignorarProximoRemoto) {
@@ -1049,7 +1454,9 @@
           escala: Array.isArray(val.escala) ? val.escala.map(i => ({
             ...i,
             evento: normalizarTextoEvento24h(i.evento)
-          })) : []
+          })) : [],
+          notificacoes: Array.isArray(val.notificacoes) ? val.notificacoes : [],
+          versaoSeq: Number(val.versaoSeq) || 1
         };
         localStorage.setItem(STORAGE_KEY, JSON.stringify(sharedData));
         const ano = document.getElementById('selecionarAno').value;
@@ -1069,12 +1476,19 @@
     });
 
     function ordenarOrganistas() {
-      sharedData.organistas.sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR', { sensitivity: 'base' }));
+      sharedData.organistas.sort((a, b) =>
+        obterApelidoExibicao(a).localeCompare(obterApelidoExibicao(b), 'pt-BR', { sensitivity: 'base' })
+      );
     }
 
-    function salvarDados() {
+    function salvarDados(descricaoAlteracao) {
+      if (descricaoAlteracao) {
+        registrarAlteracao(descricaoAlteracao);
+      }
       ordenarOrganistas();
       localStorage.setItem(STORAGE_KEY, JSON.stringify(sharedData));
+      atualizarVersaoVisual();
+      renderNotificacoes();
       ignorarProximoRemoto = true;
       setSyncStatus('⏳ Salvando...');
       set(dbRef, sharedData)
@@ -1106,13 +1520,14 @@
     // Abas
     window.openTab = function(tabId, btnEl) {
       fecharPopoverFiltro();
+      document.getElementById('notifPopover').classList.remove('open');
       document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       document.getElementById(tabId).classList.add('active');
       btnEl.classList.add('active');
     };
 
-    // Telefone & WhatsApp
+    // Máscaras Telefone & Aniversário & WhatsApp
     window.mascaraTelefone = function(input) {
       let v = input.value.replace(/\D/g, '').slice(0, 11);
       if (v.length > 6) input.value = `(${v.slice(0, 2)}) ${v.slice(2, 7)}-${v.slice(7)}`;
@@ -1120,30 +1535,40 @@
       else if (v.length > 0) input.value = `(${v}`;
     };
 
-    function linkWhatsApp(tel, nome) {
+    window.mascaraAniversario = function(input) {
+      let v = input.value.replace(/\D/g, '').slice(0, 4);
+      if (v.length > 2) input.value = `${v.slice(0, 2)}/${v.slice(2)}`;
+      else input.value = v;
+    };
+
+    function linkWhatsApp(tel, apelido) {
       const dig = (tel || '').replace(/\D/g, '');
       if (!dig) return '';
       const ddi = dig.startsWith('55') ? dig : `55${dig}`;
-      return `https://wa.me/${ddi}?text=${encodeURIComponent(`A Paz de Deus, irmã ${nome}!`)}`;
+      return `https://wa.me/${ddi}?text=${encodeURIComponent(`A Paz de Deus, irmã ${apelido}!`)}`;
     }
 
     const waSVG = `<svg viewBox="0 0 32 32"><path d="M16 2.667C8.64 2.667 2.667 8.64 2.667 16c0 2.353.613 4.647 1.78 6.667L2.667 29.333l6.84-1.793A13.28 13.28 0 0 0 16 29.333c7.36 0 13.333-5.973 13.333-13.333S23.36 2.667 16 2.667zm7.767 18.82c-.327.92-1.9 1.76-2.627 1.867-.673.1-1.527.14-2.467-.153-.573-.18-1.307-.42-2.247-.827-3.953-1.707-6.533-5.687-6.733-5.953-.2-.267-1.607-2.14-1.607-4.08 0-1.94 1.013-2.893 1.373-3.287.36-.393.787-.493 1.047-.493.26 0 .527.007.753.013.24.013.567-.093.887.673.327.787 1.113 2.713 1.213 2.913.1.2.167.433.033.693-.133.267-.2.433-.393.66-.2.227-.413.507-.593.68-.2.193-.407.407-.173.8.233.393 1.033 1.707 2.22 2.76 1.527 1.36 2.813 1.78 3.207 1.98.393.2.627.167.86-.1.233-.267.987-1.153 1.253-1.547.267-.393.527-.327.887-.193.367.133 2.313 1.093 2.707 1.287.393.2.66.293.753.46.1.167.1.953-.227 1.873z"/></svg>`;
 
-    // CRUD Organistas
+    // CRUD Organistas (Nome, Apelido, Aniversário, Telefone)
     function renderOrganistas() {
       ordenarOrganistas();
       const lista = document.getElementById('listaOrganistas');
       lista.innerHTML = '';
 
       sharedData.organistas.forEach((org, idx) => {
-        const wa = linkWhatsApp(org.telefone, org.nome);
-        const waBtn = wa ? `<a href="${wa}" target="_blank" rel="noopener noreferrer" class="wa-direct-link" title="WhatsApp de ${org.nome}">${waSVG}</a>` : '';
-        const telTxt = org.telefone ? `<span class="org-phone-tag">${org.telefone}</span>` : '';
+        const apelido = obterApelidoExibicao(org);
+        const wa = linkWhatsApp(org.telefone, apelido);
+        const waBtn = wa ? `<a href="${wa}" target="_blank" rel="noopener noreferrer" class="wa-direct-link" title="WhatsApp de ${apelido}">${waSVG}</a>` : '';
+        const niverTxt = org.aniversario ? `<span class="org-meta-tag">🎂 ${org.aniversario}</span>` : '';
+        const telTxt = org.telefone ? `<span class="org-meta-tag">📱 ${org.telefone}</span>` : '';
         const li = document.createElement('li');
         li.innerHTML = `
           <div class="org-info">
+            <span class="org-nick-badge" title="Apelido exibido no calendário">${apelido}</span>
             <strong>${org.nome}</strong>
             ${waBtn}
+            ${niverTxt}
             ${telTxt}
           </div>
           <div class="item-actions">
@@ -1157,25 +1582,38 @@
 
     window.salvarOrganista = function() {
       const inpNome = document.getElementById('novaOrganistaNome');
+      const inpApelido = document.getElementById('novaOrganistaApelido');
+      const inpNiver = document.getElementById('novaOrganistaAniversario');
       const inpTel = document.getElementById('novaOrganistaTelefone');
+
       const nome = inpNome.value.trim();
+      const apelido = inpApelido.value.trim() || nome.split(/\s+/)[0];
+      const aniversario = inpNiver.value.trim();
       const telefone = inpTel.value.trim();
+
       if (!nome) return alert('Digite o nome da organista.');
 
       if (editandoOrgIndex !== null) {
-        const antigo = sharedData.organistas[editandoOrgIndex].nome;
-        sharedData.organistas[editandoOrgIndex] = { nome, telefone };
+        const antigoObj = sharedData.organistas[editandoOrgIndex];
+        const antigoApelido = obterApelidoExibicao(antigoObj);
+        const antigoNome = antigoObj.nome;
+        sharedData.organistas[editandoOrgIndex] = { nome, apelido, aniversario, telefone };
+
         sharedData.escala.forEach(item => {
-          if (item.meiaHora === antigo) item.meiaHora = nome;
-          if (item.culto === antigo) item.culto = nome;
+          if (item.meiaHora === antigoApelido || item.meiaHora === antigoNome) item.meiaHora = apelido;
+          if (item.culto === antigoApelido || item.culto === antigoNome) item.culto = apelido;
         });
         window.cancelarEdicaoOrganista();
+        salvarDados(`🎹 Organista atualizada: ${nome} (${apelido})`);
       } else {
-        sharedData.organistas.push({ nome, telefone });
+        sharedData.organistas.push({ nome, apelido, aniversario, telefone });
+        salvarDados(`🎹 Organista cadastrada: ${nome} (${apelido})`);
       }
+
       inpNome.value = '';
+      inpApelido.value = '';
+      inpNiver.value = '';
       inpTel.value = '';
-      salvarDados();
       atualizarTudo();
     };
 
@@ -1183,6 +1621,8 @@
       editandoOrgIndex = idx;
       const org = sharedData.organistas[idx];
       document.getElementById('novaOrganistaNome').value = org.nome;
+      document.getElementById('novaOrganistaApelido').value = org.apelido || '';
+      document.getElementById('novaOrganistaAniversario').value = org.aniversario || '';
       document.getElementById('novaOrganistaTelefone').value = org.telefone || '';
       document.getElementById('btnSalvarOrganista').textContent = 'Salvar';
       document.getElementById('btnCancelarOrg').style.display = 'inline-block';
@@ -1191,15 +1631,18 @@
     window.cancelarEdicaoOrganista = function() {
       editandoOrgIndex = null;
       document.getElementById('novaOrganistaNome').value = '';
+      document.getElementById('novaOrganistaApelido').value = '';
+      document.getElementById('novaOrganistaAniversario').value = '';
       document.getElementById('novaOrganistaTelefone').value = '';
       document.getElementById('btnSalvarOrganista').textContent = 'Cadastrar';
       document.getElementById('btnCancelarOrg').style.display = 'none';
     };
 
     window.excluirOrganista = function(idx) {
+      const org = sharedData.organistas[idx];
       if (editandoOrgIndex === idx) window.cancelarEdicaoOrganista();
       sharedData.organistas.splice(idx, 1);
-      salvarDados();
+      salvarDados(`🗑️ Organista excluída: ${org ? org.nome : ''}`);
       atualizarTudo();
     };
 
@@ -1237,11 +1680,12 @@
           if (item.evento === lblAntigo) item.evento = lblNovo;
         });
         window.cancelarEdicaoEvento();
+        salvarDados(`🕒 Evento alterado: ${dia} - ${lblNovo}`);
       } else {
         sharedData.eventos.push({ dia, nome, horario });
+        salvarDados(`🕒 Evento cadastrado: ${dia} - ${nome} (${horario})`);
       }
       document.getElementById('novoEventoNome').value = '';
-      salvarDados();
       atualizarTudo();
     };
 
@@ -1265,9 +1709,10 @@
     };
 
     window.excluirEvento = function(idx) {
+      const ev = sharedData.eventos[idx];
       if (editandoEvIndex === idx) window.cancelarEdicaoEvento();
       sharedData.eventos.splice(idx, 1);
-      salvarDados();
+      salvarDados(`🗑️ Evento excluído: ${ev ? ev.nome : ''}`);
       atualizarTudo();
     };
 
@@ -1329,7 +1774,7 @@
       const ano = document.getElementById('selecionarAno').value;
       const mes = document.getElementById('selecionarMes').value;
       if (garantirDiasDoMes(ano, mes)) {
-        salvarDados();
+        salvarDados(`📅 Mês aberto: ${nomesMeses[mes]}/${ano}`);
       }
       window.limparFiltrosExcel();
     };
@@ -1348,6 +1793,7 @@
       const idx = sharedData.escala.findIndex(i => String(i.id) === String(idRef));
       if (idx === -1) return;
       const refItem = sharedData.escala[idx];
+      const inf = infoData(refItem.dataISO);
       sharedData.escala.splice(idx + 1, 0, {
         id: `${refItem.dataISO}-extra-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
         dataISO: refItem.dataISO,
@@ -1356,22 +1802,24 @@
         meiaHora: '',
         culto: ''
       });
-      salvarDados();
+      salvarDados(`➕ Linha extra adicionada no dia ${inf.ddmm}`);
       renderCalendario();
     };
 
     window.removerOuLimparLinha = function(id) {
       const item = sharedData.escala.find(i => String(i.id) === String(id));
       if (!item) return;
+      const inf = infoData(item.dataISO);
       const mesmoDia = sharedData.escala.filter(i => i.dataISO === item.dataISO);
       if (mesmoDia.length > 1) {
         sharedData.escala = sharedData.escala.filter(i => String(i.id) !== String(id));
+        salvarDados(`➖ Linha extra removida do dia ${inf.ddmm}`);
       } else {
         item.evento = '';
         item.meiaHora = '';
         item.culto = '';
+        salvarDados(`🧹 Dia ${inf.ddmm} limpo`);
       }
-      salvarDados();
       renderCalendario();
     };
 
@@ -1391,8 +1839,11 @@
     window.atualizarCelula = function(id, campo, valor) {
       const item = sharedData.escala.find(i => String(i.id) === String(id));
       if (item) {
-        item[campo] = campo === 'evento' ? normalizarTextoEvento24h(valor) : valor;
-        salvarDados();
+        const inf = infoData(item.dataISO);
+        const novoVal = campo === 'evento' ? normalizarTextoEvento24h(valor) : valor;
+        item[campo] = novoVal;
+        const nomeCampo = campo === 'evento' ? 'Evento' : (campo === 'meiaHora' ? 'Meia Hora' : 'Culto');
+        salvarDados(`📅 ${inf.ddmm} (${nomeCampo}): ${novoVal || 'em branco'}`);
         renderCalendario();
       }
     };
@@ -1446,6 +1897,7 @@
     // Popover de AutoFiltro Múltiplo (Checkboxes)
     window.abrirPopoverFiltro = function(coluna, headerEl, event) {
       event.stopPropagation();
+      document.getElementById('notifPopover').classList.remove('open');
       const popover = document.getElementById('excelFilterPopover');
 
       if (popover.classList.contains('open') && colunaPopoverAtiva === coluna) {
@@ -1561,6 +2013,7 @@
 
     document.addEventListener('click', () => {
       fecharPopoverFiltro();
+      document.getElementById('notifPopover').classList.remove('open');
     });
 
     function obterEventosBaseSelect() {
@@ -1596,6 +2049,9 @@
       const contagemData = {};
       itensDoMes.forEach(i => contagemData[i.dataISO] = (contagemData[i.dataISO] || 0) + 1);
 
+      // Apelidos únicos das organistas cadastradas para exibir no calendário
+      const apelidosCadastrados = [...new Set(sharedData.organistas.map(o => obterApelidoExibicao(o)).filter(Boolean))];
+
       tbody.innerHTML = '';
 
       itensDoMes.forEach(item => {
@@ -1619,12 +2075,16 @@
           `<option value="${e.replace(/"/g, '&quot;')}" ${e === evNorm ? 'selected' : ''}>${e}</option>`
         ).join('');
 
-        const optMeia = sharedData.organistas.map(o =>
-          `<option value="${o.nome}" ${o.nome === meiaVal ? 'selected' : ''}>${o.nome}</option>`
+        const listaMeia = [...apelidosCadastrados];
+        if (meiaVal && !listaMeia.includes(meiaVal)) listaMeia.unshift(meiaVal);
+        const optMeia = listaMeia.map(ap =>
+          `<option value="${ap}" ${ap === meiaVal ? 'selected' : ''}>${ap}</option>`
         ).join('');
 
-        const optCulto = sharedData.organistas.map(o =>
-          `<option value="${o.nome}" ${o.nome === cultoVal ? 'selected' : ''}>${o.nome}</option>`
+        const listaCulto = [...apelidosCadastrados];
+        if (cultoVal && !listaCulto.includes(cultoVal)) listaCulto.unshift(cultoVal);
+        const optCulto = listaCulto.map(ap =>
+          `<option value="${ap}" ${ap === cultoVal ? 'selected' : ''}>${ap}</option>`
         ).join('');
 
         const multi = (contagemData[item.dataISO] || 0) > 1;
@@ -1671,6 +2131,7 @@
     // Print / WhatsApp Otimizado para Tela de Celular
     window.gerarPrintWhatsApp = async function() {
       fecharPopoverFiltro();
+      document.getElementById('notifPopover').classList.remove('open');
       const area = document.getElementById('area-print');
       document.getElementById('printLogoClone').innerHTML = document.getElementById('headerLogoContainer').innerHTML;
 
@@ -1714,6 +2175,8 @@
 
     function atualizarTudo() {
       window.aplicarTema();
+      atualizarVersaoVisual();
+      renderNotificacoes();
       renderOrganistas();
       renderEventos();
       renderCalendario();

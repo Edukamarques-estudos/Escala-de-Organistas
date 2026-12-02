@@ -211,6 +211,12 @@
       text-align: center;
     }
 
+    input.time-24h-input {
+      width: 105px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
     button {
       cursor: pointer;
       transition: opacity 0.2s, background-color 0.2s;
@@ -623,9 +629,9 @@
 
     <!-- ABA 3: CADASTRO DE EVENTOS -->
     <section id="tab-eventos" class="section">
-      <h2>Cadastro de Eventos e Horários</h2>
+      <h2>Cadastro de Eventos e Horários (Formato 24h)</h2>
       <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:12px;">
-        Cadastre os cultos/ensaios fixos por dia da semana. Na planilha, você também pode digitar ou editar qualquer dia manualmente.
+        Cadastre os cultos/ensaios fixos por dia da semana com horário no padrão 24h (ex: 19:30, 18:30, 09:00).
       </p>
       <div class="form-group">
         <div class="form-row">
@@ -639,7 +645,7 @@
             <option value="sáb">sáb (Sábado)</option>
           </select>
           <input type="text" id="novoEventoNome" placeholder="Nome (ex: culto oficial)" />
-          <input type="time" id="novoEventoHorario" value="19:30" />
+          <input type="text" id="novoEventoHorario" class="time-24h-input" value="19:30" placeholder="HH:MM (24h)" maxlength="5" inputmode="numeric" oninput="mascaraHora24(this)" onblur="completarHora24(this)" title="Horário no formato 24h (00:00 a 23:59)" />
           <button class="btn-primary" id="btnSalvarEvento" onclick="salvarEvento()">Cadastrar</button>
           <button class="btn-secondary" id="btnCancelarEv" style="display:none;" onclick="cancelarEdicaoEvento()">Cancelar</button>
         </div>
@@ -669,7 +675,68 @@
     let editandoEvIndex = null;
     let ignorarProximoEventoRemoto = false;
 
-    // Normaliza estrutura de organistas (aceita tanto string antiga quanto objeto { nome, telefone })
+    // Padroniza qualquer horário para formato rigoroso 24h (HH:MM)
+    function formatarHorario24h(valor) {
+      if (!valor) return '';
+      const str = String(valor).trim();
+
+      // Converte caso venha algum AM/PM legado
+      const ampmMatch = str.match(/(\d{1,2}):(\d{2})\s*(AM|PM)/i);
+      if (ampmMatch) {
+        let h = parseInt(ampmMatch[1], 10);
+        const m = parseInt(ampmMatch[2], 10);
+        const period = ampmMatch[3].toUpperCase();
+        if (period === 'PM' && h < 12) h += 12;
+        if (period === 'AM' && h === 12) h = 0;
+        if (h >= 0 && h <= 23 && m >= 0 && m <= 59) {
+          return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+        }
+      }
+
+      const digitos = str.replace(/\D/g, '');
+      if (digitos.length === 0) return '';
+
+      let h = 0;
+      let m = 0;
+      if (digitos.length <= 2) {
+        h = parseInt(digitos, 10);
+      } else {
+        h = parseInt(digitos.slice(0, 2), 10);
+        m = parseInt(digitos.slice(2, 4).padEnd(2, '0'), 10);
+      }
+
+      if (h > 23) h = 23;
+      if (m > 59) m = 59;
+      return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+    }
+
+    // Normaliza texto da célula de evento para garantir qualquer horário em 24h
+    function normalizarTextoEvento24h(texto) {
+      if (!texto) return '';
+      return String(texto).replace(/(\d{1,2}):(\d{2})(?:\s*(AM|PM))?/gi, (match) => {
+        return formatarHorario24h(match);
+      });
+    }
+
+    window.mascaraHora24 = function(input) {
+      let v = input.value.replace(/\D/g, '').slice(0, 4);
+      if (v.length >= 3) {
+        let hh = parseInt(v.slice(0, 2), 10);
+        if (hh > 23) hh = 23;
+        let mm = v.slice(2);
+        if (mm.length === 2 && parseInt(mm, 10) > 59) mm = '59';
+        input.value = `${String(hh).padStart(2, '0')}:${mm}`;
+      } else {
+        input.value = v;
+      }
+    };
+
+    window.completarHora24 = function(input) {
+      if (!input.value.trim()) return;
+      input.value = formatarHorario24h(input.value);
+    };
+
+    // Normaliza estrutura de organistas
     function normalizarListaOrganistas(lista) {
       if (!Array.isArray(lista)) return [];
       return lista.map(item => {
@@ -683,7 +750,16 @@
       }).filter(item => item.nome.trim() !== '');
     }
 
-    // Conexão direta com a sua pasta/URL do Firebase Realtime Database
+    function normalizarListaEventos(lista) {
+      if (!Array.isArray(lista)) return [];
+      return lista.map(ev => ({
+        dia: ev.dia || 'sex',
+        nome: ev.nome || '',
+        horario: formatarHorario24h(ev.horario || '19:30')
+      }));
+    }
+
+    // Conexão direta com o Firebase Realtime Database
     const firebaseConfig = {
       databaseURL: "https://escala-de-organistas-81bd4-default-rtdb.firebaseio.com/"
     };
@@ -695,7 +771,7 @@
     const localCacheRaw = JSON.parse(localStorage.getItem(STORAGE_KEY));
     let sharedData = localCacheRaw ? {
       organistas: normalizarListaOrganistas(localCacheRaw.organistas),
-      eventos: Array.isArray(localCacheRaw.eventos) ? localCacheRaw.eventos : [],
+      eventos: normalizarListaEventos(localCacheRaw.eventos),
       escala: Array.isArray(localCacheRaw.escala) ? localCacheRaw.escala : []
     } : {
       organistas: [{ nome: 'Karina', telefone: '' }],
@@ -710,7 +786,6 @@
       if (el) el.textContent = texto;
     }
 
-    // Escuta em tempo real qualquer alteração salva no seu Firebase
     onValue(dbRef, (snapshot) => {
       if (ignorarProximoEventoRemoto) {
         ignorarProximoEventoRemoto = false;
@@ -722,8 +797,11 @@
       if (val) {
         sharedData = {
           organistas: normalizarListaOrganistas(val.organistas),
-          eventos: Array.isArray(val.eventos) ? val.eventos : [],
-          escala: Array.isArray(val.escala) ? val.escala : []
+          eventos: normalizarListaEventos(val.eventos),
+          escala: Array.isArray(val.escala) ? val.escala.map(item => ({
+            ...item,
+            evento: normalizarTextoEvento24h(item.evento)
+          })) : []
         };
         localStorage.setItem(STORAGE_KEY, JSON.stringify(sharedData));
 
@@ -732,7 +810,6 @@
         garantirTodosDiasDoMes(ano, mes, false);
         atualizarTudo();
       } else {
-        // Caso o banco esteja vazio na primeira abertura, inicializa o mês atual no Firebase
         const ano = document.getElementById('selecionarAno').value;
         const mes = document.getElementById('selecionarMes').value;
         garantirTodosDiasDoMes(ano, mes, false);
@@ -841,10 +918,11 @@
         if (itensDoDia.length === 0) {
           if (eventosDoDiaSemana.length > 0) {
             eventosDoDiaSemana.forEach((ev, idx) => {
+              const hora24 = formatarHorario24h(ev.horario);
               sharedData.escala.push({
                 id: `${dataISO}-${idx}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
                 dataISO,
-                evento: `${ev.nome} (${ev.horario})`,
+                evento: `${ev.nome} (${hora24})`,
                 meiaHora: '',
                 culto: ''
               });
@@ -861,13 +939,15 @@
           houveAlteracao = true;
         } else if (aplicarEventosNosVazios && eventosDoDiaSemana.length > 0) {
           if (itensDoDia.length === 1 && !itensDoDia[0].evento && !itensDoDia[0].meiaHora && !itensDoDia[0].culto) {
-            itensDoDia[0].evento = `${eventosDoDiaSemana[0].nome} (${eventosDoDiaSemana[0].horario})`;
+            const hora24Primeiro = formatarHorario24h(eventosDoDiaSemana[0].horario);
+            itensDoDia[0].evento = `${eventosDoDiaSemana[0].nome} (${hora24Primeiro})`;
             for (let idx = 1; idx < eventosDoDiaSemana.length; idx++) {
               const ev = eventosDoDiaSemana[idx];
+              const hora24 = formatarHorario24h(ev.horario);
               sharedData.escala.push({
                 id: `${dataISO}-${idx}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
                 dataISO,
-                evento: `${ev.nome} (${ev.horario})`,
+                evento: `${ev.nome} (${hora24})`,
                 meiaHora: '',
                 culto: ''
               });
@@ -903,14 +983,14 @@
       renderEscala();
     };
 
-    // Ícone SVG oficial do WhatsApp para link direto
+    // Ícone SVG oficial do WhatsApp
     const whatsappIconSVG = `
       <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
         <path d="M16 2.667C8.64 2.667 2.667 8.64 2.667 16c0 2.353.613 4.647 1.78 6.667L2.667 29.333l6.84-1.793A13.28 13.28 0 0 0 16 29.333c7.36 0 13.333-5.973 13.333-13.333S23.36 2.667 16 2.667zm7.767 18.82c-.327.92-1.9 1.76-2.627 1.867-.673.1-1.527.14-2.467-.153-.573-.18-1.307-.42-2.247-.827-3.953-1.707-6.533-5.687-6.733-5.953-.2-.267-1.607-2.14-1.607-4.08 0-1.94 1.013-2.893 1.373-3.287.36-.393.787-.493 1.047-.493.26 0 .527.007.753.013.24.013.567-.093.887.673.327.787 1.113 2.713 1.213 2.913.1.2.167.433.033.693-.133.267-.2.433-.393.66-.2.227-.413.507-.593.68-.2.193-.407.407-.173.8.233.393 1.033 1.707 2.22 2.76 1.527 1.36 2.813 1.78 3.207 1.98.393.2.627.167.86-.1.233-.267.987-1.153 1.253-1.547.267-.393.527-.327.887-.193.367.133 2.313 1.093 2.707 1.287.393.2.66.293.753.46.1.167.1.953-.227 1.873z"/>
       </svg>
     `;
 
-    // CRUD Organistas (ordem alfabética, telefone e logo do WhatsApp ao lado do nome)
+    // CRUD Organistas
     function renderOrganistas() {
       ordenarOrganistas();
       const lista = document.getElementById('listaOrganistas');
@@ -997,16 +1077,17 @@
       atualizarTudo();
     };
 
-    // CRUD Eventos
+    // CRUD Eventos (sempre com horário 24h HH:MM)
     function renderEventos() {
       const lista = document.getElementById('listaEventos');
       lista.innerHTML = '';
 
       sharedData.eventos.forEach((ev, index) => {
         const diaLabel = ev.dia || 'sex';
+        const hora24 = formatarHorario24h(ev.horario);
         const li = document.createElement('li');
         li.innerHTML = `
-          <span><span class="badge-dia">${diaLabel}</span><strong>${ev.nome}</strong> - ${ev.horario}</span>
+          <span><span class="badge-dia">${diaLabel}</span><strong>${ev.nome}</strong> - ${hora24}</span>
           <div class="item-actions">
             <button class="btn-edit" onclick="iniciarEdicaoEvento(${index})">Editar</button>
             <button class="btn-danger" onclick="removerEvento(${index})">Excluir</button>
@@ -1019,12 +1100,15 @@
     window.salvarEvento = function() {
       const dia = document.getElementById('novoEventoDia').value;
       const nome = document.getElementById('novoEventoNome').value.trim();
-      const horario = document.getElementById('novoEventoHorario').value;
-      if (!nome || !horario) return alert('Preencha o nome do evento e o horário.');
+      const inputHorario = document.getElementById('novoEventoHorario');
+      const horario = formatarHorario24h(inputHorario.value);
+
+      if (!nome || !horario) return alert('Preencha o nome do evento e o horário no formato 24h (ex: 19:30).');
+      inputHorario.value = horario;
 
       if (editandoEvIndex !== null) {
         const evAntigo = sharedData.eventos[editandoEvIndex];
-        const labelAntigo = `${evAntigo.nome} (${evAntigo.horario})`;
+        const labelAntigo = `${evAntigo.nome} (${formatarHorario24h(evAntigo.horario)})`;
         const labelNovo = `${nome} (${horario})`;
         sharedData.eventos[editandoEvIndex] = { dia, nome, horario };
         sharedData.escala.forEach(item => {
@@ -1045,7 +1129,7 @@
       const ev = sharedData.eventos[index];
       document.getElementById('novoEventoDia').value = ev.dia || 'sex';
       document.getElementById('novoEventoNome').value = ev.nome;
-      document.getElementById('novoEventoHorario').value = ev.horario;
+      document.getElementById('novoEventoHorario').value = formatarHorario24h(ev.horario);
       document.getElementById('novoEventoNome').focus();
       document.getElementById('btnSalvarEvento').textContent = 'Salvar Alteração';
       document.getElementById('btnCancelarEv').style.display = 'inline-block';
@@ -1065,7 +1149,7 @@
       atualizarTudo();
     };
 
-    // Renderizar Planilha Completa do Mês (incluindo datas passadas)
+    // Renderizar Planilha Completa do Mês
     function renderEscala() {
       ordenarOrganistas();
       const tbody = document.getElementById('tabelaEscalaBody');
@@ -1096,7 +1180,8 @@
           .map(o => `<option value="${o.nome}" ${o.nome === item.culto ? 'selected' : ''}>${o.nome}</option>`)
           .join('');
 
-        const eventoEscapado = (item.evento || '').replace(/"/g, '&quot;');
+        const evento24h = normalizarTextoEvento24h(item.evento || '');
+        const eventoEscapado = evento24h.replace(/"/g, '&quot;');
 
         const tr = document.createElement('tr');
         if (isEmpty) tr.classList.add('empty-row');
@@ -1105,7 +1190,7 @@
           <td>${info.ddmm}</td>
           <td>${info.ddd}</td>
           <td>
-            <input type="text" class="cell-input" value="${eventoEscapado}" placeholder="Evento / horário..."
+            <input type="text" class="cell-input" value="${eventoEscapado}" placeholder="Evento / horário (24h)..."
               onchange="atualizarCelula('${item.id}', 'evento', this.value)" />
           </td>
           <td>
@@ -1131,7 +1216,7 @@
     window.atualizarCelula = function(id, campo, valor) {
       const item = sharedData.escala.find(i => String(i.id) === String(id));
       if (item) {
-        item[campo] = valor;
+        item[campo] = campo === 'evento' ? normalizarTextoEvento24h(valor) : valor;
         salvarDados();
         renderEscala();
       }
@@ -1214,5 +1299,3 @@
   </script>
 </body>
 </html>
-Prévia Interativa
-Vou gerar a prévia interativa para você testar o cadastro do telefone e o ícone do WhatsApp na lista de organistas:

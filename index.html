@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
   <title>Rodízio de Organistas - Jd. Souza Ramos</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <style>
@@ -21,8 +21,6 @@
       --table-header-bg: #e2e8f0;
       --table-stripe: #f8fafc;
       --input-bg: #ffffff;
-      --logo-stroke: #000000;
-      --logo-fill-bg: #ffffff;
       --sync-bg: #dcfce7;
       --sync-text: #166534;
     }
@@ -42,8 +40,6 @@
       --table-header-bg: #334155;
       --table-stripe: #172033;
       --input-bg: #0f172a;
-      --logo-stroke: #f8fafc;
-      --logo-fill-bg: #1e293b;
       --sync-bg: #064e3b;
       --sync-text: #a7f3d0;
     }
@@ -55,16 +51,23 @@
       font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
     }
 
+    html, body {
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
+    }
+
     body {
       background-color: var(--bg-body);
       color: var(--text-main);
       transition: background-color 0.25s, color 0.25s;
-      padding: 12px;
+      padding: 6px;
       text-align: center;
     }
 
     .container {
-      max-width: 1020px;
+      width: 100%;
+      max-width: 960px;
       margin: 0 auto;
     }
 
@@ -73,36 +76,29 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 8px;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .top-bar-right {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
+      margin-bottom: 6px;
+      gap: 6px;
     }
 
     .sync-badge {
       background: var(--sync-bg);
       color: var(--sync-text);
-      padding: 5px 12px;
+      padding: 4px 9px;
       border-radius: 20px;
-      font-size: 0.8rem;
+      font-size: 0.72rem;
       font-weight: 600;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
     }
 
     .btn-theme {
       background: var(--bg-card);
       color: var(--text-main);
       border: 1px solid var(--border-color);
-      padding: 6px 14px;
+      padding: 4px 10px;
       border-radius: 20px;
-      font-size: 0.85rem;
+      font-size: 0.74rem;
       cursor: pointer;
       font-weight: 600;
     }
@@ -120,12 +116,12 @@
       color: var(--text-main);
       border: 1px solid var(--border-color);
       border-radius: 50%;
-      width: 36px;
-      height: 36px;
+      width: 32px;
+      height: 32px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.05rem;
+      font-size: 0.95rem;
       cursor: pointer;
     }
 
@@ -135,20 +131,20 @@
 
     .bell-badge {
       position: absolute;
-      top: -5px;
-      right: -5px;
+      top: -4px;
+      right: -4px;
       background: var(--danger);
       color: #ffffff;
-      font-size: 0.68rem;
+      font-size: 0.62rem;
       font-weight: 800;
-      min-width: 18px;
-      height: 18px;
-      padding: 0 4px;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 3px;
       border-radius: 10px;
       display: none;
       align-items: center;
       justify-content: center;
-      border: 2px solid var(--bg-body);
+      border: 1.5px solid var(--bg-body);
     }
 
     .bell-badge.visible {
@@ -163,9 +159,9 @@
       border: 1px solid var(--border-color);
       border-radius: 10px;
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
-      width: 320px;
+      width: 300px;
       max-width: 92vw;
-      padding: 12px;
+      padding: 10px;
       text-align: left;
       display: none;
     }
@@ -178,10 +174,10 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-bottom: 8px;
-      margin-bottom: 8px;
+      padding-bottom: 6px;
+      margin-bottom: 6px;
       border-bottom: 1px solid var(--border-color);
-      font-size: 0.86rem;
+      font-size: 0.82rem;
       font-weight: 700;
     }
 
@@ -189,23 +185,23 @@
       background: transparent;
       border: none;
       color: var(--primary);
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       font-weight: 700;
       cursor: pointer;
       text-decoration: underline;
     }
 
     .notif-list {
-      max-height: 260px;
+      max-height: 240px;
       overflow-y: auto;
       list-style: none;
     }
 
     .notif-item {
-      padding: 7px 6px;
+      padding: 6px 5px;
       border-bottom: 1px dashed var(--border-color);
-      font-size: 0.82rem;
-      line-height: 1.35;
+      font-size: 0.78rem;
+      line-height: 1.3;
     }
 
     .notif-item:last-child {
@@ -219,46 +215,47 @@
 
     .notif-time {
       display: block;
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       color: var(--text-muted);
       margin-top: 2px;
     }
 
     .notif-empty {
-      font-size: 0.84rem;
+      font-size: 0.8rem;
       color: var(--text-muted);
       text-align: center;
-      padding: 16px 6px;
+      padding: 14px 6px;
     }
 
-    /* Cabeçalho: Nome à Esquerda, Logo à Direita */
+    /* Cabeçalho: Nome à Esquerda, Logo CCB Oficial à Direita */
     header {
       background: var(--bg-card);
       border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 14px 18px;
-      margin-bottom: 14px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 14px;
+      gap: 10px;
     }
 
     .header-title-box {
       text-align: left;
       flex: 1;
+      min-width: 0;
     }
 
     header h1 {
-      font-size: 1.38rem;
+      font-size: clamp(1rem, 4.3vw, 1.35rem);
       font-weight: 800;
-      line-height: 1.25;
+      line-height: 1.2;
       color: var(--text-main);
     }
 
     .header-subtitle {
-      font-size: 0.96rem;
+      font-size: clamp(0.78rem, 3.2vw, 0.94rem);
       font-weight: 600;
       color: var(--text-muted);
       margin-top: 2px;
@@ -271,32 +268,38 @@
       flex-shrink: 0;
     }
 
-    .ccb-logo-svg {
-      width: 175px;
-      max-width: 38vw;
+    .ccb-logo-img {
+      width: clamp(105px, 31vw, 165px);
       height: auto;
       display: block;
+      object-fit: contain;
     }
 
-    /* Abas */
+    body.dark-theme .ccb-logo-img {
+      filter: invert(1) brightness(1.15);
+    }
+
+    /* Abas compactas para caber todas na largura do celular */
     .tabs {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      margin-bottom: 8px;
     }
 
     .tab-btn {
       background: var(--bg-card);
       color: var(--text-main);
       border: 1px solid var(--border-color);
-      padding: 10px 16px;
-      border-radius: 8px;
-      font-weight: 600;
+      padding: 8px 4px;
+      border-radius: 7px;
+      font-weight: 700;
       cursor: pointer;
-      font-size: 0.92rem;
+      font-size: clamp(0.72rem, 2.9vw, 0.88rem);
       transition: all 0.2s;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .tab-btn.active {
@@ -310,9 +313,9 @@
       display: none;
       background: var(--bg-card);
       border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 16px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+      border-radius: 10px;
+      padding: 10px 6px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
     }
 
     .section.active {
@@ -320,8 +323,8 @@
     }
 
     .section h2 {
-      font-size: 1.15rem;
-      margin-bottom: 14px;
+      font-size: 1.05rem;
+      margin-bottom: 12px;
     }
 
     /* Controles Centralizados */
@@ -329,32 +332,32 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 10px;
+      gap: 5px;
       flex-wrap: wrap;
-      margin-bottom: 12px;
+      margin-bottom: 8px;
     }
 
     .print-bar {
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 14px;
+      gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 14px;
-      padding-bottom: 12px;
+      margin-bottom: 8px;
+      padding-bottom: 8px;
       border-bottom: 1px dashed var(--border-color);
     }
 
     label.field-label {
       font-weight: 700;
-      font-size: 0.92rem;
+      font-size: 0.8rem;
     }
 
     .checkbox-label {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      font-size: 0.9rem;
+      gap: 5px;
+      font-size: 0.78rem;
       font-weight: 600;
       cursor: pointer;
     }
@@ -364,24 +367,24 @@
       color: var(--text-main);
       border: 1px solid var(--border-color);
       border-radius: 6px;
-      padding: 8px 11px;
-      font-size: 0.92rem;
+      padding: 6px 8px;
+      font-size: 0.82rem;
       text-align: center;
     }
 
     .time-24h-group {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 3px;
       background: var(--input-bg);
       border: 1px solid var(--border-color);
       border-radius: 6px;
-      padding: 2px 6px;
+      padding: 1px 5px;
     }
 
     .time-24h-group select {
       border: none;
-      padding: 6px 4px;
+      padding: 5px 3px;
       font-weight: 700;
       background: transparent;
     }
@@ -396,9 +399,9 @@
       color: #fff;
       border: none;
       border-radius: 6px;
-      padding: 9px 16px;
+      padding: 7px 14px;
       font-weight: 600;
-      font-size: 0.92rem;
+      font-size: 0.84rem;
     }
 
     button.btn-primary:hover {
@@ -410,9 +413,9 @@
       color: var(--text-main);
       border: 1px solid var(--border-color);
       border-radius: 6px;
-      padding: 8px 14px;
+      padding: 5px 9px;
       font-weight: 600;
-      font-size: 0.88rem;
+      font-size: 0.78rem;
     }
 
     button.btn-whatsapp {
@@ -420,12 +423,12 @@
       color: #fff;
       border: none;
       border-radius: 6px;
-      padding: 9px 18px;
+      padding: 7px 12px;
       font-weight: 700;
-      font-size: 0.94rem;
+      font-size: 0.82rem;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
     }
 
     button.btn-whatsapp:hover {
@@ -437,8 +440,8 @@
       color: var(--warning);
       border: 1px solid var(--warning);
       border-radius: 4px;
-      padding: 3px 8px;
-      font-size: 0.78rem;
+      padding: 3px 7px;
+      font-size: 0.75rem;
       font-weight: 600;
     }
 
@@ -447,22 +450,23 @@
       color: var(--danger);
       border: 1px solid var(--danger);
       border-radius: 4px;
-      padding: 3px 8px;
-      font-size: 0.78rem;
+      padding: 3px 7px;
+      font-size: 0.75rem;
       font-weight: 600;
     }
 
-    /* Planilha Estilo Excel - JUSTIFICADA À ESQUERDA */
+    /* Planilha 100% ajustada à tela do celular (sem rolagem horizontal) */
     .table-wrapper {
-      overflow-x: auto;
       width: 100%;
       border: 1px solid var(--border-color);
       border-radius: 6px;
+      overflow: hidden;
     }
 
     #area-print {
       background: var(--bg-card);
-      padding: 10px;
+      padding: 2px;
+      width: 100%;
     }
 
     /* Cabeçalho do Print: Título à Esquerda, Logo à Direita */
@@ -470,9 +474,9 @@
       display: none;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 10px;
-      padding-bottom: 8px;
+      gap: 8px;
+      margin-bottom: 8px;
+      padding-bottom: 6px;
       border-bottom: 2px solid var(--border-color);
     }
 
@@ -482,56 +486,65 @@
     }
 
     .print-header-left h3 {
-      font-size: 1.05rem;
+      font-size: 1rem;
       font-weight: 800;
       color: var(--text-main);
       line-height: 1.2;
     }
 
     .print-header-left .print-local {
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 600;
       color: var(--text-muted);
     }
 
     .print-subtitle {
       display: inline-block;
-      margin-top: 4px;
-      font-size: 0.82rem;
+      margin-top: 3px;
+      font-size: 0.78rem;
       color: #ffffff;
       background: var(--primary);
-      padding: 2px 8px;
+      padding: 2px 7px;
       border-radius: 4px;
       font-weight: 700;
       text-transform: uppercase;
     }
 
-    .print-header-right .ccb-logo-svg {
-      width: 125px;
+    .print-header-right .ccb-logo-img {
+      width: 112px;
       max-width: none;
     }
 
     table {
       width: 100%;
+      table-layout: fixed;
       border-collapse: collapse;
       text-align: left !important;
-      font-size: 0.9rem;
+      font-size: clamp(0.68rem, 2.7vw, 0.86rem);
     }
+
+    /* Larguras proporcionais para caber inteiro em qualquer celular */
+    col.col-data   { width: 22%; }
+    col.col-evento { width: 32%; }
+    col.col-meia   { width: 19%; }
+    col.col-culto  { width: 19%; }
+    col.col-acoes  { width: 8%; }
 
     th, td {
       border: 1px solid var(--border-color);
-      padding: 6px 8px;
+      padding: 4px 3px;
       text-align: left !important;
       vertical-align: middle;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
     }
 
     th {
       background-color: var(--table-header-bg);
       font-weight: 700;
       text-transform: uppercase !important;
-      white-space: nowrap;
-      letter-spacing: 0.02em;
-      padding: 6px 8px;
+      font-size: clamp(0.62rem, 2.4vw, 0.8rem);
+      padding: 5px 3px;
     }
 
     /* Cabeçalho estilo AutoFiltro do Excel com Múltipla Seleção */
@@ -539,30 +552,30 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
+      gap: 2px;
       width: 100%;
       cursor: pointer;
       user-select: none;
     }
 
     .th-excel-title {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     .th-filter-badge {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-width: 20px;
-      height: 20px;
-      padding: 0 4px;
+      min-width: 15px;
+      height: 15px;
+      padding: 0 2px;
       border-radius: 3px;
       background: var(--bg-card);
       border: 1px solid var(--border-color);
       color: var(--text-main);
-      font-size: 0.68rem;
+      font-size: 0.56rem;
       flex-shrink: 0;
     }
 
@@ -598,7 +611,7 @@
     }
 
     .popover-header {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
       text-transform: uppercase;
       color: var(--text-muted);
@@ -613,7 +626,7 @@
     .popover-search {
       width: 100%;
       padding: 6px 8px;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       text-align: left !important;
       margin-bottom: 6px;
     }
@@ -633,7 +646,7 @@
       align-items: center;
       gap: 7px;
       padding: 5px 6px;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       cursor: pointer;
       border-radius: 4px;
       text-transform: none;
@@ -659,68 +672,80 @@
 
     .popover-footer button {
       padding: 5px 11px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
     }
 
     tr:nth-child(even) {
       background-color: var(--table-stripe);
     }
 
+    .cell-data-unified {
+      font-weight: 700;
+      white-space: nowrap;
+      font-size: clamp(0.66rem, 2.6vw, 0.84rem);
+    }
+
+    .cell-data-unified .dia-tag {
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-left: 2px;
+    }
+
     td select {
       width: 100%;
-      min-width: 115px;
-      padding: 6px 7px;
+      min-width: 0;
+      padding: 4px 2px;
       text-align: left !important;
       border-radius: 4px;
-      font-size: 0.88rem;
+      font-size: clamp(0.66rem, 2.6vw, 0.84rem);
       background: var(--input-bg);
       color: var(--text-main);
       border: 1px solid var(--border-color);
-    }
-
-    td select.event-select {
-      min-width: 175px;
+      text-overflow: ellipsis;
     }
 
     .print-cell-text {
       display: none;
     }
 
-    /* Botões + e - na tabela */
+    /* Botões + e - compactos na tabela */
     .row-actions-group {
-      display: inline-flex;
+      display: flex;
       align-items: center;
-      gap: 4px;
+      justify-content: center;
+      gap: 2px;
     }
 
     button.btn-add-row {
       background: var(--primary);
       color: #ffffff;
       border: none;
-      border-radius: 4px;
-      width: 26px;
-      height: 26px;
-      font-size: 1rem;
+      border-radius: 3px;
+      width: 18px;
+      height: 20px;
+      font-size: 0.78rem;
       font-weight: 700;
       line-height: 1;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      padding: 0;
     }
 
     button.btn-del-row {
       background: transparent;
       color: var(--danger);
       border: 1px solid var(--danger);
-      border-radius: 4px;
-      width: 26px;
-      height: 26px;
-      font-size: 0.95rem;
+      border-radius: 3px;
+      width: 18px;
+      height: 20px;
+      font-size: 0.76rem;
       font-weight: 700;
       line-height: 1;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      padding: 0;
     }
 
     /* Formulários e Listas de Cadastro */
@@ -730,7 +755,7 @@
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .input-group-labeled {
@@ -741,7 +766,7 @@
     }
 
     .input-group-labeled small {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 700;
       color: var(--text-muted);
     }
@@ -756,31 +781,32 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 10px 12px;
+      padding: 9px 8px;
       border-bottom: 1px solid var(--border-color);
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
     }
 
     .org-info {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
       text-align: left;
+      font-size: 0.86rem;
     }
 
     .org-nick-badge {
       background: var(--primary);
       color: #ffffff;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 700;
       padding: 2px 7px;
       border-radius: 12px;
     }
 
     .org-meta-tag {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--text-muted);
     }
 
@@ -788,8 +814,8 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 26px;
-      height: 26px;
+      width: 24px;
+      height: 24px;
       border-radius: 50%;
       background-color: #25D366;
       color: #ffffff;
@@ -798,33 +824,33 @@
     }
 
     .wa-direct-link svg {
-      width: 15px;
-      height: 15px;
+      width: 14px;
+      height: 14px;
       fill: #ffffff;
     }
 
     .item-actions {
       display: flex;
-      gap: 6px;
+      gap: 5px;
     }
 
     .badge-dia {
       display: inline-block;
       background: var(--table-header-bg);
       color: var(--text-main);
-      padding: 2px 7px;
+      padding: 2px 6px;
       border-radius: 4px;
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       font-weight: 700;
       text-transform: lowercase;
-      margin-right: 6px;
+      margin-right: 5px;
     }
 
     /* Aba Tutorial */
     .tutorial-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
       text-align: left;
       max-width: 880px;
       margin: 0 auto;
@@ -834,33 +860,33 @@
       background: var(--table-stripe);
       border: 1px solid var(--border-color);
       border-radius: 8px;
-      padding: 14px;
+      padding: 12px;
     }
 
     .tutorial-card h3 {
-      font-size: 0.98rem;
+      font-size: 0.92rem;
       color: var(--primary);
-      margin-bottom: 6px;
+      margin-bottom: 5px;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
     }
 
     .tutorial-card p, .tutorial-card li {
-      font-size: 0.86rem;
-      line-height: 1.45;
+      font-size: 0.82rem;
+      line-height: 1.4;
       color: var(--text-main);
     }
 
     .tutorial-card ul {
-      padding-left: 18px;
+      padding-left: 16px;
       margin-top: 4px;
     }
 
     /* Versão sequencial discreta abaixo do calendário */
     .version-footer {
-      margin-top: 10px;
-      font-size: 0.68rem;
+      margin-top: 8px;
+      font-size: 0.65rem;
       color: var(--text-muted);
       letter-spacing: 0.04em;
       user-select: none;
@@ -871,16 +897,11 @@
        MODO DE CAPTURA DO PRINT OTIMIZADO PARA TELA DE CELULAR
        ============================================================ */
     #area-print.printing-mode {
-      width: 440px !important;
+      width: 410px !important;
       max-width: none !important;
-      padding: 12px !important;
+      padding: 10px !important;
       margin: 0 !important;
       border-radius: 0 !important;
-    }
-
-    .printing-mode .table-wrapper {
-      overflow: visible !important;
-      width: 100% !important;
     }
 
     .printing-mode .no-print,
@@ -901,33 +922,43 @@
       display: none !important;
     }
 
+    .printing-mode col.col-data   { width: 23% !important; }
+    .printing-mode col.col-evento { width: 37% !important; }
+    .printing-mode col.col-meia   { width: 20% !important; }
+    .printing-mode col.col-culto  { width: 20% !important; }
+    .printing-mode col.col-acoes  { width: 0% !important; display: none !important; }
+
     .printing-mode table {
       width: 100% !important;
-      table-layout: auto !important;
-      font-size: 11.5px !important;
+      table-layout: fixed !important;
+      font-size: 11px !important;
     }
 
     .printing-mode th {
-      font-size: 10px !important;
-      padding: 5px 5px !important;
+      font-size: 9.5px !important;
+      padding: 5px 4px !important;
       white-space: nowrap !important;
     }
 
     .printing-mode td {
-      padding: 5px 5px !important;
+      padding: 4.5px 4px !important;
       line-height: 1.25 !important;
       color: var(--text-main) !important;
       font-weight: 500 !important;
     }
 
-    .printing-mode td:nth-child(1),
-    .printing-mode td:nth-child(2) {
-      white-space: nowrap !important;
+    .printing-mode .cell-data-unified {
+      font-size: 10.5px !important;
       font-weight: 700 !important;
     }
 
-    .printing-mode td:nth-child(4),
-    .printing-mode td:nth-child(5) {
+    .printing-mode .cell-data-unified .dia-tag {
+      color: var(--text-main) !important;
+      font-weight: 600 !important;
+    }
+
+    .printing-mode td:nth-child(3),
+    .printing-mode td:nth-child(4) {
       font-weight: 600 !important;
     }
   </style>
@@ -951,21 +982,12 @@
       </div>
 
       <div class="logo-box" id="headerLogoContainer">
-        <svg class="ccb-logo-svg" viewBox="0 0 500 250" xmlns="http://www.w3.org/2000/svg">
-          <rect x="0" y="0" width="500" height="250" fill="var(--logo-fill-bg)"/>
-          <path d="M 10 10 L 145 10 L 145 36 L 155 32 L 155 6 L 345 6 L 345 32 L 355 36 L 355 10 L 490 10 L 490 78 Q 470 125 490 172 L 490 240 L 345 240 L 345 218 L 355 214 L 355 232 L 482 232 L 482 175 Q 460 125 482 75 L 482 18 L 363 18 L 363 40 L 345 33 L 345 45 Q 250 20 155 45 L 155 33 L 137 40 L 137 18 L 18 18 L 18 75 Q 40 125 18 175 L 18 232 L 145 232 L 145 214 L 155 218 L 155 240 L 10 240 L 10 172 Q 30 125 10 78 Z" fill="var(--logo-stroke)"/>
-          <path d="M 162 8 L 338 8 L 338 41 Q 250 18 162 41 Z" fill="var(--logo-stroke)"/>
-          <g fill="var(--logo-fill-bg)">
-            <path d="M 218 11 L 218 17 L 176 19 L 176 34 L 218 30 L 218 36 L 169 40 L 169 12 Z"/>
-            <path d="M 277 11 L 277 17 L 235 17 L 235 30 L 277 30 L 277 36 L 228 36 L 228 11 Z"/>
-            <path d="M 286 11 L 326 11 C 334 11 336 20 329 24 C 337 27 336 39 325 39 L 286 35 Z M 293 16 L 293 21 L 323 22 C 327 22 327 16 323 16 Z M 293 26 L 293 31 L 323 34 C 328 34 328 27 323 27 Z"/>
-          </g>
-          <path d="M 145 204 Q 250 232 355 204 L 355 224 Q 250 250 145 224 Z" fill="none" stroke="var(--logo-stroke)" stroke-width="3"/>
-          <path d="M 155 198 Q 250 225 345 198 L 345 218 Q 250 244 155 218 Z" fill="var(--logo-fill-bg)" stroke="var(--logo-stroke)" stroke-width="3"/>
-          <text x="250" y="102" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="33" letter-spacing="0.5" fill="var(--logo-stroke)">CONGREGAÇÃO CRISTÃ</text>
-          <text x="250" y="140" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="33" fill="var(--logo-stroke)">NO</text>
-          <text x="250" y="178" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="33" letter-spacing="1" fill="var(--logo-stroke)">BRASIL</text>
-        </svg>
+        <img
+          class="ccb-logo-img"
+          src="https://congregacaocristanobrasil.org.br/assets/images/logo-ccb-light.png"
+          alt="Congregação Cristã no Brasil"
+          crossorigin="anonymous"
+        />
       </div>
     </header>
 
@@ -981,7 +1003,7 @@
     <section id="tab-calendario" class="section active">
       <!-- Seletor de Mês / Ano + Sino de Notificações -->
       <div class="controls-bar">
-        <label class="field-label" for="selecionarMes">Mês / Ano:</label>
+        <label class="field-label" for="selecionarMes">Mês:</label>
         <select id="selecionarMes" onchange="aoMudarMesAno()">
           <option value="01">Janeiro</option>
           <option value="02">Fevereiro</option>
@@ -1038,18 +1060,19 @@
 
         <div class="table-wrapper">
           <table>
+            <colgroup>
+              <col class="col-data" />
+              <col class="col-evento" />
+              <col class="col-meia" />
+              <col class="col-culto" />
+              <col class="col-acoes no-print" />
+            </colgroup>
             <thead>
               <tr>
                 <th>
-                  <div class="th-excel-box" id="boxFiltroData" onclick="abrirPopoverFiltro('data', this, event)" title="Filtrar DATA (vários itens)">
+                  <div class="th-excel-box" id="boxFiltroData" onclick="abrirPopoverFiltro('data', this, event)" title="Filtrar DATA e DIA (vários itens)">
                     <span class="th-excel-title">DATA</span>
                     <span class="th-filter-badge" id="badgeData">▼</span>
-                  </div>
-                </th>
-                <th>
-                  <div class="th-excel-box" id="boxFiltroDia" onclick="abrirPopoverFiltro('dia', this, event)" title="Filtrar DIA (vários itens)">
-                    <span class="th-excel-title"><span class="no-print">DIA DA SEMANA</span><span class="print-cell-text">DIA</span></span>
-                    <span class="th-filter-badge" id="badgeDia">▼</span>
                   </div>
                 </th>
                 <th>
@@ -1070,7 +1093,7 @@
                     <span class="th-filter-badge" id="badgeCulto">▼</span>
                   </div>
                 </th>
-                <th class="no-print">+ / −</th>
+                <th class="no-print" style="text-align:center !important;">+ / −</th>
               </tr>
             </thead>
             <tbody id="tabelaCalendarioBody"></tbody>
@@ -1096,11 +1119,11 @@
         </div>
         <div class="input-group-labeled">
           <small>Aniversário</small>
-          <input type="text" id="novaOrganistaAniversario" placeholder="DD/MM" oninput="mascaraAniversario(this)" maxlength="5" style="width:92px;" />
+          <input type="text" id="novaOrganistaAniversario" placeholder="DD/MM" oninput="mascaraAniversario(this)" maxlength="5" style="width:88px;" />
         </div>
         <div class="input-group-labeled">
           <small>Telefone / WhatsApp</small>
-          <input type="tel" id="novaOrganistaTelefone" placeholder="(11) 99999-9999" oninput="mascaraTelefone(this)" maxlength="15" style="width:155px;" />
+          <input type="tel" id="novaOrganistaTelefone" placeholder="(11) 99999-9999" oninput="mascaraTelefone(this)" maxlength="15" style="width:148px;" />
         </div>
         <div class="input-group-labeled">
           <small>&nbsp;</small>
@@ -1157,7 +1180,7 @@
           <ul>
             <li>Acesse a aba <strong>Eventos</strong>.</li>
             <li>Escolha o <strong>dia da semana</strong>, o <strong>nome do culto/reunião</strong> e o <strong>horário 24h</strong>.</li>
-            <li>Sempre que você abrir um mês novo no calendário, os eventos fixos daquele dia já aparecem preenchidos automaticamente.</li>
+            <li>Sempre que abrir um mês novo no calendário, os eventos fixos daquele dia já aparecem preenchidos automaticamente.</li>
           </ul>
         </div>
 
@@ -1165,16 +1188,16 @@
           <h3>3. 📅 Preencher o Calendário</h3>
           <ul>
             <li>Selecione o <strong>Mês e Ano</strong> no topo da aba <strong>Calendário</strong>.</li>
-            <li>Escolha o <strong>Evento</strong>, a organista da <strong>Meia Hora</strong> e do <strong>Culto</strong> diretamente nas caixas de seleção.</li>
-            <li>Use o botão azul <strong>+</strong> para adicionar um segundo evento no mesmo dia (ex.: Reunião de Jovens e Culto à noite) e o botão <strong>−</strong> para limpar ou remover.</li>
+            <li>A coluna <strong>DATA</strong> exibe o dia e a semana juntos (ex.: <strong>13/12 dom</strong>) para caber inteiro na tela do celular.</li>
+            <li>Use o botão azul <strong>+</strong> para adicionar um segundo evento no mesmo dia e o botão <strong>−</strong> para limpar ou remover.</li>
           </ul>
         </div>
 
         <div class="tutorial-card">
           <h3>4. 🔍 Filtros estilo Excel</h3>
           <ul>
-            <li>Clique sobre o título de qualquer coluna (<strong>DATA</strong>, <strong>DIA DA SEMANA</strong>, <strong>EVENTO</strong>, <strong>MEIA HORA</strong> ou <strong>CULTO</strong>).</li>
-            <li>Marque <strong>um ou vários itens</strong> ao mesmo tempo e clique em <strong>OK</strong>.</li>
+            <li>Clique sobre o título de qualquer coluna (<strong>DATA</strong>, <strong>EVENTO</strong>, <strong>MEIA HORA</strong> ou <strong>CULTO</strong>).</li>
+            <li>Marque <strong>um ou vários itens</strong> ao mesmo tempo (ou pesquise por dia da semana como <em>dom</em> ou <em>qua</em>) e clique em <strong>OK</strong>.</li>
             <li>Use <strong>Limpar Filtros</strong> para voltar a exibir todos os dias do mês.</li>
           </ul>
         </div>
@@ -1183,7 +1206,7 @@
           <h3>5. 📲 Gerar Print para WhatsApp</h3>
           <ul>
             <li>Marque <strong>Ocultar dias em branco no print</strong> para mostrar apenas os dias que têm culto/evento.</li>
-            <li>Clique em <strong>Preparar Print / WhatsApp</strong>. O sistema monta uma imagem nítida no formato de tela de celular sem cortar colunas.</li>
+            <li>Clique em <strong>Preparar Print / WhatsApp</strong>. O sistema gera uma imagem limpa otimizada para tela de celular.</li>
           </ul>
         </div>
 
@@ -1213,7 +1236,7 @@
       <span id="popoverColTitle">FILTRAR</span>
       <span id="popoverCountInfo" style="font-size:0.75rem; color:var(--primary);"></span>
     </div>
-    <input type="text" class="popover-search" id="popoverSearchInput" placeholder="Pesquisar na lista..." oninput="filtrarItensPopover()" />
+    <input type="text" class="popover-search" id="popoverSearchInput" placeholder="Pesquisar (ex: dom, 13/12...)" oninput="filtrarItensPopover()" />
     <div class="popover-list" id="popoverOptionsList"></div>
     <div class="popover-footer">
       <button class="btn-secondary" onclick="fecharPopoverFiltro()">Cancelar</button>
@@ -1245,7 +1268,6 @@
 
     const filtrosMulti = {
       data: null,
-      dia: null,
       evento: null,
       meiaHora: null,
       culto: null
@@ -1421,13 +1443,12 @@
         return;
       }
 
-      // Marca como lidas ao abrir o sino
       localStorage.setItem(NOTIF_SEEN_KEY, String(Date.now()));
       renderNotificacoes();
 
       const rect = btnEl.getBoundingClientRect();
       pop.classList.add('open');
-      const popW = pop.offsetWidth || 320;
+      const popW = pop.offsetWidth || 300;
       let leftPos = rect.right - popW;
       if (leftPos < 10) leftPos = 10;
       pop.style.top = `${rect.bottom + 6}px`;
@@ -1716,13 +1737,16 @@
       atualizarTudo();
     };
 
-    // Calendário
+    // Calendário (DATA unificada: 13/12 dom)
     function infoData(dataISO) {
       const [ano, mes, dia] = dataISO.split('-').map(Number);
       const dt = new Date(ano, mes - 1, dia);
+      const ddmm = `${String(dia).padStart(2, '0')}/${String(mes).padStart(2, '0')}`;
+      const ddd = diasSemana[dt.getDay()];
       return {
-        ddmm: `${String(dia).padStart(2, '0')}/${String(mes).padStart(2, '0')}`,
-        ddd: diasSemana[dt.getDay()],
+        ddmm,
+        ddd,
+        dataUnificada: `${ddmm} ${ddd}`,
         mes: String(mes).padStart(2, '0'),
         ano: String(ano)
       };
@@ -1782,7 +1806,6 @@
     window.limparFiltrosExcel = function() {
       fecharPopoverFiltro();
       filtrosMulti.data = null;
-      filtrosMulti.dia = null;
       filtrosMulti.evento = null;
       filtrosMulti.meiaHora = null;
       filtrosMulti.culto = null;
@@ -1802,7 +1825,7 @@
         meiaHora: '',
         culto: ''
       });
-      salvarDados(`➕ Linha extra adicionada no dia ${inf.ddmm}`);
+      salvarDados(`➕ Linha extra adicionada em ${inf.dataUnificada}`);
       renderCalendario();
     };
 
@@ -1813,12 +1836,12 @@
       const mesmoDia = sharedData.escala.filter(i => i.dataISO === item.dataISO);
       if (mesmoDia.length > 1) {
         sharedData.escala = sharedData.escala.filter(i => String(i.id) !== String(id));
-        salvarDados(`➖ Linha extra removida do dia ${inf.ddmm}`);
+        salvarDados(`➖ Linha extra removida de ${inf.dataUnificada}`);
       } else {
         item.evento = '';
         item.meiaHora = '';
         item.culto = '';
-        salvarDados(`🧹 Dia ${inf.ddmm} limpo`);
+        salvarDados(`🧹 Dia ${inf.dataUnificada} limpo`);
       }
       renderCalendario();
     };
@@ -1843,18 +1866,14 @@
         const novoVal = campo === 'evento' ? normalizarTextoEvento24h(valor) : valor;
         item[campo] = novoVal;
         const nomeCampo = campo === 'evento' ? 'Evento' : (campo === 'meiaHora' ? 'Meia Hora' : 'Culto');
-        salvarDados(`📅 ${inf.ddmm} (${nomeCampo}): ${novoVal || 'em branco'}`);
+        salvarDados(`📅 ${inf.dataUnificada} (${nomeCampo}): ${novoVal || 'em branco'}`);
         renderCalendario();
       }
     };
 
     function obterValoresColunaNoMes(itensDoMes, coluna) {
       if (coluna === 'data') {
-        return [...new Set(itensDoMes.map(i => infoData(i.dataISO).ddmm))];
-      }
-      if (coluna === 'dia') {
-        const presentes = new Set(itensDoMes.map(i => infoData(i.dataISO).ddd));
-        return diasSemana.filter(d => presentes.has(d));
+        return [...new Set(itensDoMes.map(i => infoData(i.dataISO).dataUnificada))];
       }
       if (coluna === 'evento') {
         const vals = itensDoMes.map(i => normalizarTextoEvento24h(i.evento || ''));
@@ -1874,7 +1893,6 @@
     function atualizarIndicadoresCabeçalho() {
       const mapa = [
         { col: 'data', box: 'boxFiltroData', badge: 'badgeData' },
-        { col: 'dia', box: 'boxFiltroDia', badge: 'badgeDia' },
         { col: 'evento', box: 'boxFiltroEvento', badge: 'badgeEvento' },
         { col: 'meiaHora', box: 'boxFiltroMeia', badge: 'badgeMeia' },
         { col: 'culto', box: 'boxFiltroCulto', badge: 'badgeCulto' }
@@ -1886,7 +1904,7 @@
         const setAtivo = filtrosMulti[col];
         if (setAtivo !== null) {
           boxEl.classList.add('filtered');
-          badgeEl.textContent = `▼ (${setAtivo.size})`;
+          badgeEl.textContent = `${setAtivo.size}`;
         } else {
           boxEl.classList.remove('filtered');
           badgeEl.textContent = '▼';
@@ -1908,8 +1926,7 @@
       colunaPopoverAtiva = coluna;
 
       const titulos = {
-        data: 'Filtrar DATA',
-        dia: 'Filtrar DIA DA SEMANA',
+        data: 'Filtrar DATA / DIA',
         evento: 'Filtrar EVENTO',
         meiaHora: 'Filtrar MEIA HORA',
         culto: 'Filtrar CULTO'
@@ -1955,7 +1972,7 @@
       if (leftPos + popWidth > window.innerWidth - 10) {
         leftPos = Math.max(10, window.innerWidth - popWidth - 10);
       }
-      popover.style.top = `${Math.min(window.innerHeight - 330, rect.bottom + 6)}px`;
+      popover.style.top = `${Math.min(window.innerHeight - 320, rect.bottom + 6)}px`;
       popover.style.left = `${leftPos}px`;
     };
 
@@ -2049,7 +2066,6 @@
       const contagemData = {};
       itensDoMes.forEach(i => contagemData[i.dataISO] = (contagemData[i.dataISO] || 0) + 1);
 
-      // Apelidos únicos das organistas cadastradas para exibir no calendário
       const apelidosCadastrados = [...new Set(sharedData.organistas.map(o => obterApelidoExibicao(o)).filter(Boolean))];
 
       tbody.innerHTML = '';
@@ -2060,8 +2076,7 @@
         const meiaVal = item.meiaHora || '';
         const cultoVal = item.culto || '';
 
-        if (filtrosMulti.data !== null && !filtrosMulti.data.has(inf.ddmm)) return;
-        if (filtrosMulti.dia !== null && !filtrosMulti.dia.has(inf.ddd)) return;
+        if (filtrosMulti.data !== null && !filtrosMulti.data.has(inf.dataUnificada)) return;
         if (filtrosMulti.evento !== null && !filtrosMulti.evento.has(evNorm)) return;
         if (filtrosMulti.meiaHora !== null && !filtrosMulti.meiaHora.has(meiaVal)) return;
         if (filtrosMulti.culto !== null && !filtrosMulti.culto.has(cultoVal)) return;
@@ -2093,14 +2108,13 @@
         if (isEmpty) tr.classList.add('empty-row');
 
         tr.innerHTML = `
-          <td>${inf.ddmm}</td>
-          <td>${inf.ddd}</td>
+          <td class="cell-data-unified">${inf.ddmm} <span class="dia-tag">${inf.ddd}</span></td>
           <td>
             <span class="print-cell-text">${evNorm}</span>
             <select class="event-select" onchange="aoMudarEventoCelula('${item.id}', this)">
               <option value="">--</option>
               ${optEventos}
-              <option value="__DIGITAR__">✏️ Digitar outro...</option>
+              <option value="__DIGITAR__">✏️ Outro...</option>
             </select>
           </td>
           <td>
@@ -2144,8 +2158,9 @@
         await new Promise(r => requestAnimationFrame(r));
         const canvas = await html2canvas(area, {
           scale: 3,
-          width: 440,
-          windowWidth: 480,
+          width: 410,
+          windowWidth: 450,
+          useCORS: true,
           backgroundColor: localTheme === 'dark' ? '#1e293b' : '#ffffff'
         });
 

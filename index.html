@@ -366,9 +366,8 @@
       padding: 6px 8px;
     }
 
-    /* Cabeçalho estilo AutoFiltro do Excel dentro da própria célula th */
+    /* Cabeçalho estilo AutoFiltro do Excel com Múltipla Seleção */
     .th-excel-box {
-      position: relative;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -388,13 +387,14 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 19px;
-      height: 19px;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 4px;
       border-radius: 3px;
       background: var(--bg-card);
       border: 1px solid var(--border-color);
       color: var(--text-main);
-      font-size: 0.65rem;
+      font-size: 0.68rem;
       flex-shrink: 0;
     }
 
@@ -409,15 +409,89 @@
       text-decoration: underline;
     }
 
-    /* Select invisível sobreposto ao cabeçalho para abrir nativamente no PC e Celular */
-    .th-native-select {
-      position: absolute;
-      inset: 0;
+    /* Popover flutuante de Filtro Múltiplo (Excel) */
+    .excel-filter-popover {
+      position: fixed;
+      z-index: 9999;
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.22);
+      width: 245px;
+      max-width: 92vw;
+      padding: 10px;
+      text-align: left;
+      display: none;
+    }
+
+    .excel-filter-popover.open {
+      display: block;
+    }
+
+    .popover-header {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .popover-search {
       width: 100%;
-      height: 100%;
-      opacity: 0;
+      padding: 6px 8px;
+      font-size: 0.85rem;
+      text-align: left !important;
+      margin-bottom: 6px;
+    }
+
+    .popover-list {
+      max-height: 210px;
+      overflow-y: auto;
+      border: 1px solid var(--border-color);
+      border-radius: 5px;
+      padding: 4px;
+      margin-bottom: 8px;
+      background: var(--input-bg);
+    }
+
+    .popover-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 6px;
+      font-size: 0.86rem;
       cursor: pointer;
-      font-size: 0.9rem;
+      border-radius: 4px;
+      text-transform: none;
+      font-weight: 500;
+    }
+
+    .popover-item:hover {
+      background: var(--table-header-bg);
+    }
+
+    .popover-item.select-all {
+      font-weight: 700;
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 3px;
+      padding-bottom: 6px;
+    }
+
+    .popover-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+
+    .popover-footer button {
+      padding: 5px 11px;
+      font-size: 0.82rem;
     }
 
     tr:nth-child(even) {
@@ -554,8 +628,7 @@
 
     /* Modo de Captura do Print */
     .printing-mode .no-print,
-    .printing-mode .th-filter-badge,
-    .printing-mode .th-native-select {
+    .printing-mode .th-filter-badge {
       display: none !important;
     }
     .printing-mode .print-header {
@@ -666,55 +739,33 @@
             <thead>
               <tr>
                 <th>
-                  <div class="th-excel-box" id="boxFiltroData" title="Filtrar DATA">
+                  <div class="th-excel-box" id="boxFiltroData" onclick="abrirPopoverFiltro('data', this, event)" title="Filtrar DATA (vários itens)">
                     <span class="th-excel-title">DATA</span>
-                    <span class="th-filter-badge">▼</span>
-                    <select class="th-native-select" id="filtroData" onchange="renderCalendario()">
-                      <option value="">Todos</option>
-                    </select>
+                    <span class="th-filter-badge" id="badgeData">▼</span>
                   </div>
                 </th>
                 <th>
-                  <div class="th-excel-box" id="boxFiltroDia" title="Filtrar DIA DA SEMANA">
+                  <div class="th-excel-box" id="boxFiltroDia" onclick="abrirPopoverFiltro('dia', this, event)" title="Filtrar DIA DA SEMANA (vários itens)">
                     <span class="th-excel-title">DIA DA SEMANA</span>
-                    <span class="th-filter-badge">▼</span>
-                    <select class="th-native-select" id="filtroDia" onchange="renderCalendario()">
-                      <option value="">Todos</option>
-                      <option value="dom">dom</option>
-                      <option value="seg">seg</option>
-                      <option value="ter">ter</option>
-                      <option value="qua">qua</option>
-                      <option value="qui">qui</option>
-                      <option value="sex">sex</option>
-                      <option value="sáb">sáb</option>
-                    </select>
+                    <span class="th-filter-badge" id="badgeDia">▼</span>
                   </div>
                 </th>
                 <th>
-                  <div class="th-excel-box" id="boxFiltroEvento" title="Filtrar EVENTO">
+                  <div class="th-excel-box" id="boxFiltroEvento" onclick="abrirPopoverFiltro('evento', this, event)" title="Filtrar EVENTO (vários itens)">
                     <span class="th-excel-title">EVENTO</span>
-                    <span class="th-filter-badge">▼</span>
-                    <select class="th-native-select" id="filtroEvento" onchange="renderCalendario()">
-                      <option value="">Todos</option>
-                    </select>
+                    <span class="th-filter-badge" id="badgeEvento">▼</span>
                   </div>
                 </th>
                 <th>
-                  <div class="th-excel-box" id="boxFiltroMeia" title="Filtrar MEIA HORA">
+                  <div class="th-excel-box" id="boxFiltroMeia" onclick="abrirPopoverFiltro('meiaHora', this, event)" title="Filtrar MEIA HORA (vários itens)">
                     <span class="th-excel-title">MEIA HORA</span>
-                    <span class="th-filter-badge">▼</span>
-                    <select class="th-native-select" id="filtroMeia" onchange="renderCalendario()">
-                      <option value="">Todas</option>
-                    </select>
+                    <span class="th-filter-badge" id="badgeMeia">▼</span>
                   </div>
                 </th>
                 <th>
-                  <div class="th-excel-box" id="boxFiltroCulto" title="Filtrar CULTO">
+                  <div class="th-excel-box" id="boxFiltroCulto" onclick="abrirPopoverFiltro('culto', this, event)" title="Filtrar CULTO (vários itens)">
                     <span class="th-excel-title">CULTO</span>
-                    <span class="th-filter-badge">▼</span>
-                    <select class="th-native-select" id="filtroCulto" onchange="renderCalendario()">
-                      <option value="">Todas</option>
-                    </select>
+                    <span class="th-filter-badge" id="badgeCulto">▼</span>
                   </div>
                 </th>
                 <th class="no-print">+ / −</th>
@@ -764,6 +815,20 @@
     </section>
   </div>
 
+  <!-- Popover flutuante de AutoFiltro Múltiplo (estilo Excel) -->
+  <div class="excel-filter-popover" id="excelFilterPopover" onclick="event.stopPropagation()">
+    <div class="popover-header">
+      <span id="popoverColTitle">FILTRAR</span>
+      <span id="popoverCountInfo" style="font-size:0.75rem; color:var(--primary);"></span>
+    </div>
+    <input type="text" class="popover-search" id="popoverSearchInput" placeholder="Pesquisar na lista..." oninput="filtrarItensPopover()" />
+    <div class="popover-list" id="popoverOptionsList"></div>
+    <div class="popover-footer">
+      <button class="btn-secondary" onclick="fecharPopoverFiltro()">Cancelar</button>
+      <button class="btn-primary" onclick="aplicarPopoverFiltro()">OK</button>
+    </div>
+  </div>
+
   <!-- Firebase Realtime Database -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -784,6 +849,18 @@
     let editandoOrgIndex = null;
     let editandoEvIndex = null;
     let ignorarProximoRemoto = false;
+
+    // Estado dos filtros múltiplos (null = todos selecionados / sem filtro ativo; Set = conjunto de valores permitidos)
+    const filtrosMulti = {
+      data: null,
+      dia: null,
+      evento: null,
+      meiaHora: null,
+      culto: null
+    };
+
+    let colunaPopoverAtiva = null;
+    let opcoesDisponiveisPopover = [];
 
     function inicializarSeletores24h() {
       const selH = document.getElementById('novoEventoHora');
@@ -937,6 +1014,7 @@
 
     // Abas
     window.openTab = function(tabId, btnEl) {
+      fecharPopoverFiltro();
       document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       document.getElementById(tabId).classList.add('active');
@@ -1102,7 +1180,7 @@
       atualizarTudo();
     };
 
-    // Calendário (todos os dias do mês + filtros estilo Excel dentro do próprio cabeçalho)
+    // Calendário (todos os dias do mês + filtros múltiplos estilo Excel no cabeçalho)
     function infoData(dataISO) {
       const [ano, mes, dia] = dataISO.split('-').map(Number);
       const dt = new Date(ano, mes - 1, dia);
@@ -1156,20 +1234,22 @@
     }
 
     window.aoMudarMesAno = function() {
+      fecharPopoverFiltro();
       const ano = document.getElementById('selecionarAno').value;
       const mes = document.getElementById('selecionarMes').value;
       if (garantirDiasDoMes(ano, mes)) {
         salvarDados();
       }
-      renderCalendario();
+      window.limparFiltrosExcel();
     };
 
     window.limparFiltrosExcel = function() {
-      document.getElementById('filtroData').value = '';
-      document.getElementById('filtroDia').value = '';
-      document.getElementById('filtroEvento').value = '';
-      document.getElementById('filtroMeia').value = '';
-      document.getElementById('filtroCulto').value = '';
+      fecharPopoverFiltro();
+      filtrosMulti.data = null;
+      filtrosMulti.dia = null;
+      filtrosMulti.evento = null;
+      filtrosMulti.meiaHora = null;
+      filtrosMulti.culto = null;
       renderCalendario();
     };
 
@@ -1226,42 +1306,174 @@
       }
     };
 
-    function preencherOpcoesFiltrosExcel(itensDoMes) {
-      const selData = document.getElementById('filtroData');
-      const selEv = document.getElementById('filtroEvento');
-      const selMeia = document.getElementById('filtroMeia');
-      const selCulto = document.getElementById('filtroCulto');
-
-      const vData = selData.value;
-      const vEv = selEv.value;
-      const vMeia = selMeia.value;
-      const vCulto = selCulto.value;
-
-      const datasUnicas = [...new Set(itensDoMes.map(i => infoData(i.dataISO).ddmm))];
-      selData.innerHTML = '<option value="">DATA: Todos</option>' + datasUnicas.map(d => `<option value="${d}">${d}</option>`).join('');
-      selData.value = datasUnicas.includes(vData) ? vData : '';
-
-      const eventosUnicos = [...new Set(itensDoMes.map(i => normalizarTextoEvento24h(i.evento)).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
-      selEv.innerHTML = '<option value="">EVENTO: Todos</option><option value="__VAZIO__">(Em branco)</option>' +
-        eventosUnicos.map(e => `<option value="${e.replace(/"/g, '&quot;')}">${e}</option>`).join('');
-      selEv.value = (vEv === '__VAZIO__' || eventosUnicos.includes(vEv)) ? vEv : '';
-
-      const orgsNomes = sharedData.organistas.map(o => o.nome);
-      const htmlOrgs = orgsNomes.map(n => `<option value="${n}">${n}</option>`).join('');
-
-      selMeia.innerHTML = '<option value="">MEIA HORA: Todas</option><option value="__VAZIO__">(Em branco)</option>' + htmlOrgs;
-      selMeia.value = (vMeia === '__VAZIO__' || orgsNomes.includes(vMeia)) ? vMeia : '';
-
-      selCulto.innerHTML = '<option value="">CULTO: Todas</option><option value="__VAZIO__">(Em branco)</option>' + htmlOrgs;
-      selCulto.value = (vCulto === '__VAZIO__' || orgsNomes.includes(vCulto)) ? vCulto : '';
-
-      // Destaca visualmente as colunas que estão com filtro ativo
-      document.getElementById('boxFiltroData').classList.toggle('filtered', Boolean(selData.value));
-      document.getElementById('boxFiltroDia').classList.toggle('filtered', Boolean(document.getElementById('filtroDia').value));
-      document.getElementById('boxFiltroEvento').classList.toggle('filtered', Boolean(selEv.value));
-      document.getElementById('boxFiltroMeia').classList.toggle('filtered', Boolean(selMeia.value));
-      document.getElementById('boxFiltroCulto').classList.toggle('filtered', Boolean(selCulto.value));
+    function obterValoresColunaNoMes(itensDoMes, coluna) {
+      if (coluna === 'data') {
+        return [...new Set(itensDoMes.map(i => infoData(i.dataISO).ddmm))];
+      }
+      if (coluna === 'dia') {
+        const presentes = new Set(itensDoMes.map(i => infoData(i.dataISO).ddd));
+        return diasSemana.filter(d => presentes.has(d));
+      }
+      if (coluna === 'evento') {
+        const vals = itensDoMes.map(i => normalizarTextoEvento24h(i.evento || ''));
+        const unicos = [...new Set(vals.filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+        if (vals.includes('')) unicos.push('');
+        return unicos;
+      }
+      if (coluna === 'meiaHora' || coluna === 'culto') {
+        const vals = itensDoMes.map(i => i[coluna] || '');
+        const unicos = [...new Set(vals.filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+        if (vals.includes('')) unicos.push('');
+        return unicos;
+      }
+      return [];
     }
+
+    function atualizarIndicadoresCabeçalho() {
+      const mapa = [
+        { col: 'data', box: 'boxFiltroData', badge: 'badgeData' },
+        { col: 'dia', box: 'boxFiltroDia', badge: 'badgeDia' },
+        { col: 'evento', box: 'boxFiltroEvento', badge: 'badgeEvento' },
+        { col: 'meiaHora', box: 'boxFiltroMeia', badge: 'badgeMeia' },
+        { col: 'culto', box: 'boxFiltroCulto', badge: 'badgeCulto' }
+      ];
+
+      mapa.forEach(({ col, box, badge }) => {
+        const boxEl = document.getElementById(box);
+        const badgeEl = document.getElementById(badge);
+        const setAtivo = filtrosMulti[col];
+        if (setAtivo !== null) {
+          boxEl.classList.add('filtered');
+          badgeEl.textContent = `▼ (${setAtivo.size})`;
+        } else {
+          boxEl.classList.remove('filtered');
+          badgeEl.textContent = '▼';
+        }
+      });
+    }
+
+    // Popover de AutoFiltro com Múltipla Seleção (Checkboxes)
+    window.abrirPopoverFiltro = function(coluna, headerEl, event) {
+      event.stopPropagation();
+      const popover = document.getElementById('excelFilterPopover');
+
+      if (popover.classList.contains('open') && colunaPopoverAtiva === coluna) {
+        fecharPopoverFiltro();
+        return;
+      }
+
+      colunaPopoverAtiva = coluna;
+
+      const titulos = {
+        data: 'Filtrar DATA',
+        dia: 'Filtrar DIA DA SEMANA',
+        evento: 'Filtrar EVENTO',
+        meiaHora: 'Filtrar MEIA HORA',
+        culto: 'Filtrar CULTO'
+      };
+      document.getElementById('popoverColTitle').textContent = titulos[coluna] || 'FILTRAR';
+
+      const anoSel = document.getElementById('selecionarAno').value;
+      const mesSel = document.getElementById('selecionarMes').value;
+      const itensDoMes = sharedData.escala.filter(i => {
+        const inf = infoData(i.dataISO);
+        return inf.ano === anoSel && inf.mes === mesSel;
+      });
+
+      opcoesDisponiveisPopover = obterValoresColunaNoMes(itensDoMes, coluna);
+      const filtroAtual = filtrosMulti[coluna];
+
+      const listEl = document.getElementById('popoverOptionsList');
+      listEl.innerHTML = '';
+
+      // Item (Selecionar Tudo)
+      const todosMarcados = filtroAtual === null || opcoesDisponiveisPopover.every(v => filtroAtual.has(v));
+      const labelAll = document.createElement('label');
+      labelAll.className = 'popover-item select-all';
+      labelAll.innerHTML = `<input type="checkbox" id="chkSelectAllPopover" ${todosMarcados ? 'checked' : ''} onchange="toggleSelecionarTudoPopover(this.checked)" /> <span>(Selecionar Tudo)</span>`;
+      listEl.appendChild(labelAll);
+
+      // Itens individuais
+      opcoesDisponiveisPopover.forEach(val => {
+        const marcado = filtroAtual === null ? true : filtroAtual.has(val);
+        const textoExibicao = val === '' ? '(Em branco)' : val;
+        const lbl = document.createElement('label');
+        lbl.className = 'popover-item popover-option-row';
+        lbl.dataset.search = textoExibicao.toLowerCase();
+        lbl.innerHTML = `<input type="checkbox" class="chk-popover-opt" value="${val.replace(/"/g, '&quot;')}" ${marcado ? 'checked' : ''} onchange="atualizarEstadoSelectAllPopover()" /> <span>${textoExibicao}</span>`;
+        listEl.appendChild(lbl);
+      });
+
+      document.getElementById('popoverSearchInput').value = '';
+      atualizarContadorPopover();
+
+      // Posiciona logo abaixo do cabeçalho clicado
+      const rect = headerEl.getBoundingClientRect();
+      popover.classList.add('open');
+      const popWidth = popover.offsetWidth || 245;
+      let leftPos = rect.left;
+      if (leftPos + popWidth > window.innerWidth - 10) {
+        leftPos = Math.max(10, window.innerWidth - popWidth - 10);
+      }
+      popover.style.top = `${Math.min(window.innerHeight - 330, rect.bottom + 6)}px`;
+      popover.style.left = `${leftPos}px`;
+    };
+
+    window.fecharPopoverFiltro = function() {
+      document.getElementById('excelFilterPopover').classList.remove('open');
+      colunaPopoverAtiva = null;
+    };
+
+    window.toggleSelecionarTudoPopover = function(checked) {
+      document.querySelectorAll('.popover-option-row').forEach(row => {
+        if (row.style.display !== 'none') {
+          const chk = row.querySelector('.chk-popover-opt');
+          if (chk) chk.checked = checked;
+        }
+      });
+      atualizarContadorPopover();
+    };
+
+    window.atualizarEstadoSelectAllPopover = function() {
+      const chks = [...document.querySelectorAll('.chk-popover-opt')];
+      const chkAll = document.getElementById('chkSelectAllPopover');
+      if (chkAll) {
+        chkAll.checked = chks.length > 0 && chks.every(c => c.checked);
+      }
+      atualizarContadorPopover();
+    };
+
+    function atualizarContadorPopover() {
+      const chks = [...document.querySelectorAll('.chk-popover-opt')];
+      const marcados = chks.filter(c => c.checked).length;
+      document.getElementById('popoverCountInfo').textContent = `${marcados}/${chks.length}`;
+    }
+
+    window.filtrarItensPopover = function() {
+      const termo = document.getElementById('popoverSearchInput').value.trim().toLowerCase();
+      document.querySelectorAll('.popover-option-row').forEach(row => {
+        row.style.display = row.dataset.search.includes(termo) ? 'flex' : 'none';
+      });
+    };
+
+    window.aplicarPopoverFiltro = function() {
+      if (!colunaPopoverAtiva) return;
+      const chks = [...document.querySelectorAll('.chk-popover-opt')];
+      const marcados = chks.filter(c => c.checked).map(c => c.value);
+
+      if (marcados.length === chks.length) {
+        filtrosMulti[colunaPopoverAtiva] = null;
+      } else {
+        filtrosMulti[colunaPopoverAtiva] = new Set(marcados);
+      }
+
+      fecharPopoverFiltro();
+      renderCalendario();
+    };
+
+    document.addEventListener('click', () => {
+      fecharPopoverFiltro();
+    });
 
     function obterEventosBaseSelect() {
       const setEv = new Set();
@@ -1290,13 +1502,7 @@
         return inf.ano === anoSel && inf.mes === mesSel;
       });
 
-      preencherOpcoesFiltrosExcel(itensDoMes);
-
-      const fData = document.getElementById('filtroData').value;
-      const fDia = document.getElementById('filtroDia').value;
-      const fEvento = document.getElementById('filtroEvento').value;
-      const fMeia = document.getElementById('filtroMeia').value;
-      const fCulto = document.getElementById('filtroCulto').value;
+      atualizarIndicadoresCabeçalho();
 
       const eventosBase = obterEventosBaseSelect();
       const contagemData = {};
@@ -1307,17 +1513,17 @@
       itensDoMes.forEach(item => {
         const inf = infoData(item.dataISO);
         const evNorm = normalizarTextoEvento24h(item.evento || '');
+        const meiaVal = item.meiaHora || '';
+        const cultoVal = item.culto || '';
 
-        if (fData && inf.ddmm !== fData) return;
-        if (fDia && inf.ddd !== fDia) return;
-        if (fEvento === '__VAZIO__' && evNorm !== '') return;
-        if (fEvento && fEvento !== '__VAZIO__' && evNorm !== fEvento) return;
-        if (fMeia === '__VAZIO__' && (item.meiaHora || '') !== '') return;
-        if (fMeia && fMeia !== '__VAZIO__' && item.meiaHora !== fMeia) return;
-        if (fCulto === '__VAZIO__' && (item.culto || '') !== '') return;
-        if (fCulto && fCulto !== '__VAZIO__' && item.culto !== fCulto) return;
+        // Aplica filtros múltiplos de cada coluna
+        if (filtrosMulti.data !== null && !filtrosMulti.data.has(inf.ddmm)) return;
+        if (filtrosMulti.dia !== null && !filtrosMulti.dia.has(inf.ddd)) return;
+        if (filtrosMulti.evento !== null && !filtrosMulti.evento.has(evNorm)) return;
+        if (filtrosMulti.meiaHora !== null && !filtrosMulti.meiaHora.has(meiaVal)) return;
+        if (filtrosMulti.culto !== null && !filtrosMulti.culto.has(cultoVal)) return;
 
-        const isEmpty = !evNorm && !item.meiaHora && !item.culto;
+        const isEmpty = !evNorm && !meiaVal && !cultoVal;
 
         const listaEv = [...eventosBase];
         if (evNorm && !listaEv.includes(evNorm)) listaEv.unshift(evNorm);
@@ -1327,11 +1533,11 @@
         ).join('');
 
         const optMeia = sharedData.organistas.map(o =>
-          `<option value="${o.nome}" ${o.nome === item.meiaHora ? 'selected' : ''}>${o.nome}</option>`
+          `<option value="${o.nome}" ${o.nome === meiaVal ? 'selected' : ''}>${o.nome}</option>`
         ).join('');
 
         const optCulto = sharedData.organistas.map(o =>
-          `<option value="${o.nome}" ${o.nome === item.culto ? 'selected' : ''}>${o.nome}</option>`
+          `<option value="${o.nome}" ${o.nome === cultoVal ? 'selected' : ''}>${o.nome}</option>`
         ).join('');
 
         const multi = (contagemData[item.dataISO] || 0) > 1;
@@ -1374,6 +1580,7 @@
 
     // Print / WhatsApp
     window.gerarPrintWhatsApp = async function() {
+      fecharPopoverFiltro();
       const area = document.getElementById('area-print');
       document.getElementById('printLogoClone').innerHTML = document.getElementById('headerLogoContainer').innerHTML;
 
@@ -1430,3 +1637,9 @@
   </script>
 </body>
 </html>
+Como funciona o filtro múltiplo na prática:
+Clique diretamente sobre qualquer cabeçalho (DATA, DIA DA SEMANA, EVENTO, MEIA HORA ou CULTO) para abrir a caixa de filtro estilo Excel.
+
+Você pode marcar várias opções ao mesmo tempo (por exemplo, marcar qua e sex no dia da semana, ou marcar duas organistas específicas), usar a barra de pesquisa interna da lista ou clicar em (Selecionar Tudo) e confirmar em OK.
+
+As colunas com filtro ativo ficam destacadas em azul com a contagem de itens selecionados (ex.: ▼ (2)), e o botão Limpar Filtros restaura todas as colunas de uma vez.

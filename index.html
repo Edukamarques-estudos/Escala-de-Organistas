@@ -393,7 +393,7 @@
     /* Listas de Cadastro */
     .item-list {
       list-style: none;
-      max-width: 540px;
+      max-width: 580px;
       margin: 0 auto;
     }
 
@@ -404,6 +404,46 @@
       padding: 9px 12px;
       border-bottom: 1px solid var(--border-color);
       gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .org-info {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      text-align: left;
+    }
+
+    .org-phone-tag {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .wa-direct-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background-color: #25D366;
+      color: #ffffff;
+      text-decoration: none;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+      transition: transform 0.15s, background-color 0.2s;
+      flex-shrink: 0;
+    }
+
+    .wa-direct-link:hover {
+      background-color: #1ebe5d;
+      transform: scale(1.1);
+    }
+
+    .wa-direct-link svg {
+      width: 15px;
+      height: 15px;
+      fill: #ffffff;
     }
 
     .item-actions {
@@ -448,9 +488,9 @@
 <body>
 
   <div class="container">
-    <!-- Barra Superior com Status de Sincronização e Tema -->
+    <!-- Barra Superior com Status Firebase e Tema -->
     <div class="top-bar">
-      <div class="sync-badge" id="syncStatus">☁️ Conectando...</div>
+      <div class="sync-badge" id="syncStatus">☁️ Conectando ao Firebase...</div>
       <button class="btn-theme" onclick="toggleTheme()" id="themeBtn">🌙 Tema Escuro</button>
     </div>
 
@@ -573,6 +613,7 @@
       <div class="form-group">
         <div class="form-row">
           <input type="text" id="novaOrganistaNome" placeholder="Nome da organista (ex: Karina)" />
+          <input type="tel" id="novaOrganistaTelefone" placeholder="Telefone / WhatsApp (ex: (11) 99999-9999)" oninput="mascaraTelefone(this)" maxlength="15" />
           <button class="btn-primary" id="btnSalvarOrganista" onclick="salvarOrganista()">Cadastrar</button>
           <button class="btn-secondary" id="btnCancelarOrg" style="display:none;" onclick="cancelarEdicaoOrganista()">Cancelar</button>
         </div>
@@ -607,7 +648,7 @@
     </section>
   </div>
 
-  <!-- Firebase SDK para salvamento automático e compartilhado entre usuários -->
+  <!-- Firebase SDK conectado diretamente ao seu Realtime Database -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
@@ -619,20 +660,45 @@
       '09': 'Setembro', '10': 'Outubro', '11': 'Novembro', '12': 'Dezembro'
     };
 
-    const STORAGE_KEY = 'rodizio_jd_souza_ramos_v3';
+    const STORAGE_KEY = 'rodizio_jd_souza_ramos_firebase_v1';
     const hoje = new Date();
     const anoAtualStr = String(hoje.getFullYear());
     const mesAtualStr = String(hoje.getMonth() + 1).padStart(2, '0');
 
     let editandoOrgIndex = null;
     let editandoEvIndex = null;
-    let db = null;
-    let dbRef = null;
     let ignorarProximoEventoRemoto = false;
 
-    // Estado inicial padrão
-    let sharedData = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
-      organistas: ['Karina'],
+    // Normaliza estrutura de organistas (aceita tanto string antiga quanto objeto { nome, telefone })
+    function normalizarListaOrganistas(lista) {
+      if (!Array.isArray(lista)) return [];
+      return lista.map(item => {
+        if (typeof item === 'string') {
+          return { nome: item, telefone: '' };
+        }
+        return {
+          nome: item && item.nome ? String(item.nome) : '',
+          telefone: item && item.telefone ? String(item.telefone) : ''
+        };
+      }).filter(item => item.nome.trim() !== '');
+    }
+
+    // Conexão direta com a sua pasta/URL do Firebase Realtime Database
+    const firebaseConfig = {
+      databaseURL: "https://escala-de-organistas-81bd4-default-rtdb.firebaseio.com/"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+    const dbRef = ref(db, 'rodizio_jd_souza_ramos');
+
+    const localCacheRaw = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    let sharedData = localCacheRaw ? {
+      organistas: normalizarListaOrganistas(localCacheRaw.organistas),
+      eventos: Array.isArray(localCacheRaw.eventos) ? localCacheRaw.eventos : [],
+      escala: Array.isArray(localCacheRaw.escala) ? localCacheRaw.escala : []
+    } : {
+      organistas: [{ nome: 'Karina', telefone: '' }],
       eventos: [],
       escala: []
     };
@@ -644,62 +710,78 @@
       if (el) el.textContent = texto;
     }
 
-    // Tenta conectar ao Firebase Realtime Database se disponível no ambiente
-    try {
-      const firebaseConfig = typeof __firebase_config !== 'undefined'
-        ? JSON.parse(__firebase_config)
-        : null;
-
-      if (firebaseConfig && firebaseConfig.databaseURL) {
-        const app = initializeApp(firebaseConfig);
-        db = getDatabase(app);
-        dbRef = ref(db, 'rodizio_jd_souza_ramos');
-
-        onValue(dbRef, (snapshot) => {
-          if (ignorarProximoEventoRemoto) {
-            ignorarProximoEventoRemoto = false;
-            return;
-          }
-          const val = snapshot.val();
-          if (val) {
-            sharedData = {
-              organistas: Array.isArray(val.organistas) ? val.organistas : [],
-              eventos: Array.isArray(val.eventos) ? val.eventos : [],
-              escala: Array.isArray(val.escala) ? val.escala : []
-            };
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(sharedData));
-            const ano = document.getElementById('selecionarAno').value;
-            const mes = document.getElementById('selecionarMes').value;
-            garantirTodosDiasDoMes(ano, mes, false);
-            atualizarTudo();
-          }
-          setSyncStatus('☁️ Sincronizado em Tempo Real');
-        }, () => {
-          setSyncStatus('💾 Salvo no Navegador');
-        });
-      } else {
-        setSyncStatus('💾 Salvo Automaticamente');
+    // Escuta em tempo real qualquer alteração salva no seu Firebase
+    onValue(dbRef, (snapshot) => {
+      if (ignorarProximoEventoRemoto) {
+        ignorarProximoEventoRemoto = false;
+        setSyncStatus('☁️ Sincronizado (Firebase)');
+        return;
       }
-    } catch (e) {
-      setSyncStatus('💾 Salvo Automaticamente');
-    }
+
+      const val = snapshot.val();
+      if (val) {
+        sharedData = {
+          organistas: normalizarListaOrganistas(val.organistas),
+          eventos: Array.isArray(val.eventos) ? val.eventos : [],
+          escala: Array.isArray(val.escala) ? val.escala : []
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(sharedData));
+
+        const ano = document.getElementById('selecionarAno').value;
+        const mes = document.getElementById('selecionarMes').value;
+        garantirTodosDiasDoMes(ano, mes, false);
+        atualizarTudo();
+      } else {
+        // Caso o banco esteja vazio na primeira abertura, inicializa o mês atual no Firebase
+        const ano = document.getElementById('selecionarAno').value;
+        const mes = document.getElementById('selecionarMes').value;
+        garantirTodosDiasDoMes(ano, mes, false);
+        salvarDados();
+        atualizarTudo();
+      }
+      setSyncStatus('☁️ Sincronizado (Firebase)');
+    }, (error) => {
+      console.error('Erro Firebase:', error);
+      setSyncStatus('⚠️ Modo Offline (verifique regras do Firebase)');
+    });
 
     function ordenarOrganistas() {
-      sharedData.organistas.sort((a, b) => a.localeCompare(b, 'pt-BR', { sensitivity: 'base' }));
+      sharedData.organistas.sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR', { sensitivity: 'base' }));
     }
 
     function salvarDados() {
       ordenarOrganistas();
       localStorage.setItem(STORAGE_KEY, JSON.stringify(sharedData));
-      if (dbRef) {
-        ignorarProximoEventoRemoto = true;
-        setSyncStatus('⏳ Salvando...');
-        set(dbRef, sharedData)
-          .then(() => setSyncStatus('☁️ Salvo e Sincronizado'))
-          .catch(() => setSyncStatus('💾 Salvo Localmente'));
-      } else {
-        setSyncStatus('✅ Alterações Salvas');
+      ignorarProximoEventoRemoto = true;
+      setSyncStatus('⏳ Salvando no Firebase...');
+      set(dbRef, sharedData)
+        .then(() => setSyncStatus('☁️ Salvo no Firebase'))
+        .catch((err) => {
+          ignorarProximoEventoRemoto = false;
+          console.error('Erro ao salvar no Firebase:', err);
+          setSyncStatus('⚠️ Erro ao salvar na nuvem (salvo local)');
+        });
+    }
+
+    // Máscara de Telefone (XX) XXXXX-XXXX
+    window.mascaraTelefone = function(input) {
+      let v = input.value.replace(/\D/g, '');
+      if (v.length > 11) v = v.slice(0, 11);
+      if (v.length > 6) {
+        input.value = `(${v.slice(0, 2)}) ${v.slice(2, 7)}-${v.slice(7)}`;
+      } else if (v.length > 2) {
+        input.value = `(${v.slice(0, 2)}) ${v.slice(2)}`;
+      } else if (v.length > 0) {
+        input.value = `(${v}`;
       }
+    };
+
+    function formatarLinkWhatsApp(telefone, nome) {
+      const digitos = (telefone || '').replace(/\D/g, '');
+      if (!digitos) return '';
+      const numeroComDDI = digitos.startsWith('55') ? digitos : `55${digitos}`;
+      const mensagem = encodeURIComponent(`A Paz de Deus, irmã ${nome}!`);
+      return `https://wa.me/${numeroComDDI}?text=${mensagem}`;
     }
 
     // Tema Claro / Escuro
@@ -728,7 +810,7 @@
       btnElement.classList.add('active');
     };
 
-    // Formatação de Data (sempre sem filtrar datas passadas)
+    // Formatação de Data (exibe sempre todas as datas, inclusive passadas)
     function formatarDataInfo(dataISO) {
       if (!dataISO) return { ddmm: '--/--', ddd: '---', mes: '', ano: '' };
       const [ano, mes, dia] = dataISO.split('-').map(Number);
@@ -768,7 +850,6 @@
               });
             });
           } else {
-            // Cria a linha mesmo em branco para todos os dias do mês aparecerem
             sharedData.escala.push({
               id: `${dataISO}-0-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
               dataISO,
@@ -779,7 +860,6 @@
           }
           houveAlteracao = true;
         } else if (aplicarEventosNosVazios && eventosDoDiaSemana.length > 0) {
-          // Preenche eventos cadastrados caso o dia estivesse em branco
           if (itensDoDia.length === 1 && !itensDoDia[0].evento && !itensDoDia[0].meiaHora && !itensDoDia[0].culto) {
             itensDoDia[0].evento = `${eventosDoDiaSemana[0].nome} (${eventosDoDiaSemana[0].horario})`;
             for (let idx = 1; idx < eventosDoDiaSemana.length; idx++) {
@@ -823,7 +903,14 @@
       renderEscala();
     };
 
-    // CRUD Organistas (sempre em ordem alfabética e com botão Editar)
+    // Ícone SVG oficial do WhatsApp para link direto
+    const whatsappIconSVG = `
+      <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+        <path d="M16 2.667C8.64 2.667 2.667 8.64 2.667 16c0 2.353.613 4.647 1.78 6.667L2.667 29.333l6.84-1.793A13.28 13.28 0 0 0 16 29.333c7.36 0 13.333-5.973 13.333-13.333S23.36 2.667 16 2.667zm7.767 18.82c-.327.92-1.9 1.76-2.627 1.867-.673.1-1.527.14-2.467-.153-.573-.18-1.307-.42-2.247-.827-3.953-1.707-6.533-5.687-6.733-5.953-.2-.267-1.607-2.14-1.607-4.08 0-1.94 1.013-2.893 1.373-3.287.36-.393.787-.493 1.047-.493.26 0 .527.007.753.013.24.013.567-.093.887.673.327.787 1.113 2.713 1.213 2.913.1.2.167.433.033.693-.133.267-.2.433-.393.66-.2.227-.413.507-.593.68-.2.193-.407.407-.173.8.233.393 1.033 1.707 2.22 2.76 1.527 1.36 2.813 1.78 3.207 1.98.393.2.627.167.86-.1.233-.267.987-1.153 1.253-1.547.267-.393.527-.327.887-.193.367.133 2.313 1.093 2.707 1.287.393.2.66.293.753.46.1.167.1.953-.227 1.873z"/>
+      </svg>
+    `;
+
+    // CRUD Organistas (ordem alfabética, telefone e logo do WhatsApp ao lado do nome)
     function renderOrganistas() {
       ordenarOrganistas();
       const lista = document.getElementById('listaOrganistas');
@@ -833,47 +920,63 @@
       const filtroAtual = filtroOrg.value;
       filtroOrg.innerHTML = '<option value="">Filtrar Organista: Todas</option>';
 
-      sharedData.organistas.forEach((nome, index) => {
+      sharedData.organistas.forEach((org, index) => {
+        const waLink = formatarLinkWhatsApp(org.telefone, org.nome);
+        const waHtml = waLink
+          ? `<a href="${waLink}" target="_blank" rel="noopener noreferrer" class="wa-direct-link" title="Conversar com ${org.nome} no WhatsApp (${org.telefone})">${whatsappIconSVG}</a>`
+          : '';
+        const telTag = org.telefone ? `<span class="org-phone-tag">${org.telefone}</span>` : '';
+
         const li = document.createElement('li');
         li.innerHTML = `
-          <span>${nome}</span>
+          <div class="org-info">
+            <strong>${org.nome}</strong>
+            ${waHtml}
+            ${telTag}
+          </div>
           <div class="item-actions">
             <button class="btn-edit" onclick="iniciarEdicaoOrganista(${index})">Editar</button>
             <button class="btn-danger" onclick="removerOrganista(${index})">Excluir</button>
           </div>
         `;
         lista.appendChild(li);
-        filtroOrg.innerHTML += `<option value="${nome}">${nome}</option>`;
+        filtroOrg.innerHTML += `<option value="${org.nome}">${org.nome}</option>`;
       });
 
       filtroOrg.value = filtroAtual;
     }
 
     window.salvarOrganista = function() {
-      const input = document.getElementById('novaOrganistaNome');
-      const nome = input.value.trim();
+      const inputNome = document.getElementById('novaOrganistaNome');
+      const inputTel = document.getElementById('novaOrganistaTelefone');
+      const nome = inputNome.value.trim();
+      const telefone = inputTel.value.trim();
+
       if (!nome) return alert('Digite o nome da organista.');
 
       if (editandoOrgIndex !== null) {
-        const nomeAntigo = sharedData.organistas[editandoOrgIndex];
-        sharedData.organistas[editandoOrgIndex] = nome;
+        const nomeAntigo = sharedData.organistas[editandoOrgIndex].nome;
+        sharedData.organistas[editandoOrgIndex] = { nome, telefone };
         sharedData.escala.forEach(item => {
           if (item.meiaHora === nomeAntigo) item.meiaHora = nome;
           if (item.culto === nomeAntigo) item.culto = nome;
         });
         window.cancelarEdicaoOrganista();
       } else {
-        sharedData.organistas.push(nome);
+        sharedData.organistas.push({ nome, telefone });
       }
 
-      input.value = '';
+      inputNome.value = '';
+      inputTel.value = '';
       salvarDados();
       atualizarTudo();
     };
 
     window.iniciarEdicaoOrganista = function(index) {
       editandoOrgIndex = index;
-      document.getElementById('novaOrganistaNome').value = sharedData.organistas[index];
+      const org = sharedData.organistas[index];
+      document.getElementById('novaOrganistaNome').value = org.nome;
+      document.getElementById('novaOrganistaTelefone').value = org.telefone || '';
       document.getElementById('novaOrganistaNome').focus();
       document.getElementById('btnSalvarOrganista').textContent = 'Salvar Alteração';
       document.getElementById('btnCancelarOrg').style.display = 'inline-block';
@@ -882,6 +985,7 @@
     window.cancelarEdicaoOrganista = function() {
       editandoOrgIndex = null;
       document.getElementById('novaOrganistaNome').value = '';
+      document.getElementById('novaOrganistaTelefone').value = '';
       document.getElementById('btnSalvarOrganista').textContent = 'Cadastrar';
       document.getElementById('btnCancelarOrg').style.display = 'none';
     };
@@ -893,7 +997,7 @@
       atualizarTudo();
     };
 
-    // CRUD Eventos (com botão Editar)
+    // CRUD Eventos
     function renderEventos() {
       const lista = document.getElementById('listaEventos');
       lista.innerHTML = '';
@@ -972,7 +1076,6 @@
 
       document.getElementById('printMesTitulo').textContent = `${nomesMeses[mesSel]} / ${anoSel}`;
 
-      // Ordena cronologicamente do dia 01 ao último dia do mês
       sharedData.escala.sort((a, b) => a.dataISO.localeCompare(b.dataISO));
       tbody.innerHTML = '';
 
@@ -986,11 +1089,11 @@
         const isEmpty = !item.evento && !item.meiaHora && !item.culto;
 
         const opcoesOrgMeia = sharedData.organistas
-          .map(o => `<option value="${o}" ${o === item.meiaHora ? 'selected' : ''}>${o}</option>`)
+          .map(o => `<option value="${o.nome}" ${o.nome === item.meiaHora ? 'selected' : ''}>${o.nome}</option>`)
           .join('');
 
         const opcoesOrgCulto = sharedData.organistas
-          .map(o => `<option value="${o}" ${o === item.culto ? 'selected' : ''}>${o}</option>`)
+          .map(o => `<option value="${o.nome}" ${o.nome === item.culto ? 'selected' : ''}>${o.nome}</option>`)
           .join('');
 
         const eventoEscapado = (item.evento || '').replace(/"/g, '&quot;');
@@ -1098,7 +1201,7 @@
       renderEscala();
     }
 
-    // Inicialização automática no mês corrente (ex: Dezembro / 2026) mostrando o mês inteiro
+    // Inicialização automática no mês corrente
     const selAno = document.getElementById('selecionarAno');
     const selMes = document.getElementById('selecionarMes');
     if ([...selAno.options].some(o => o.value === anoAtualStr)) {
@@ -1106,13 +1209,10 @@
     }
     selMes.value = mesAtualStr;
 
-    const alterouInicial = garantirTodosDiasDoMes(selAno.value, selMes.value, false);
-    if (alterouInicial) {
-      salvarDados();
-    }
+    garantirTodosDiasDoMes(selAno.value, selMes.value, false);
     atualizarTudo();
   </script>
 </body>
 </html>
 Prévia Interativa
-Vou gerar também a prévia interativa para você visualizar a planilha com o mês completo aberto (incluindo o dia 01 e todas as datas até o fim do mês):
+Vou gerar a prévia interativa para você testar o cadastro do telefone e o ícone do WhatsApp na lista de organistas:

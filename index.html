@@ -4,16 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Rodízio de Organistas - Jd. Souza Ramos</title>
+  <!-- Biblioteca para gerar imagem da tabela (Print WhatsApp) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <style>
+    /* Variáveis de Tema (Claro e Escuro) */
     :root {
       --bg-body: #f1f5f9;
       --bg-card: #ffffff;
       --text-main: #1e293b;
       --text-muted: #64748b;
       --border-color: #cbd5e1;
-      --primary: #1e3a8a;
-      --primary-hover: #1d4ed8;
+      --primary: #172554;
+      --primary-hover: #1e3a8a;
       --accent-whatsapp: #16a34a;
       --accent-whatsapp-hover: #15803d;
       --warning: #d97706;
@@ -21,8 +23,6 @@
       --table-header-bg: #e2e8f0;
       --table-stripe: #f8fafc;
       --input-bg: #ffffff;
-      --logo-stroke: #000000;
-      --logo-fill-bg: #ffffff;
     }
 
     body.dark-theme {
@@ -40,8 +40,6 @@
       --table-header-bg: #334155;
       --table-stripe: #172033;
       --input-bg: #0f172a;
-      --logo-stroke: #f8fafc;
-      --logo-fill-bg: #1e293b;
     }
 
     * {
@@ -56,7 +54,7 @@
       color: var(--text-main);
       transition: background-color 0.25s, color 0.25s;
       padding: 12px;
-      text-align: center;
+      text-align: center; /* Tudo fora da planilha centralizado */
     }
 
     .container {
@@ -67,53 +65,127 @@
     /* Barra Superior */
     .top-bar {
       display: flex;
-      justify-content: flex-end;
+      justify-content: space-between;
+      align-items: center;
       margin-bottom: 8px;
+      gap: 8px;
+    }
+
+    .sync-badge {
+      background: var(--bg-card);
+      color: var(--text-muted);
+      border: 1px solid var(--border-color);
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sync-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #94a3b8;
+      display: inline-block;
+    }
+
+    .sync-dot.online {
+      background: #22c55e;
+      box-shadow: 0 0 6px #22c55e;
     }
 
     .btn-theme {
       background: var(--bg-card);
       color: var(--text-main);
       border: 1px solid var(--border-color);
-      padding: 6px 14px;
+      padding: 7px 14px;
       border-radius: 20px;
       font-size: 0.85rem;
       cursor: pointer;
       font-weight: 600;
+      transition: all 0.2s;
     }
 
-    /* Cabeçalho Oficial */
+    /* Cabeçalho com Logo e Título */
     header {
       background: var(--bg-card);
       border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 18px 12px;
+      border-radius: 14px;
+      padding: 20px 14px;
       margin-bottom: 14px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
     }
 
-    .logo-box {
+    .logo-wrapper {
       display: flex;
-      justify-content: center;
+      flex-direction: column;
       align-items: center;
+      justify-content: center;
       margin-bottom: 12px;
     }
 
-    .ccb-logo-svg {
+    .logo-frame {
       width: 240px;
       max-width: 85%;
+      height: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: #ffffff;
+      border-radius: 6px;
+      padding: 4px;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+      transition: transform 0.2s, background-color 0.25s;
+    }
+
+    body.dark-theme .logo-frame {
+      background: #1e293b;
+    }
+
+    .logo-frame:hover {
+      transform: scale(1.02);
+    }
+
+    .logo-frame img,
+    .logo-frame svg {
+      width: 100%;
       height: auto;
       display: block;
     }
 
+    /* Inversão automática das cores do SVG oficial no tema escuro */
+    body.dark-theme .ccb-svg-stroke {
+      stroke: #f8fafc;
+    }
+    body.dark-theme .ccb-svg-fill {
+      fill: #f8fafc;
+    }
+    body.dark-theme .ccb-svg-bg {
+      fill: #1e293b;
+    }
+    body.dark-theme .ccb-svg-ccb-text {
+      fill: #1e293b;
+    }
+
+    .logo-hint {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
     h1 {
-      font-size: 1.4rem;
+      font-size: 1.45rem;
       font-weight: 700;
       line-height: 1.3;
       color: var(--text-main);
     }
 
-    /* Abas */
+    /* Navegação por Abas */
     .tabs {
       display: flex;
       justify-content: center;
@@ -127,7 +199,7 @@
       color: var(--text-main);
       border: 1px solid var(--border-color);
       padding: 10px 18px;
-      border-radius: 8px;
+      border-radius: 10px;
       font-weight: 600;
       cursor: pointer;
       font-size: 0.95rem;
@@ -140,14 +212,14 @@
       border-color: var(--primary);
     }
 
-    /* Seções */
+    /* Seções / Cards */
     .section {
       display: none;
       background: var(--bg-card);
       border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 16px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+      border-radius: 14px;
+      padding: 18px 14px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
     }
 
     .section.active {
@@ -157,6 +229,26 @@
     .section h2 {
       font-size: 1.15rem;
       margin-bottom: 14px;
+    }
+
+    /* Mensagem de Feedback (substitui alert/confirm) */
+    .toast-box {
+      display: none;
+      max-width: 520px;
+      margin: 0 auto 12px auto;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      background: #dbeafe;
+      color: #1e3a8a;
+      border: 1px solid #93c5fd;
+    }
+
+    .toast-box.error {
+      background: #fee2e2;
+      color: #991b1b;
+      border-color: #fca5a5;
     }
 
     /* Formulários Centralizados */
@@ -171,39 +263,37 @@
     .form-row {
       display: flex;
       justify-content: center;
-      align-items: center;
       gap: 8px;
       flex-wrap: wrap;
       width: 100%;
-    }
-
-    label.field-label {
-      font-weight: 700;
-      font-size: 0.92rem;
     }
 
     input, select {
       background: var(--input-bg);
       color: var(--text-main);
       border: 1px solid var(--border-color);
-      border-radius: 6px;
+      border-radius: 8px;
       padding: 9px 12px;
       font-size: 0.92rem;
       text-align: center;
     }
 
     button {
-      cursor: pointer;
-      transition: opacity 0.2s, background-color 0.2s;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+
+    button:active {
+      transform: scale(0.98);
     }
 
     button.btn-primary {
       background: var(--primary);
       color: #fff;
       border: none;
-      border-radius: 6px;
-      padding: 9px 16px;
+      border-radius: 8px;
+      padding: 9px 18px;
       font-weight: 600;
+      cursor: pointer;
       font-size: 0.92rem;
     }
 
@@ -211,23 +301,14 @@
       background: var(--primary-hover);
     }
 
-    button.btn-secondary {
-      background: transparent;
-      color: var(--text-main);
-      border: 1px solid var(--border-color);
-      border-radius: 6px;
-      padding: 8px 14px;
-      font-weight: 600;
-      font-size: 0.88rem;
-    }
-
     button.btn-whatsapp {
       background: var(--accent-whatsapp);
       color: #fff;
       border: none;
-      border-radius: 6px;
+      border-radius: 8px;
       padding: 10px 18px;
       font-weight: 700;
+      cursor: pointer;
       font-size: 0.95rem;
       display: inline-flex;
       align-items: center;
@@ -242,36 +323,47 @@
       background: transparent;
       color: var(--warning);
       border: 1px solid var(--warning);
-      border-radius: 4px;
-      padding: 3px 8px;
-      font-size: 0.78rem;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 0.8rem;
       font-weight: 600;
+      cursor: pointer;
     }
 
     button.btn-danger {
       background: transparent;
       color: var(--danger);
       border: 1px solid var(--danger);
-      border-radius: 4px;
-      padding: 3px 8px;
-      font-size: 0.78rem;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 0.8rem;
       font-weight: 600;
+      cursor: pointer;
     }
 
-    /* Barra de Controle do Mês e Filtros */
-    .month-selector-bar {
-      background: var(--table-stripe);
-      border: 1px solid var(--border-color);
-      border-radius: 8px;
-      padding: 12px;
-      margin-bottom: 12px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
+    button.btn-save-inline {
+      background: var(--accent-whatsapp);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
     }
 
+    button.btn-cancel-inline {
+      background: var(--text-muted);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Barra de Filtros e Ações da Escala */
     .toolbar {
       display: flex;
       justify-content: center;
@@ -283,30 +375,18 @@
       border-bottom: 1px dashed var(--border-color);
     }
 
-    details.avulso-box {
-      margin-bottom: 12px;
-    }
-
-    details.avulso-box summary {
-      cursor: pointer;
-      font-size: 0.88rem;
-      color: var(--primary);
-      font-weight: 600;
-      margin-bottom: 8px;
-      list-style: none;
-    }
-
-    /* Planilha Estilo Excel - JUSTIFICADA À ESQUERDA */
+    /* Estilo Planilha Excel - JUSTIFICADO À ESQUERDA */
     .table-wrapper {
       overflow-x: auto;
       width: 100%;
       border: 1px solid var(--border-color);
-      border-radius: 6px;
+      border-radius: 8px;
     }
 
     #area-print {
       background: var(--bg-card);
       padding: 12px;
+      border-radius: 10px;
     }
 
     .print-header {
@@ -315,78 +395,35 @@
       margin-bottom: 14px;
     }
 
-    .print-header .ccb-logo-svg {
-      width: 190px;
+    .print-logo-box {
+      width: 210px;
+      max-width: 80%;
       margin: 0 auto 8px auto;
+      background: transparent;
+      overflow: hidden;
+    }
+
+    .print-logo-box img,
+    .print-logo-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
     }
 
     .print-header h3 {
-      font-size: 1.15rem;
+      font-size: 1.2rem;
       color: var(--text-main);
       line-height: 1.3;
     }
 
-    .print-subtitle {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      margin-top: 2px;
-      font-weight: 600;
-    }
-
     table {
-      width: 100%;
-      border-collapse: collapse;
-      text-align: left !important;
-      font-size: 0.9rem;
-    }
-
-    th, td {
-      border: 1px solid var(--border-color);
-      padding: 7px 10px;
-      text-align: left !important;
-      vertical-align: middle;
-    }
-
-    th {
-      background-color: var(--table-header-bg);
-      font-weight: 700;
-      text-transform: uppercase !important;
-      white-space: nowrap;
-      letter-spacing: 0.03em;
-    }
-
-    tr:nth-child(even) {
-      background-color: var(--table-stripe);
-    }
-
-    td select {
+    td select, td input.cell-input {
       width: 100%;
       min-width: 115px;
       padding: 5px 6px;
       text-align: left;
-      border-radius: 4px;
+      border-radius: 6px;
       font-size: 0.88rem;
-    }
-
-    /* Listas de Cadastro */
-    .item-list {
-      list-style: none;
-      max-width: 540px;
-      margin: 0 auto;
-    }
-
-    .item-list li {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 9px 12px;
-      border-bottom: 1px solid var(--border-color);
-      gap: 8px;
-    }
-
-    .item-actions {
-      display: flex;
-      gap: 6px;
     }
 
     .badge-dia {
@@ -401,14 +438,60 @@
       margin-right: 6px;
     }
 
-    /* Modo de Captura do Print */
+    .month-selector-bar {
+      background: var(--table-stripe);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Listas de Cadastro (Organistas e Eventos) */
+    .item-list {
+      list-style: none;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .item-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-color);
+      flex-wrap: wrap;
+    }
+
+    .item-actions {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .edit-inline-inputs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+      flex: 1;
+    }
+
+    .edit-inline-inputs input {
+      padding: 5px 8px;
+      font-size: 0.88rem;
+      text-align: left;
+    }
+
+    /* Ajustes durante a captura do Print */
     .printing-mode .no-print {
-      display: none !important;
-    }
-    .printing-mode .print-header {
-      display: block !important;
-    }
-    .printing-mode select {
+    .printing-mode select,
+    .printing-mode input.cell-input {
       border: none !important;
       background: transparent !important;
       appearance: none;
@@ -422,43 +505,73 @@
 <body>
 
   <div class="container">
-    <!-- Botão Tema Claro/Escuro -->
+    <!-- Barra Superior com Status de Sincronização e Tema -->
     <div class="top-bar">
+      <div class="sync-badge" id="syncStatus">
+        <span class="sync-dot" id="syncDot"></span>
+        <span id="syncText">Conectando...</span>
+      </div>
       <button class="btn-theme" onclick="toggleTheme()" id="themeBtn">🌙 Tema Escuro</button>
     </div>
 
-    <!-- Cabeçalho com Logo Oficial CCB -->
+    <!-- Cabeçalho Principal -->
     <header>
-      <div class="logo-box" id="headerLogoContainer">
-        <!-- SVG Oficial CCB -->
-        <svg class="ccb-logo-svg" viewBox="0 0 500 250" xmlns="http://www.w3.org/2000/svg">
-          <rect x="0" y="0" width="500" height="250" fill="var(--logo-fill-bg)"/>
-          <!-- Moldura externa com recortes laterais -->
-          <path d="M 10 10 L 145 10 L 145 36 L 155 32 L 155 6 L 345 6 L 345 32 L 355 36 L 355 10 L 490 10 L 490 78 Q 470 125 490 172 L 490 240 L 345 240 L 345 218 L 355 214 L 355 232 L 482 232 L 482 175 Q 460 125 482 75 L 482 18 L 363 18 L 363 40 L 345 33 L 345 45 Q 250 20 155 45 L 155 33 L 137 40 L 137 18 L 18 18 L 18 75 Q 40 125 18 175 L 18 232 L 145 232 L 145 214 L 155 218 L 155 240 L 10 240 L 10 172 Q 30 125 10 78 Z" fill="var(--logo-stroke)"/>
-          <!-- Faixa superior CCB -->
-          <path d="M 162 8 L 338 8 L 338 41 Q 250 18 162 41 Z" fill="var(--logo-stroke)"/>
-          <!-- Letras C C B recortadas em arco -->
-          <g fill="var(--logo-fill-bg)">
-            <!-- Primeiro C -->
-            <path d="M 218 11 L 218 17 L 176 19 L 176 34 L 218 30 L 218 36 L 169 40 L 169 12 Z"/>
-            <!-- Segundo C -->
-            <path d="M 277 11 L 277 17 L 235 17 L 235 30 L 277 30 L 277 36 L 228 36 L 228 11 Z"/>
-            <!-- Letra B -->
-            <path d="M 286 11 L 326 11 C 334 11 336 20 329 24 C 337 27 336 39 325 39 L 286 35 Z M 293 16 L 293 21 L 323 22 C 327 22 327 16 323 16 Z M 293 26 L 293 31 L 323 34 C 328 34 328 27 323 27 Z"/>
-          </g>
-          <!-- Fita inferior curva -->
-          <path d="M 145 204 Q 250 232 355 204 L 355 224 Q 250 250 145 224 Z" fill="none" stroke="var(--logo-stroke)" stroke-width="3"/>
-          <path d="M 155 198 Q 250 225 345 198 L 345 218 Q 250 244 155 218 Z" fill="var(--logo-fill-bg)" stroke="var(--logo-stroke)" stroke-width="3"/>
-          <!-- Texto Oficial -->
-          <text x="250" y="102" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="33" letter-spacing="0.5" fill="var(--logo-stroke)">CONGREGAÇÃO CRISTÃ</text>
-          <text x="250" y="140" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="33" fill="var(--logo-stroke)">NO</text>
-          <text x="250" y="178" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="33" letter-spacing="1" fill="var(--logo-stroke)">BRASIL</text>
-        </svg>
+      <div class="logo-wrapper">
+        <label class="logo-frame" title="Clique se desejar substituir o logo">
+          <img id="logoImg" style="display:none;" alt="Logo Congregação Cristã no Brasil" />
+          <!-- Logotipo Oficial Retangular CCB em SVG Vetorial -->
+          <svg id="logoDefaultSvg" viewBox="0 0 600 300" xmlns="http://www.w3.org/2000/svg" aria-label="Congregação Cristã no Brasil">
+            <!-- Fundo -->
+            <rect class="ccb-svg-bg" x="0" y="0" width="600" height="300" fill="#ffffff" />
+
+            <!-- Moldura Externa Dupla com Entalhes Laterais -->
+            <path class="ccb-svg-stroke" d="M 10,12 L 180,12 L 180,44 L 194,39 L 194,6 L 406,6 L 406,39 L 420,44 L 420,12 L 590,12 L 590,92 C 566,125 566,175 590,208 L 590,292 L 420,292 L 420,256 L 406,261 L 406,294 L 194,294 L 194,261 L 180,256 L 180,292 L 10,292 L 10,208 C 34,175 34,125 10,92 Z"
+                  fill="none" stroke="#000000" stroke-width="4" stroke-linejoin="miter" />
+
+            <!-- Linha Interna da Moldura -->
+            <path class="ccb-svg-stroke" d="M 18,20 L 172,20 L 172,47 L 194,39 M 406,39 L 428,47 L 428,20 L 582,20 L 582,89 C 556,125 556,175 582,211 L 582,284 L 428,284 L 428,253 L 406,261 M 194,261 L 172,253 L 172,284 L 18,284 L 18,211 C 44,175 44,125 18,89 Z"
+                  fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="miter" />
+
+            <!-- Faixa Superior Curva (Fundo Preto para CCB) -->
+            <path class="ccb-svg-fill ccb-svg-stroke" d="M 194,6 L 406,6 L 406,46 Q 300,26 194,46 Z"
+                  fill="#000000" stroke="#000000" stroke-width="3" />
+
+            <!-- Aba Inferior do Topo Curvo -->
+            <path class="ccb-svg-stroke" d="M 180,44 Q 300,22 420,44 L 420,53 Q 300,31 180,53 Z"
+                  fill="none" stroke="#000000" stroke-width="3" />
+
+            <!-- Letras CCB Estilizadas em Branco -->
+            <g class="ccb-svg-ccb-text" fill="#ffffff">
+              <!-- Primeiro C -->
+              <path d="M 262,10 L 208,10 C 202,10 199,13 199,19 L 199,37 C 199,42 203,44 209,43 L 262,36 L 262,28 L 210,34 L 210,18 L 262,18 Z" />
+              <!-- Segundo C -->
+              <path d="M 332,10 L 278,10 C 272,10 269,13 269,19 L 269,32 C 269,37 272,39 278,39 L 332,37 L 332,29 L 280,31 L 280,18 L 332,18 Z" />
+              <!-- Letra B -->
+              <path d="M 340,10 L 390,10 C 398,10 402,14 402,19 C 402,23 399,25 395,26 C 400,27 403,30 403,35 C 403,41 398,44 390,43 L 340,38 Z M 351,17 L 351,23 L 387,23 C 390,23 392,22 392,20 C 392,18 390,17 387,17 Z M 351,29 L 351,33 L 388,36 C 391,36 393,35 393,33 C 393,30 391,29 388,29 Z" />
+            </g>
+
+            <!-- Fita Inferior Curva -->
+            <path class="ccb-svg-stroke" d="M 194,251 Q 300,273 406,251 L 406,286 Q 300,304 194,286 Z"
+                  fill="none" stroke="#000000" stroke-width="3.2" />
+            <path class="ccb-svg-stroke" d="M 180,256 Q 300,278 420,256"
+                  fill="none" stroke="#000000" stroke-width="3" />
+
+            <!-- Texto Centralizado -->
+            <text class="ccb-svg-fill" x="300" y="122" fill="#000000" font-size="38" font-weight="800" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" letter-spacing="1.2">CONGREGAÇÃO CRISTÃ</text>
+            <text class="ccb-svg-fill" x="300" y="170" fill="#000000" font-size="38" font-weight="800" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" letter-spacing="1.5">NO</text>
+            <text class="ccb-svg-fill" x="300" y="218" fill="#000000" font-size="38" font-weight="800" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" letter-spacing="1.5">BRASIL</text>
+          </svg>
+          <input type="file" id="logoInput" accept="image/*" style="display:none;" onchange="uploadLogo(event)" />
+        </label>
+        <span class="logo-hint">Logotipo oficial (clique na moldura se desejar substituir a imagem)</span>
       </div>
       <h1>Rodízio de Organistas<br>Jd. Souza Ramos</h1>
     </header>
 
-    <!-- Navegação por Abas -->
+    <!-- Caixa de Mensagem -->
+    <div id="toastBox" class="toast-box"></div>
+
+    <!-- Navegação -->
     <nav class="tabs">
       <button class="tab-btn active" onclick="openTab('tab-escala', this)">📅 Planilha / Escala</button>
       <button class="tab-btn" onclick="openTab('tab-organistas', this)">🎹 Organistas</button>
@@ -469,19 +582,18 @@
     <section id="tab-escala" class="section active">
       <h2>Preenchimento e Consulta da Escala</h2>
 
-      <!-- Seleção de Ano e Mês que preenche automaticamente o mês completo -->
+      <!-- Seleção de Ano e Mês: Abre TODOS os dias do mês automaticamente -->
       <div class="month-selector-bar">
-        <label class="field-label" for="selecionarAno">Ano:</label>
-        <select id="selecionarAno" onchange="aoSelecionarMesCompleto()">
+        <label for="selecionarAno"><strong>Ano:</strong></label>
+        <select id="selecionarAno" onchange="aoAlterarMesOuAno()">
           <option value="2025">2025</option>
           <option value="2026" selected>2026</option>
           <option value="2027">2027</option>
           <option value="2028">2028</option>
         </select>
 
-        <label class="field-label" for="selecionarMes">Mês:</label>
-        <select id="selecionarMes" onchange="aoSelecionarMesCompleto()">
-          <option value="">-- Selecione o Mês --</option>
+        <label for="selecionarMes"><strong>Mês:</strong></label>
+        <select id="selecionarMes" onchange="aoAlterarMesOuAno()">
           <option value="01">Janeiro</option>
           <option value="02">Fevereiro</option>
           <option value="03">Março</option>
@@ -496,20 +608,21 @@
           <option value="12">Dezembro</option>
         </select>
 
-        <button class="btn-secondary" onclick="regerarMesAtual()" title="Atualizar dias do mês conforme os eventos cadastrados">🔄 Atualizar Dias do Mês</button>
+        <button class="btn-primary" onclick="adicionarEventoExtraNoMes()">+ Incluir Culto/Evento Extra</button>
       </div>
 
-      <!-- Opção recolhível para incluir data/evento avulso -->
-      <details class="avulso-box">
-        <summary>+ Incluir data/evento avulso manualmente</summary>
-        <div class="form-row" style="margin-top:8px;">
+      <!-- Barra para incluir evento extra em uma data específica do mês -->
+      <div class="form-group" id="boxEventoExtra" style="display:none; background: var(--table-stripe); padding: 12px; border-radius: 10px; border: 1px dashed var(--border-color);">
+        <div class="form-row">
           <input type="date" id="escalaData" title="Data do Culto/Evento" />
-          <select id="escalaEvento"></select>
+          <input type="text" id="escalaEvento" list="sugestoesEventos" placeholder="Evento e horário (ex: culto oficial 19:30)" />
+          <datalist id="sugestoesEventos"></datalist>
           <select id="escalaMeiaHora"></select>
           <select id="escalaCulto"></select>
-          <button class="btn-primary" onclick="adicionarLinhaEscala()">Incluir</button>
+          <button class="btn-primary" onclick="adicionarLinhaEscala()">Salvar Linha</button>
+          <button class="btn-cancel-inline" onclick="document.getElementById('boxEventoExtra').style.display='none'">Fechar</button>
         </div>
-      </details>
+      </div>
 
       <!-- Filtros estilo Excel e Botão Print WhatsApp -->
       <div class="toolbar">
@@ -528,15 +641,20 @@
           <option value="">Filtrar Organista: Todas</option>
         </select>
 
+        <label style="font-size: 0.86rem; display: inline-flex; align-items: center; gap: 5px; cursor: pointer;">
+          <input type="checkbox" id="ocultarVaziosPrint" />
+          Ocultar dias em branco no Print
+        </label>
+
         <button class="btn-whatsapp" onclick="gerarPrintWhatsApp()">📲 Print / Enviar WhatsApp</button>
       </div>
 
       <!-- Área que será capturada no Print -->
       <div id="area-print">
         <div class="print-header" id="printHeader">
-          <div id="printLogoClone"></div>
-          <h3>Rodízio de Organistas - Jd. Souza Ramos</h3>
-          <div class="print-subtitle" id="printMesTitulo"></div>
+          <div class="print-logo-box" id="printLogoContainer"></div>
+          <h3>Rodízio de Organistas<br>Jd. Souza Ramos</h3>
+          <p id="printSubtituloMes" style="font-size: 0.92rem; color: var(--text-muted); margin-top: 4px; font-weight: 600;"></p>
         </div>
 
         <div class="table-wrapper">
@@ -559,12 +677,11 @@
 
     <!-- ABA 2: CADASTRO DE ORGANISTAS -->
     <section id="tab-organistas" class="section">
-      <h2>Cadastro de Organistas</h2>
+      <h2>Cadastro de Organistas (Ordem Alfabética)</h2>
       <div class="form-group">
         <div class="form-row">
           <input type="text" id="novaOrganistaNome" placeholder="Nome da organista (ex: Karina)" />
-          <button class="btn-primary" id="btnSalvarOrganista" onclick="salvarOrganista()">Cadastrar</button>
-          <button class="btn-secondary" id="btnCancelarOrg" style="display:none;" onclick="cancelarEdicaoOrganista()">Cancelar</button>
+          <button class="btn-primary" onclick="adicionarOrganista()">Cadastrar</button>
         </div>
       </div>
       <ul class="item-list" id="listaOrganistas"></ul>
@@ -573,31 +690,36 @@
     <!-- ABA 3: CADASTRO DE EVENTOS -->
     <section id="tab-eventos" class="section">
       <h2>Cadastro de Eventos e Horários</h2>
-      <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:12px;">
-        Os dias da semana marcados abaixo são usados para preencher automaticamente o mês completo na escala.
+      <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 12px;">
+        Vincule um dia da semana para preencher automaticamente o evento ao abrir o mês (ou deixe em "Avulso" para preencher manualmente).
       </p>
       <div class="form-group">
         <div class="form-row">
-          <select id="novoEventoDia" title="Dia da semana do evento">
+          <select id="novoEventoDia" title="Dia da semana">
+            <option value="">Avulso (sem dia fixo)</option>
             <option value="dom">dom (Domingo)</option>
             <option value="seg">seg (Segunda)</option>
             <option value="ter">ter (Terça)</option>
             <option value="qua">qua (Quarta)</option>
             <option value="qui">qui (Quinta)</option>
-            <option value="sex" selected>sex (Sexta)</option>
+            <option value="sex">sex (Sexta)</option>
             <option value="sáb">sáb (Sábado)</option>
           </select>
           <input type="text" id="novoEventoNome" placeholder="Nome (ex: culto oficial)" />
           <input type="time" id="novoEventoHorario" value="19:30" />
-          <button class="btn-primary" id="btnSalvarEvento" onclick="salvarEvento()">Cadastrar</button>
-          <button class="btn-secondary" id="btnCancelarEv" style="display:none;" onclick="cancelarEdicaoEvento()">Cancelar</button>
+          <button class="btn-primary" onclick="adicionarEvento()">Cadastrar</button>
         </div>
       </div>
       <ul class="item-list" id="listaEventos"></ul>
     </section>
   </div>
 
-  <script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // Dias da semana abreviados ("ddd")
     const diasSemana = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
     const nomesMeses = {
       '01': 'Janeiro', '02': 'Fevereiro', '03': 'Março', '04': 'Abril',
@@ -605,13 +727,15 @@
       '09': 'Setembro', '10': 'Outubro', '11': 'Novembro', '12': 'Dezembro'
     };
 
-    let editandoOrgIndex = null;
-    let editandoEvIndex = null;
+    let editandoOrganistaIndex = -1;
+    let editandoEventoIndex = -1;
+    let db = null;
+    let sharedDocRef = null;
+    let cloudReady = false;
 
-    let state = JSON.parse(localStorage.getItem('rodizio_jd_souza_ramos_v2')) || {
-      theme: 'light',
-      anoSelecionado: '2026',
-      mesSelecionado: '03',
+    // Estado inicial padrão (com fallback offline)
+    const defaultState = {
+      logo: '',
       organistas: ['Ana Paula', 'Beatriz', 'Camila', 'Karina'],
       eventos: [
         { dia: 'dom', nome: 'culto oficial', horario: '18:30' },
@@ -621,42 +745,208 @@
       escala: []
     };
 
-    function ordenarOrganistas() {
+    let localSaved = {};
+    try {
+      localSaved = JSON.parse(localStorage.getItem('rodizio_jd_souza_ramos_shared')) || {};
+    } catch (e) {
+      localSaved = {};
+    }
+
+    let state = {
+      logo: localSaved.logo || defaultState.logo,
+      organistas: Array.isArray(localSaved.organistas) ? localSaved.organistas : [...defaultState.organistas],
+      eventos: Array.isArray(localSaved.eventos) ? localSaved.eventos : [...defaultState.eventos],
+      escala: Array.isArray(localSaved.escala) ? localSaved.escala : []
+    };
+
+    let currentTheme = localStorage.getItem('rodizio_theme_pref') || 'light';
+
+    // Inicializar Sincronização em Nuvem (Firestore Público Compartilhado)
+    async function inicializarNuvem() {
+      const syncDot = document.getElementById('syncDot');
+      const syncText = document.getElementById('syncText');
+
+      try {
+        if (typeof __firebase_config === 'undefined' || !__firebase_config) {
+          syncText.textContent = 'Modo Local (Salvo no Navegador)';
+          return;
+        }
+
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        db = getFirestore(app);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        const user = auth.currentUser;
+        if (!user) {
+          syncText.textContent = 'Modo Local';
+          return;
+        }
+
+        // Caminho público compartilhado entre todos os usuários da congregação
+        sharedDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'rodizio_congregacao', 'jd_souza_ramos');
+
+        onSnapshot(
+          sharedDocRef,
+          (snapshot) => {
+            cloudReady = true;
+            syncDot.classList.add('online');
+            syncText.textContent = 'Sincronizado em Tempo Real';
+
+            if (snapshot.exists()) {
+              const data = snapshot.data();
+              state.logo = data.logo || '';
+              state.organistas = Array.isArray(data.organistas) ? data.organistas : [];
+              state.eventos = Array.isArray(data.eventos) ? data.eventos : [];
+              state.escala = Array.isArray(data.escala) ? data.escala : [];
+
+              localStorage.setItem('rodizio_jd_souza_ramos_shared', JSON.stringify(state));
+              garantirDiasDoMesAtual(false);
+              atualizarTudo();
+            } else {
+              // Primeiro acesso na nuvem: grava o estado inicial
+              garantirDiasDoMesAtual(false);
+              salvarDados(true);
+            }
+          },
+          (error) => {
+            console.error('Erro na sincronização em tempo real:', error);
+            syncDot.classList.remove('online');
+            syncText.textContent = 'Offline (Salvo Localmente)';
+          }
+        );
+      } catch (err) {
+        console.error('Falha ao conectar nuvem:', err);
+        syncText.textContent = 'Offline (Salvo Localmente)';
+      }
+    }
+
+    // Ordenação alfabética em Português (pt-BR)
+    function ordenarOrganistasAlfabeticamente() {
       state.organistas.sort((a, b) => a.localeCompare(b, 'pt-BR', { sensitivity: 'base' }));
     }
 
-    function salvarDados() {
-      ordenarOrganistas();
-      localStorage.setItem('rodizio_jd_souza_ramos_v2', JSON.stringify(state));
+    async function salvarDados(ignorarRender = false) {
+      ordenarOrganistasAlfabeticamente();
+      try {
+        localStorage.setItem('rodizio_jd_souza_ramos_shared', JSON.stringify(state));
+      } catch (e) {
+        console.warn('Aviso localStorage:', e);
+      }
+
+      if (cloudReady && sharedDocRef) {
+        try {
+          await setDoc(sharedDocRef, {
+            logo: state.logo || '',
+            organistas: state.organistas,
+            eventos: state.eventos,
+            escala: state.escala,
+            atualizadoEm: new Date().toISOString()
+          });
+        } catch (err) {
+          console.error('Erro ao salvar na nuvem:', err);
+          mostrarMensagem('Erro ao sincronizar na nuvem. Verifique sua conexão.', true);
+        }
+      }
+
+      if (!ignorarRender) {
+        atualizarTudo();
+      }
     }
 
-    // Tema Claro / Escuro
+    function mostrarMensagem(texto, isError = false) {
+      const box = document.getElementById('toastBox');
+      box.textContent = texto;
+      box.className = isError ? 'toast-box error' : 'toast-box';
+      box.style.display = 'block';
+      clearTimeout(box._timer);
+      box._timer = setTimeout(() => {
+        box.style.display = 'none';
+      }, 3200);
+    }
+
+    // Tema Claro / Escuro (preferência individual por aparelho)
     function aplicarTema() {
       const btn = document.getElementById('themeBtn');
-      if (state.theme === 'dark') {
+      if (currentTheme === 'dark') {
         document.body.classList.add('dark-theme');
         btn.textContent = '☀️ Tema Claro';
       } else {
         document.body.classList.remove('dark-theme');
         btn.textContent = '🌙 Tema Escuro';
       }
+      sincronizarLogoPrint();
     }
 
-    function toggleTheme() {
-      state.theme = state.theme === 'light' ? 'dark' : 'light';
-      salvarDados();
+    window.toggleTheme = function () {
+      currentTheme = currentTheme === 'light' ? 'dark' : 'light';
+      localStorage.setItem('rodizio_theme_pref', currentTheme);
       aplicarTema();
+    };
+
+    // Logo Oficial (SVG ou Imagem Personalizada)
+    function sincronizarLogoPrint() {
+      const printContainer = document.getElementById('printLogoContainer');
+      if (state.logo) {
+        printContainer.innerHTML = `<img src="${state.logo}" alt="Logo Congregação" />`;
+      } else {
+        const svgOriginal = document.getElementById('logoDefaultSvg');
+        const svgClone = svgOriginal.cloneNode(true);
+        svgClone.removeAttribute('id');
+
+        const isDark = currentTheme === 'dark';
+        svgClone.querySelectorAll('.ccb-svg-bg').forEach(el => el.setAttribute('fill', isDark ? '#1e293b' : '#ffffff'));
+        svgClone.querySelectorAll('.ccb-svg-stroke').forEach(el => el.setAttribute('stroke', isDark ? '#f8fafc' : '#000000'));
+        svgClone.querySelectorAll('.ccb-svg-fill').forEach(el => el.setAttribute('fill', isDark ? '#f8fafc' : '#000000'));
+        svgClone.querySelectorAll('.ccb-svg-ccb-text').forEach(el => el.setAttribute('fill', isDark ? '#1e293b' : '#ffffff'));
+
+        printContainer.innerHTML = '';
+        printContainer.appendChild(svgClone);
+      }
     }
 
-    // Abas
-    function openTab(tabId, btnElement) {
+    function aplicarLogo() {
+      const img = document.getElementById('logoImg');
+      const svg = document.getElementById('logoDefaultSvg');
+      if (state.logo) {
+        img.src = state.logo;
+        img.style.display = 'block';
+        svg.style.display = 'none';
+      } else {
+        img.style.display = 'none';
+        svg.style.display = 'block';
+      }
+      sincronizarLogoPrint();
+    }
+
+    window.uploadLogo = function (event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        state.logo = e.target.result;
+        salvarDados();
+        mostrarMensagem('Logotipo atualizado e sincronizado!');
+      };
+      reader.readAsDataURL(file);
+    };
+
+    // Navegação de Abas
+    window.openTab = function (tabId, btnElement) {
       document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
       document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
       document.getElementById(tabId).classList.add('active');
       btnElement.classList.add('active');
-    }
+    };
 
-    // Utilitário de Data
+    // Formatação de Data (DD/MM e ddd)
     function formatarDataInfo(dataISO) {
       if (!dataISO) return { ddmm: '--/--', ddd: '---', mes: '', ano: '' };
       const [ano, mes, dia] = dataISO.split('-').map(Number);
@@ -667,112 +957,107 @@
       return { ddmm: `${dd}/${mm}`, ddd, mes: mm, ano: String(ano) };
     }
 
-    // Preencher o mês completo automaticamente
-    function preencherMesCompleto(anoStr, mesStr, forcarRegeracao = false) {
-      if (!anoStr || !mesStr) return;
+    // Abre TODOS os dias do mês selecionado (do dia 1 ao último dia), mesmo que em branco
+    function garantirDiasDoMesAtual(deveSalvar = true) {
+      const anoStr = document.getElementById('selecionarAno').value;
+      const mesStr = document.getElementById('selecionarMes').value;
+      if (!anoStr || !mesStr) return false;
+
       const ano = parseInt(anoStr, 10);
       const mes = parseInt(mesStr, 10);
       const totalDias = new Date(ano, mes, 0).getDate();
-      const prefixoMes = `${anoStr}-${mesStr}`;
-
-      const jaExisteNoMes = state.escala.some(item => item.dataISO.startsWith(prefixoMes));
-      if (jaExisteNoMes && !forcarRegeracao) {
-        return; // Mantém o mês já preenchido
-      }
-
-      // Guarda escolhas já feitas caso esteja atualizando
-      const mapaExistente = {};
-      state.escala.forEach(item => {
-        if (item.dataISO.startsWith(prefixoMes)) {
-          mapaExistente[`${item.dataISO}|${item.evento}`] = {
-            meiaHora: item.meiaHora,
-            culto: item.culto
-          };
-        }
-      });
-
-      // Remove registros antigos deste mês para recriar em ordem
-      state.escala = state.escala.filter(item => !item.dataISO.startsWith(prefixoMes));
+      let adicionouNovoDia = false;
 
       for (let dia = 1; dia <= totalDias; dia++) {
-        const dt = new Date(ano, mes - 1, dia);
-        const ddd = diasSemana[dt.getDay()];
         const dd = String(dia).padStart(2, '0');
         const dataISO = `${anoStr}-${mesStr}-${dd}`;
+        const jaExiste = state.escala.some(item => item.dataISO === dataISO);
 
-        // Busca eventos cadastrados para este dia da semana
-        const eventosDoDia = state.eventos.filter(ev => ev.dia === ddd);
+        if (!jaExiste) {
+          const dt = new Date(ano, mes - 1, dia);
+          const ddd = diasSemana[dt.getDay()];
+          const eventosDoDia = state.eventos.filter(ev => ev.dia === ddd);
 
-        if (eventosDoDia.length > 0) {
-          eventosDoDia.forEach((ev, idx) => {
-            const labelEvento = `${ev.nome} (${ev.horario})`;
-            const salvo = mapaExistente[`${dataISO}|${labelEvento}`] || {};
-            state.escala.push({
-              id: Date.now() + dia * 10 + idx,
-              dataISO,
-              evento: labelEvento,
-              meiaHora: salvo.meiaHora || '',
-              culto: salvo.culto || ''
+          if (eventosDoDia.length > 0) {
+            eventosDoDia.forEach((ev, idx) => {
+              state.escala.push({
+                id: `${dataISO}_${idx}_${Math.random().toString(36).slice(2, 6)}`,
+                dataISO,
+                evento: `${ev.nome} (${ev.horario})`,
+                meiaHora: '',
+                culto: ''
+              });
             });
-          });
-        } else if (state.eventos.length === 0) {
-          // Caso não tenha nenhum evento cadastrado, cria linha para todos os dias do mês
-          state.escala.push({
-            id: Date.now() + dia,
-            dataISO,
-            evento: 'culto oficial',
-            meiaHora: '',
-            culto: ''
-          });
+          } else {
+            // Abre o dia em branco para permitir preenchimento livre
+            state.escala.push({
+              id: `${dataISO}_0_${Math.random().toString(36).slice(2, 6)}`,
+              dataISO,
+              evento: '',
+              meiaHora: '',
+              culto: ''
+            });
+          }
+          adicionouNovoDia = true;
         }
       }
 
-      salvarDados();
-    }
-
-    function aoSelecionarMesCompleto() {
-      const ano = document.getElementById('selecionarAno').value;
-      const mes = document.getElementById('selecionarMes').value;
-      state.anoSelecionado = ano;
-      state.mesSelecionado = mes;
-      if (mes) {
-        preencherMesCompleto(ano, mes, false);
+      if (adicionouNovoDia && deveSalvar) {
+        salvarDados(true);
       }
-      salvarDados();
-      renderEscala();
+      return adicionouNovoDia;
     }
 
-    function regerarMesAtual() {
-      const ano = document.getElementById('selecionarAno').value;
-      const mes = document.getElementById('selecionarMes').value;
-      if (!mes) return alert('Selecione primeiro um mês no campo "Mês".');
-      preencherMesCompleto(ano, mes, true);
+    window.aoAlterarMesOuAno = function () {
+      garantirDiasDoMesAtual(true);
       renderEscala();
-    }
+    };
 
-    // CRUD Organistas (com ordem alfabética e botão Editar)
+    window.adicionarEventoExtraNoMes = function () {
+      const box = document.getElementById('boxEventoExtra');
+      const anoStr = document.getElementById('selecionarAno').value;
+      const mesStr = document.getElementById('selecionarMes').value;
+      document.getElementById('escalaData').value = `${anoStr}-${mesStr}-01`;
+      box.style.display = box.style.display === 'none' ? 'block' : 'none';
+    };
+
+    // Renderizar Organistas (Sempre em ordem alfabética + Editar/Excluir)
     function renderOrganistas() {
-      ordenarOrganistas();
+      ordenarOrganistasAlfabeticamente();
+
       const lista = document.getElementById('listaOrganistas');
       const selMeia = document.getElementById('escalaMeiaHora');
       const selCulto = document.getElementById('escalaCulto');
       const filtroOrg = document.getElementById('filtroOrganista');
 
+      const filtroAtual = filtroOrg.value;
       lista.innerHTML = '';
       selMeia.innerHTML = '<option value="">Meia hora...</option>';
       selCulto.innerHTML = '<option value="">Culto...</option>';
-      const filtroAtual = filtroOrg.value;
       filtroOrg.innerHTML = '<option value="">Filtrar Organista: Todas</option>';
 
       state.organistas.forEach((nome, index) => {
         const li = document.createElement('li');
-        li.innerHTML = `
-          <span>${nome}</span>
-          <div class="item-actions">
-            <button class="btn-edit" onclick="iniciarEdicaoOrganista(${index})">Editar</button>
-            <button class="btn-danger" onclick="removerOrganista(${index})">Excluir</button>
-          </div>
-        `;
+
+        if (editandoOrganistaIndex === index) {
+          li.innerHTML = `
+            <div class="edit-inline-inputs">
+              <input type="text" id="inputEditOrg_${index}" value="${nome}" />
+            </div>
+            <div class="item-actions">
+              <button class="btn-save-inline" onclick="salvarEdicaoOrganista(${index})">Salvar</button>
+              <button class="btn-cancel-inline" onclick="cancelarEdicaoOrganista()">Cancelar</button>
+            </div>
+          `;
+        } else {
+          li.innerHTML = `
+            <span><strong>${nome}</strong></span>
+            <div class="item-actions">
+              <button class="btn-edit" onclick="iniciarEdicaoOrganista(${index})">Editar</button>
+              <button class="btn-danger" onclick="removerOrganista(${index})">Excluir</button>
+            </div>
+          `;
+        }
         lista.appendChild(li);
 
         selMeia.innerHTML += `<option value="${nome}">${nome}</option>`;
@@ -783,141 +1068,180 @@
       filtroOrg.value = filtroAtual;
     }
 
-    function salvarOrganista() {
+    window.adicionarOrganista = function () {
       const input = document.getElementById('novaOrganistaNome');
       const nome = input.value.trim();
-      if (!nome) return alert('Digite o nome da organista.');
+      if (!nome) return mostrarMensagem('Digite o nome da organista.', true);
 
-      if (editandoOrgIndex !== null) {
-        const nomeAntigo = state.organistas[editandoOrgIndex];
-        state.organistas[editandoOrgIndex] = nome;
-        // Atualiza o nome na escala também
-        state.escala.forEach(item => {
-          if (item.meiaHora === nomeAntigo) item.meiaHora = nome;
-          if (item.culto === nomeAntigo) item.culto = nome;
-        });
-        cancelarEdicaoOrganista();
-      } else {
-        state.organistas.push(nome);
-      }
+      const jaExiste = state.organistas.some(o => o.toLowerCase() === nome.toLowerCase());
+      if (jaExiste) return mostrarMensagem('Esta organista já está cadastrada.', true);
 
+      state.organistas.push(nome);
       input.value = '';
       salvarDados();
-      atualizarTudo();
-    }
+      mostrarMensagem('Organista cadastrada e sincronizada!');
+    };
 
-    function iniciarEdicaoOrganista(index) {
-      editandoOrgIndex = index;
-      document.getElementById('novaOrganistaNome').value = state.organistas[index];
-      document.getElementById('novaOrganistaNome').focus();
-      document.getElementById('btnSalvarOrganista').textContent = 'Salvar Alteração';
-      document.getElementById('btnCancelarOrg').style.display = 'inline-block';
-    }
+    window.iniciarEdicaoOrganista = function (index) {
+      editandoOrganistaIndex = index;
+      renderOrganistas();
+    };
 
-    function cancelarEdicaoOrganista() {
-      editandoOrgIndex = null;
-      document.getElementById('novaOrganistaNome').value = '';
-      document.getElementById('btnSalvarOrganista').textContent = 'Cadastrar';
-      document.getElementById('btnCancelarOrg').style.display = 'none';
-    }
+    window.cancelarEdicaoOrganista = function () {
+      editandoOrganistaIndex = -1;
+      renderOrganistas();
+    };
 
-    function removerOrganista(index) {
-      if (editandoOrgIndex === index) cancelarEdicaoOrganista();
-      state.organistas.splice(index, 1);
+    window.salvarEdicaoOrganista = function (index) {
+      const input = document.getElementById(`inputEditOrg_${index}`);
+      const novoNome = input.value.trim();
+      if (!novoNome) return mostrarMensagem('O nome não pode ficar vazio.', true);
+
+      const nomeAntigo = state.organistas[index];
+      state.organistas[index] = novoNome;
+
+      state.escala.forEach(item => {
+        if (item.meiaHora === nomeAntigo) item.meiaHora = novoNome;
+        if (item.culto === nomeAntigo) item.culto = novoNome;
+      });
+
+      editandoOrganistaIndex = -1;
       salvarDados();
-      atualizarTudo();
-    }
+      mostrarMensagem('Organista atualizada na lista e na escala!');
+    };
 
-    // CRUD Eventos (com dia da semana, horário e botão Editar)
+    window.removerOrganista = function (index) {
+      state.organistas.splice(index, 1);
+      if (editandoOrganistaIndex === index) editandoOrganistaIndex = -1;
+      salvarDados();
+      mostrarMensagem('Organista removida.');
+    };
+
+    // Renderizar Eventos (com Editar e Excluir)
     function renderEventos() {
       const lista = document.getElementById('listaEventos');
-      const selEvento = document.getElementById('escalaEvento');
+      const datalist = document.getElementById('sugestoesEventos');
 
       lista.innerHTML = '';
-      selEvento.innerHTML = '<option value="">Selecione o Evento...</option>';
+      datalist.innerHTML = '';
 
       state.eventos.forEach((ev, index) => {
-        const diaLabel = ev.dia || 'sex';
         const label = `${ev.nome} (${ev.horario})`;
+        const diaBadge = ev.dia ? `<span class="badge-dia">${ev.dia}</span>` : '';
         const li = document.createElement('li');
-        li.innerHTML = `
-          <span><span class="badge-dia">${diaLabel}</span><strong>${ev.nome}</strong> - ${ev.horario}</span>
-          <div class="item-actions">
-            <button class="btn-edit" onclick="iniciarEdicaoEvento(${index})">Editar</button>
-            <button class="btn-danger" onclick="removerEvento(${index})">Excluir</button>
-          </div>
-        `;
+
+        if (editandoEventoIndex === index) {
+          li.innerHTML = `
+            <div class="edit-inline-inputs">
+              <select id="inputEditEvDia_${index}">
+                <option value="" ${!ev.dia ? 'selected' : ''}>Avulso</option>
+                <option value="dom" ${ev.dia === 'dom' ? 'selected' : ''}>dom</option>
+                <option value="seg" ${ev.dia === 'seg' ? 'selected' : ''}>seg</option>
+                <option value="ter" ${ev.dia === 'ter' ? 'selected' : ''}>ter</option>
+                <option value="qua" ${ev.dia === 'qua' ? 'selected' : ''}>qua</option>
+                <option value="qui" ${ev.dia === 'qui' ? 'selected' : ''}>qui</option>
+                <option value="sex" ${ev.dia === 'sex' ? 'selected' : ''}>sex</option>
+                <option value="sáb" ${ev.dia === 'sáb' ? 'selected' : ''}>sáb</option>
+              </select>
+              <input type="text" id="inputEditEvNome_${index}" value="${ev.nome}" placeholder="Nome do evento" />
+              <input type="time" id="inputEditEvHora_${index}" value="${ev.horario}" />
+            </div>
+            <div class="item-actions">
+              <button class="btn-save-inline" onclick="salvarEdicaoEvento(${index})">Salvar</button>
+              <button class="btn-cancel-inline" onclick="cancelarEdicaoEvento()">Cancelar</button>
+            </div>
+          `;
+        } else {
+          li.innerHTML = `
+            <span>${diaBadge}<strong>${ev.nome}</strong> - ${ev.horario}</span>
+            <div class="item-actions">
+              <button class="btn-edit" onclick="iniciarEdicaoEvento(${index})">Editar</button>
+              <button class="btn-danger" onclick="removerEvento(${index})">Excluir</button>
+            </div>
+          `;
+        }
         lista.appendChild(li);
 
-        selEvento.innerHTML += `<option value="${label}">${diaLabel} - ${label}</option>`;
+        const opt = document.createElement('option');
+        opt.value = label;
+        datalist.appendChild(opt);
       });
     }
 
-    function salvarEvento() {
+    window.adicionarEvento = function () {
       const dia = document.getElementById('novoEventoDia').value;
       const nome = document.getElementById('novoEventoNome').value.trim();
       const horario = document.getElementById('novoEventoHorario').value;
-      if (!nome || !horario) return alert('Preencha o nome do evento e o horário.');
+      if (!nome || !horario) return mostrarMensagem('Preencha o nome do evento e o horário.', true);
 
-      if (editandoEvIndex !== null) {
-        const evAntigo = state.eventos[editandoEvIndex];
-        const labelAntigo = `${evAntigo.nome} (${evAntigo.horario})`;
-        const labelNovo = `${nome} (${horario})`;
-        state.eventos[editandoEvIndex] = { dia, nome, horario };
+      state.eventos.push({ dia, nome, horario });
+      document.getElementById('novoEventoNome').value = '';
+
+      // Preenche dias em branco do mês atual que coincidam com o novo evento fixo
+      if (dia) {
+        const anoStr = document.getElementById('selecionarAno').value;
+        const mesStr = document.getElementById('selecionarMes').value;
         state.escala.forEach(item => {
-          if (item.evento === labelAntigo) item.evento = labelNovo;
+          const info = formatarDataInfo(item.dataISO);
+          if (info.ano === anoStr && info.mes === mesStr && info.ddd === dia && !item.evento) {
+            item.evento = `${nome} (${horario})`;
+          }
         });
-        cancelarEdicaoEvento();
-      } else {
-        state.eventos.push({ dia, nome, horario });
       }
 
-      document.getElementById('novoEventoNome').value = '';
       salvarDados();
-      atualizarTudo();
-    }
+      mostrarMensagem('Evento cadastrado com sucesso!');
+    };
 
-    function iniciarEdicaoEvento(index) {
-      editandoEvIndex = index;
-      const ev = state.eventos[index];
-      document.getElementById('novoEventoDia').value = ev.dia || 'sex';
-      document.getElementById('novoEventoNome').value = ev.nome;
-      document.getElementById('novoEventoHorario').value = ev.horario;
-      document.getElementById('novoEventoNome').focus();
-      document.getElementById('btnSalvarEvento').textContent = 'Salvar Alteração';
-      document.getElementById('btnCancelarEv').style.display = 'inline-block';
-    }
+    window.iniciarEdicaoEvento = function (index) {
+      editandoEventoIndex = index;
+      renderEventos();
+    };
 
-    function cancelarEdicaoEvento() {
-      editandoEvIndex = null;
-      document.getElementById('novoEventoNome').value = '';
-      document.getElementById('btnSalvarEvento').textContent = 'Cadastrar';
-      document.getElementById('btnCancelarEv').style.display = 'none';
-    }
+    window.cancelarEdicaoEvento = function () {
+      editandoEventoIndex = -1;
+      renderEventos();
+    };
 
-    function removerEvento(index) {
-      if (editandoEvIndex === index) cancelarEdicaoEvento();
+    window.salvarEdicaoEvento = function (index) {
+      const novoDia = document.getElementById(`inputEditEvDia_${index}`).value;
+      const novoNome = document.getElementById(`inputEditEvNome_${index}`).value.trim();
+      const novoHorario = document.getElementById(`inputEditEvHora_${index}`).value;
+      if (!novoNome || !novoHorario) return mostrarMensagem('Preencha o nome e o horário.', true);
+
+      const evAntigo = state.eventos[index];
+      const labelAntigo = `${evAntigo.nome} (${evAntigo.horario})`;
+      const labelNovo = `${novoNome} (${novoHorario})`;
+
+      state.eventos[index] = { dia: novoDia, nome: novoNome, horario: novoHorario };
+
+      state.escala.forEach(item => {
+        if (item.evento === labelAntigo) item.evento = labelNovo;
+      });
+
+      editandoEventoIndex = -1;
+      salvarDados();
+      mostrarMensagem('Evento atualizado na lista e na escala!');
+    };
+
+    window.removerEvento = function (index) {
       state.eventos.splice(index, 1);
+      if (editandoEventoIndex === index) editandoEventoIndex = -1;
       salvarDados();
-      atualizarTudo();
-    }
+      mostrarMensagem('Evento removido.');
+    };
 
-    // Renderizar Tabela da Escala
+    // Renderizar Tabela da Escala (Todos os dias do mês selecionado)
     function renderEscala() {
-      ordenarOrganistas();
+      ordenarOrganistasAlfabeticamente();
+
       const tbody = document.getElementById('tabelaEscalaBody');
       const anoSel = document.getElementById('selecionarAno').value;
       const mesSel = document.getElementById('selecionarMes').value;
       const filtroDia = document.getElementById('filtroDia').value;
       const filtroOrg = document.getElementById('filtroOrganista').value;
 
-      // Atualiza subtítulo para o Print
-      const printSub = document.getElementById('printMesTitulo');
-      if (mesSel) {
-        printSub.textContent = `${nomesMeses[mesSel]} / ${anoSel}`;
-      } else {
-        printSub.textContent = `Ano ${anoSel}`;
-      }
+      document.getElementById('printSubtituloMes').textContent = `${nomesMeses[mesSel]} / ${anoSel}`;
 
       state.escala.sort((a, b) => a.dataISO.localeCompare(b.dataISO));
       tbody.innerHTML = '';
@@ -925,10 +1249,11 @@
       state.escala.forEach((item) => {
         const info = formatarDataInfo(item.dataISO);
 
-        if (anoSel && info.ano !== anoSel) return;
-        if (mesSel && info.mes !== mesSel) return;
+        if (info.ano !== anoSel || info.mes !== mesSel) return;
         if (filtroDia && info.ddd !== filtroDia) return;
         if (filtroOrg && item.meiaHora !== filtroOrg && item.culto !== filtroOrg) return;
+
+        const linhaVazia = !item.evento && !item.meiaHora && !item.culto;
 
         const opcoesOrgMeia = state.organistas
           .map(o => `<option value="${o}" ${o === item.meiaHora ? 'selected' : ''}>${o}</option>`)
@@ -939,87 +1264,123 @@
           .join('');
 
         const tr = document.createElement('tr');
+        if (linhaVazia) {
+          tr.classList.add('linha-vazia');
+        }
+
+        const safeEvento = (item.evento || '').replace(/"/g, '&quot;');
+
         tr.innerHTML = `
           <td>${info.ddmm}</td>
           <td>${info.ddd}</td>
-          <td>${item.evento}</td>
           <td>
-            <select onchange="atualizarCelula(${item.id}, 'meiaHora', this.value)">
-              <option value="">--</option>
+            <input type="text" class="cell-input" list="sugestoesEventos" value="${safeEvento}" placeholder="—"
+              onchange="atualizarCelula('${item.id}', 'evento', this.value)" />
+          </td>
+          <td>
+            <select onchange="atualizarCelula('${item.id}', 'meiaHora', this.value)">
+              <option value="">—</option>
               ${opcoesOrgMeia}
             </select>
           </td>
           <td>
-            <select onchange="atualizarCelula(${item.id}, 'culto', this.value)">
-              <option value="">--</option>
+            <select onchange="atualizarCelula('${item.id}', 'culto', this.value)">
+              <option value="">—</option>
               ${opcoesOrgCulto}
             </select>
           </td>
           <td class="no-print">
-            <button class="btn-danger" onclick="removerLinhaEscala(${item.id})">X</button>
+            <button class="btn-danger" title="Limpar ou remover linha" onclick="removerOuLimparLinha('${item.id}', '${item.dataISO}')">X</button>
           </td>
         `;
         tbody.appendChild(tr);
       });
     }
 
-    function adicionarLinhaEscala() {
+    window.adicionarLinhaEscala = function () {
       const dataISO = document.getElementById('escalaData').value;
-      const evento = document.getElementById('escalaEvento').value;
+      const evento = document.getElementById('escalaEvento').value.trim();
       const meiaHora = document.getElementById('escalaMeiaHora').value;
       const culto = document.getElementById('escalaCulto').value;
 
-      if (!dataISO || !evento) {
-        return alert('Selecione pelo menos a Data e o Evento.');
+      if (!dataISO) {
+        return mostrarMensagem('Selecione a data do evento.', true);
       }
-
-      state.escala.push({
-        id: Date.now(),
-        dataISO,
-        evento,
-        meiaHora,
-        culto
-      });
 
       const info = formatarDataInfo(dataISO);
       document.getElementById('selecionarAno').value = info.ano;
       document.getElementById('selecionarMes').value = info.mes;
-      state.anoSelecionado = info.ano;
-      state.mesSelecionado = info.mes;
+      garantirDiasDoMesAtual(false);
 
+      // Se existir uma linha totalmente em branco nesse mesmo dia, preenche ela; senão, cria uma linha extra
+      const linhaEmBrancoNoDia = state.escala.find(
+        i => i.dataISO === dataISO && !i.evento && !i.meiaHora && !i.culto
+      );
+
+      if (linhaEmBrancoNoDia) {
+        linhaEmBrancoNoDia.evento = evento;
+        linhaEmBrancoNoDia.meiaHora = meiaHora;
+        linhaEmBrancoNoDia.culto = culto;
+      } else {
+        state.escala.push({
+          id: `${dataISO}_extra_${Date.now()}`,
+          dataISO,
+          evento,
+          meiaHora,
+          culto
+        });
+      }
+
+      document.getElementById('boxEventoExtra').style.display = 'none';
       salvarDados();
-      renderEscala();
-    }
+      mostrarMensagem('Evento incluído e salvo!');
+    };
 
-    function atualizarCelula(id, campo, valor) {
-      const item = state.escala.find(i => i.id === id);
+    window.atualizarCelula = function (id, campo, valor) {
+      const item = state.escala.find(i => String(i.id) === String(id));
       if (item) {
         item[campo] = valor;
-        salvarDados();
+        salvarDados(true);
       }
-    }
+    };
 
-    function removerLinhaEscala(id) {
-      state.escala = state.escala.filter(i => i.id !== id);
+    window.removerOuLimparLinha = function (id, dataISO) {
+      const linhasNoMesmoDia = state.escala.filter(i => i.dataISO === dataISO);
+      if (linhasNoMesmoDia.length > 1) {
+        // Se há mais de um evento no mesmo dia, remove a linha extra
+        state.escala = state.escala.filter(i => String(i.id) !== String(id));
+      } else {
+        // Mantém o dia no calendário mensal, mas limpa os campos preenchidos
+        const item = state.escala.find(i => String(i.id) === String(id));
+        if (item) {
+          item.evento = '';
+          item.meiaHora = '';
+          item.culto = '';
+        }
+      }
       salvarDados();
-      renderEscala();
-    }
+    };
 
-    // Print / Enviar WhatsApp
-    async function gerarPrintWhatsApp() {
+    // Gerar Imagem Print e Compartilhar no WhatsApp
+    window.gerarPrintWhatsApp = async function () {
       const areaPrint = document.getElementById('area-print');
-      const printLogoClone = document.getElementById('printLogoClone');
-      printLogoClone.innerHTML = document.getElementById('headerLogoContainer').innerHTML;
+      const ocultarVazios = document.getElementById('ocultarVaziosPrint').checked;
+      const linhasVazias = areaPrint.querySelectorAll('tr.linha-vazia');
 
+      sincronizarLogoPrint();
       areaPrint.classList.add('printing-mode');
+      if (ocultarVazios) {
+        linhasVazias.forEach(tr => (tr.style.display = 'none'));
+      }
 
       try {
         const canvas = await html2canvas(areaPrint, {
           scale: 2,
-          backgroundColor: state.theme === 'dark' ? '#1e293b' : '#ffffff'
+          backgroundColor: currentTheme === 'dark' ? '#1e293b' : '#ffffff'
         });
 
         areaPrint.classList.remove('printing-mode');
+        linhasVazias.forEach(tr => (tr.style.display = ''));
 
         canvas.toBlob(async (blob) => {
           const file = new File([blob], 'rodizio-organistas-jd-souza-ramos.png', { type: 'image/png' });
@@ -1028,7 +1389,7 @@
             await navigator.share({
               files: [file],
               title: 'Rodízio de Organistas - Jd. Souza Ramos',
-              text: 'Rodízio de Organistas - Jd. Souza Ramos'
+              text: 'Escala atualizada - Rodízio de Organistas Jd. Souza Ramos'
             });
           } else {
             const link = document.createElement('a');
@@ -1036,32 +1397,39 @@
             link.href = canvas.toDataURL('image/png');
             link.click();
 
-            const texto = encodeURIComponent('Segue o Rodízio de Organistas - Jd. Souza Ramos.');
+            const texto = encodeURIComponent('Segue o Rodízio de Organistas - Jd. Souza Ramos (imagem baixada no dispositivo).');
             window.open(`https://api.whatsapp.com/send?text=${texto}`, '_blank');
           }
         }, 'image/png');
       } catch (err) {
         areaPrint.classList.remove('printing-mode');
-        alert('Erro ao gerar imagem para o WhatsApp.');
+        linhasVazias.forEach(tr => (tr.style.display = ''));
+        mostrarMensagem('Erro ao gerar imagem para o WhatsApp.', true);
         console.error(err);
       }
-    }
+    };
 
     function atualizarTudo() {
       aplicarTema();
+      aplicarLogo();
       renderOrganistas();
       renderEventos();
       renderEscala();
     }
 
-    // Inicialização
-    document.getElementById('selecionarAno').value = state.anoSelecionado || '2026';
-    document.getElementById('selecionarMes').value = state.mesSelecionado || '03';
-    document.getElementById('escalaData').valueAsDate = new Date();
-    if (state.mesSelecionado) {
-      preencherMesCompleto(state.anoSelecionado, state.mesSelecionado, false);
+    // Inicializar com o mês e ano atuais selecionados e abrir todos os dias do mês
+    const hoje = new Date();
+    const anoAtual = String(hoje.getFullYear());
+    const mesAtual = String(hoje.getMonth() + 1).padStart(2, '0');
+    const selectAno = document.getElementById('selecionarAno');
+    if ([...selectAno.options].some(opt => opt.value === anoAtual)) {
+      selectAno.value = anoAtual;
     }
+    document.getElementById('selecionarMes').value = mesAtual;
+
+    garantirDiasDoMesAtual(false);
     atualizarTudo();
+    inicializarNuvem();
   </script>
 </body>
 </html>

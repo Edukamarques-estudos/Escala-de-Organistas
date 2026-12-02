@@ -11,18 +11,20 @@
       --bg-card: #ffffff;
       --text-main: #1e293b;
       --text-muted: #64748b;
-      --border: #cbd5e1;
+      --border-color: #cbd5e1;
       --primary: #1e3a8a;
       --primary-hover: #1d4ed8;
-      --whatsapp: #16a34a;
-      --whatsapp-hover: #15803d;
+      --accent-whatsapp: #16a34a;
+      --accent-whatsapp-hover: #15803d;
       --warning: #d97706;
       --danger: #dc2626;
-      --th-bg: #e2e8f0;
-      --stripe: #f8fafc;
+      --table-header-bg: #e2e8f0;
+      --table-stripe: #f8fafc;
       --input-bg: #ffffff;
       --logo-stroke: #000000;
-      --logo-bg: #ffffff;
+      --logo-fill-bg: #ffffff;
+      --sync-bg: #dcfce7;
+      --sync-text: #166534;
     }
 
     body.dark-theme {
@@ -30,18 +32,20 @@
       --bg-card: #1e293b;
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
-      --border: #334155;
+      --border-color: #334155;
       --primary: #3b82f6;
       --primary-hover: #60a5fa;
-      --whatsapp: #22c55e;
-      --whatsapp-hover: #16a34a;
+      --accent-whatsapp: #22c55e;
+      --accent-whatsapp-hover: #16a34a;
       --warning: #f59e0b;
       --danger: #ef4444;
-      --th-bg: #334155;
-      --stripe: #172033;
+      --table-header-bg: #334155;
+      --table-stripe: #172033;
       --input-bg: #0f172a;
       --logo-stroke: #f8fafc;
-      --logo-bg: #1e293b;
+      --logo-fill-bg: #1e293b;
+      --sync-bg: #064e3b;
+      --sync-text: #a7f3d0;
     }
 
     * {
@@ -54,13 +58,13 @@
     body {
       background-color: var(--bg-body);
       color: var(--text-main);
+      transition: background-color 0.25s, color 0.25s;
       padding: 12px;
       text-align: center;
-      transition: background-color 0.2s, color 0.2s;
     }
 
     .container {
-      max-width: 1040px;
+      max-width: 1020px;
       margin: 0 auto;
     }
 
@@ -69,48 +73,52 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       gap: 8px;
       flex-wrap: wrap;
     }
 
-    .sync-status {
-      font-size: 0.8rem;
-      font-weight: 600;
+    .sync-badge {
+      background: var(--sync-bg);
+      color: var(--sync-text);
       padding: 5px 12px;
       border-radius: 20px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .btn-theme {
       background: var(--bg-card);
       color: var(--text-main);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-color);
       padding: 6px 14px;
       border-radius: 20px;
       font-size: 0.85rem;
-      font-weight: 600;
       cursor: pointer;
+      font-weight: 600;
     }
 
-    /* Cabeçalho: Logo + Título */
+    /* Cabeçalho Oficial */
     header {
       background: var(--bg-card);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-color);
       border-radius: 12px;
-      padding: 18px 12px;
+      padding: 16px 12px;
       margin-bottom: 14px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
     }
 
-    .logo-wrap {
+    .logo-box {
       display: flex;
       justify-content: center;
+      align-items: center;
       margin-bottom: 10px;
     }
 
-    .ccb-svg {
+    .ccb-logo-svg {
       width: 230px;
       max-width: 85%;
       height: auto;
@@ -118,9 +126,10 @@
     }
 
     h1 {
-      font-size: 1.4rem;
+      font-size: 1.38rem;
       font-weight: 700;
       line-height: 1.3;
+      color: var(--text-main);
     }
 
     /* Abas */
@@ -135,12 +144,13 @@
     .tab-btn {
       background: var(--bg-card);
       color: var(--text-main);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-color);
       padding: 10px 18px;
       border-radius: 8px;
       font-weight: 600;
-      font-size: 0.95rem;
       cursor: pointer;
+      font-size: 0.95rem;
+      transition: all 0.2s;
     }
 
     .tab-btn.active {
@@ -149,350 +159,445 @@
       border-color: var(--primary);
     }
 
-    /* Painéis */
-    .panel {
+    /* Seções */
+    .section {
       display: none;
       background: var(--bg-card);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-color);
       border-radius: 12px;
       padding: 16px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
     }
 
-    .panel.active {
+    .section.active {
       display: block;
     }
 
-    .panel h2 {
+    .section h2 {
       font-size: 1.15rem;
       margin-bottom: 14px;
     }
 
-    /* Controles e Formulários */
-    .controls-row {
+    /* Controles Centralizados */
+    .controls-bar {
       display: flex;
       justify-content: center;
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .print-bar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
       margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed var(--border-color);
+    }
+
+    label.field-label {
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
     }
 
     input, select {
       background: var(--input-bg);
       color: var(--text-main);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-color);
       border-radius: 6px;
-      padding: 8px 10px;
-      font-size: 0.9rem;
+      padding: 8px 11px;
+      font-size: 0.92rem;
+      text-align: center;
     }
 
-    .time-24-box {
+    .time-24h-group {
       display: inline-flex;
       align-items: center;
       gap: 4px;
       background: var(--input-bg);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-color);
       border-radius: 6px;
-      padding: 0 6px;
+      padding: 2px 6px;
     }
 
-    .time-24-box select {
+    .time-24h-group select {
       border: none;
-      padding: 8px 4px;
+      padding: 6px 4px;
       font-weight: 700;
       background: transparent;
     }
 
     button {
       cursor: pointer;
-      border-radius: 6px;
-      font-weight: 600;
-      font-size: 0.9rem;
+      transition: opacity 0.2s, background-color 0.2s;
     }
 
-    .btn-primary {
+    button.btn-primary {
       background: var(--primary);
-      color: #ffffff;
+      color: #fff;
       border: none;
+      border-radius: 6px;
       padding: 9px 16px;
+      font-weight: 600;
+      font-size: 0.92rem;
     }
 
-    .btn-primary:hover {
+    button.btn-primary:hover {
       background: var(--primary-hover);
     }
 
-    .btn-outline {
+    button.btn-secondary {
       background: transparent;
       color: var(--text-main);
-      border: 1px solid var(--border);
-      padding: 8px 12px;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 8px 14px;
+      font-weight: 600;
+      font-size: 0.88rem;
     }
 
-    .btn-print {
-      background: var(--whatsapp);
-      color: #ffffff;
+    button.btn-whatsapp {
+      background: var(--accent-whatsapp);
+      color: #fff;
       border: none;
-      padding: 9px 16px;
+      border-radius: 6px;
+      padding: 9px 18px;
       font-weight: 700;
-    }
-
-    .btn-print:hover {
-      background: var(--whatsapp-hover);
-    }
-
-    .btn-edit {
-      background: transparent;
-      color: var(--warning);
-      border: 1px solid var(--warning);
-      padding: 4px 9px;
-      font-size: 0.8rem;
-    }
-
-    .btn-del {
-      background: transparent;
-      color: var(--danger);
-      border: 1px solid var(--danger);
-      padding: 4px 9px;
-      font-size: 0.8rem;
-    }
-
-    .check-wrap {
+      font-size: 0.94rem;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
     }
 
-    /* Planilha estilo Excel - JUSTIFICADA À ESQUERDA */
-    .table-scroll {
+    button.btn-whatsapp:hover {
+      background: var(--accent-whatsapp-hover);
+    }
+
+    button.btn-edit {
+      background: transparent;
+      color: var(--warning);
+      border: 1px solid var(--warning);
+      border-radius: 4px;
+      padding: 3px 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    button.btn-danger {
+      background: transparent;
+      color: var(--danger);
+      border: 1px solid var(--danger);
+      border-radius: 4px;
+      padding: 3px 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    /* Planilha Estilo Excel - JUSTIFICADA À ESQUERDA */
+    .table-wrapper {
       overflow-x: auto;
-      border: 1px solid var(--border);
+      width: 100%;
+      border: 1px solid var(--border-color);
       border-radius: 6px;
     }
 
-    #printArea {
+    #area-print {
       background: var(--bg-card);
       padding: 10px;
     }
 
-    .print-only-header {
+    .print-header {
       display: none;
       text-align: center;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
-    .print-only-header .ccb-svg {
-      width: 180px;
-      margin: 0 auto 6px auto;
+    .print-header .ccb-logo-svg {
+      width: 190px;
+      margin: 0 auto 8px auto;
     }
 
-    .print-only-header h3 {
+    .print-header h3 {
       font-size: 1.15rem;
+      color: var(--text-main);
       line-height: 1.3;
     }
 
-    .print-only-header p {
+    .print-subtitle {
       font-size: 0.92rem;
       color: var(--text-muted);
-      font-weight: 700;
       margin-top: 2px;
+      font-weight: 700;
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
       text-align: left !important;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
     }
 
     th, td {
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-color);
       padding: 6px 8px;
       text-align: left !important;
       vertical-align: middle;
     }
 
     th {
-      background: var(--th-bg);
+      background-color: var(--table-header-bg);
       font-weight: 700;
       text-transform: uppercase !important;
       white-space: nowrap;
+      letter-spacing: 0.02em;
+      padding: 6px 8px;
     }
 
-    tr.filter-row th {
-      background: var(--bg-card);
-      padding: 4px 6px;
-      text-transform: none !important;
-    }
-
-    .col-filter {
+    /* Cabeçalho estilo AutoFiltro do Excel dentro da própria célula th */
+    .th-excel-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
       width: 100%;
-      min-width: 75px;
-      padding: 4px 6px;
-      font-size: 0.8rem;
-      text-align: left;
+      cursor: pointer;
+      user-select: none;
     }
 
-    tbody tr:nth-child(even) {
-      background: var(--stripe);
+    .th-excel-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .th-filter-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 19px;
+      height: 19px;
+      border-radius: 3px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      font-size: 0.65rem;
+      flex-shrink: 0;
+    }
+
+    .th-excel-box.filtered .th-filter-badge {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .th-excel-box.filtered .th-excel-title {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+
+    /* Select invisível sobreposto ao cabeçalho para abrir nativamente no PC e Celular */
+    .th-native-select {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    tr:nth-child(even) {
+      background-color: var(--table-stripe);
     }
 
     td select {
       width: 100%;
       min-width: 115px;
-      padding: 5px 6px;
-      font-size: 0.86rem;
-      text-align: left;
+      padding: 6px 7px;
+      text-align: left !important;
+      border-radius: 4px;
+      font-size: 0.88rem;
+      background: var(--input-bg);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
     }
 
-    td select.ev-select {
-      min-width: 170px;
+    td select.event-select {
+      min-width: 175px;
     }
 
-    .row-btns {
+    /* Botões + e - na tabela */
+    .row-actions-group {
       display: inline-flex;
+      align-items: center;
       gap: 4px;
     }
 
-    .btn-plus {
+    button.btn-add-row {
       background: var(--primary);
-      color: #fff;
+      color: #ffffff;
       border: none;
+      border-radius: 4px;
       width: 26px;
       height: 26px;
       font-size: 1rem;
+      font-weight: 700;
       line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    .btn-minus {
+    button.btn-del-row {
       background: transparent;
       color: var(--danger);
       border: 1px solid var(--danger);
+      border-radius: 4px;
       width: 26px;
       height: 26px;
       font-size: 0.95rem;
+      font-weight: 700;
       line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    /* Listas de Cadastro */
-    .crud-list {
+    /* Formulários e Listas de Cadastro */
+    .form-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .item-list {
       list-style: none;
-      max-width: 560px;
+      max-width: 580px;
       margin: 0 auto;
     }
 
-    .crud-list li {
+    .item-list li {
       display: flex;
       justify-content: space-between;
       align-items: center;
       padding: 9px 12px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--border-color);
       gap: 8px;
       flex-wrap: wrap;
     }
 
-    .org-left {
+    .org-info {
       display: inline-flex;
       align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
       text-align: left;
     }
 
-    .wa-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 25px;
-      height: 25px;
-      border-radius: 50%;
-      background: #25D366;
-      text-decoration: none;
-    }
-
-    .wa-btn svg {
-      width: 14px;
-      height: 14px;
-      fill: #ffffff;
-    }
-
-    .tel-muted {
+    .org-phone-tag {
       font-size: 0.8rem;
       color: var(--text-muted);
     }
 
-    /* Modo Print */
-    .printing .no-print {
+    .wa-direct-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background-color: #25D366;
+      color: #ffffff;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .wa-direct-link svg {
+      width: 15px;
+      height: 15px;
+      fill: #ffffff;
+    }
+
+    .item-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .badge-dia {
+      display: inline-block;
+      background: var(--table-header-bg);
+      color: var(--text-main);
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: lowercase;
+      margin-right: 6px;
+    }
+
+    /* Modo de Captura do Print */
+    .printing-mode .no-print,
+    .printing-mode .th-filter-badge,
+    .printing-mode .th-native-select {
       display: none !important;
     }
-    .printing .print-only-header {
+    .printing-mode .print-header {
       display: block !important;
     }
-    .printing.hide-blank tr.blank-row {
+    .printing-mode.hide-empty-rows tr.empty-row {
       display: none !important;
     }
-    .printing td select {
+    .printing-mode select {
       border: none !important;
       background: transparent !important;
       appearance: none;
       -webkit-appearance: none;
       padding: 0 !important;
-      color: var(--text-main) !important;
       font-weight: 500;
-    }
-
-    /* Modal simples para evento avulso */
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.5);
-      align-items: center;
-      justify-content: center;
-      z-index: 999;
-      padding: 16px;
-    }
-    .modal-backdrop.open {
-      display: flex;
-    }
-    .modal-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 18px;
-      width: 100%;
-      max-width: 380px;
-    }
-    .modal-card h3 {
-      margin-bottom: 12px;
-      font-size: 1.05rem;
+      color: var(--text-main) !important;
     }
   </style>
 </head>
 <body>
 
   <div class="container">
-    <!-- Topo -->
+    <!-- Barra Superior -->
     <div class="top-bar">
-      <span class="sync-status" id="syncBadge">☁️ Conectando ao Firebase...</span>
-      <button class="btn-theme" id="themeBtn" onclick="toggleTheme()">🌙 Tema Escuro</button>
+      <div class="sync-badge" id="syncStatus">☁️ Conectando ao Firebase...</div>
+      <button class="btn-theme" onclick="toggleTheme()" id="themeBtn">🌙 Tema Escuro</button>
     </div>
 
-    <!-- Logo + Título -->
+    <!-- Cabeçalho com Logo e Título -->
     <header>
-      <div class="logo-wrap" id="mainLogoBox">
-        <svg class="ccb-svg" viewBox="0 0 500 250" xmlns="http://www.w3.org/2000/svg">
-          <rect x="0" y="0" width="500" height="250" fill="var(--logo-bg)"/>
+      <div class="logo-box" id="headerLogoContainer">
+        <svg class="ccb-logo-svg" viewBox="0 0 500 250" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="500" height="250" fill="var(--logo-fill-bg)"/>
           <path d="M 10 10 L 145 10 L 145 36 L 155 32 L 155 6 L 345 6 L 345 32 L 355 36 L 355 10 L 490 10 L 490 78 Q 470 125 490 172 L 490 240 L 345 240 L 345 218 L 355 214 L 355 232 L 482 232 L 482 175 Q 460 125 482 75 L 482 18 L 363 18 L 363 40 L 345 33 L 345 45 Q 250 20 155 45 L 155 33 L 137 40 L 137 18 L 18 18 L 18 75 Q 40 125 18 175 L 18 232 L 145 232 L 145 214 L 155 218 L 155 240 L 10 240 L 10 172 Q 30 125 10 78 Z" fill="var(--logo-stroke)"/>
           <path d="M 162 8 L 338 8 L 338 41 Q 250 18 162 41 Z" fill="var(--logo-stroke)"/>
-          <g fill="var(--logo-bg)">
+          <g fill="var(--logo-fill-bg)">
             <path d="M 218 11 L 218 17 L 176 19 L 176 34 L 218 30 L 218 36 L 169 40 L 169 12 Z"/>
             <path d="M 277 11 L 277 17 L 235 17 L 235 30 L 277 30 L 277 36 L 228 36 L 228 11 Z"/>
             <path d="M 286 11 L 326 11 C 334 11 336 20 329 24 C 337 27 336 39 325 39 L 286 35 Z M 293 16 L 293 21 L 323 22 C 327 22 327 16 323 16 Z M 293 26 L 293 31 L 323 34 C 328 34 328 27 323 27 Z"/>
           </g>
           <path d="M 145 204 Q 250 232 355 204 L 355 224 Q 250 250 145 224 Z" fill="none" stroke="var(--logo-stroke)" stroke-width="3"/>
-          <path d="M 155 198 Q 250 225 345 198 L 345 218 Q 250 244 155 218 Z" fill="var(--logo-bg)" stroke="var(--logo-stroke)" stroke-width="3"/>
+          <path d="M 155 198 Q 250 225 345 198 L 345 218 Q 250 244 155 218 Z" fill="var(--logo-fill-bg)" stroke="var(--logo-stroke)" stroke-width="3"/>
           <text x="250" y="102" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="33" letter-spacing="0.5" fill="var(--logo-stroke)">CONGREGAÇÃO CRISTÃ</text>
           <text x="250" y="140" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="33" fill="var(--logo-stroke)">NO</text>
           <text x="250" y="178" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="33" letter-spacing="1" fill="var(--logo-stroke)">BRASIL</text>
@@ -501,19 +606,19 @@
       <h1>Rodízio de Organistas<br>Jd. Souza Ramos</h1>
     </header>
 
-    <!-- 3 Abas -->
+    <!-- 3 Abas Principais -->
     <nav class="tabs">
-      <button class="tab-btn active" onclick="openTab('tabCalendario', this)">📅 Calendário</button>
-      <button class="tab-btn" onclick="openTab('tabOrganistas', this)">🎹 Organistas</button>
-      <button class="tab-btn" onclick="openTab('tabEventos', this)">🕒 Eventos</button>
+      <button class="tab-btn active" onclick="openTab('tab-calendario', this)">📅 Calendário</button>
+      <button class="tab-btn" onclick="openTab('tab-organistas', this)">🎹 Organistas</button>
+      <button class="tab-btn" onclick="openTab('tab-eventos', this)">🕒 Eventos</button>
     </nav>
 
     <!-- ABA 1: CALENDÁRIO -->
-    <section id="tabCalendario" class="panel active">
-      <!-- Seletor Mês / Ano -->
-      <div class="controls-row">
-        <label for="selMes"><strong>Mês / Ano:</strong></label>
-        <select id="selMes" onchange="onChangeMesAno()">
+    <section id="tab-calendario" class="section active">
+      <!-- Seletor de Mês / Ano -->
+      <div class="controls-bar">
+        <label class="field-label" for="selecionarMes">Mês / Ano:</label>
+        <select id="selecionarMes" onchange="aoMudarMesAno()">
           <option value="01">Janeiro</option>
           <option value="02">Fevereiro</option>
           <option value="03">Março</option>
@@ -525,571 +630,741 @@
           <option value="09">Setembro</option>
           <option value="10">Outubro</option>
           <option value="11">Novembro</option>
-          <option value="12">Dezembro</option>
+          <option value="12" selected>Dezembro</option>
         </select>
-        <select id="selAno" onchange="onChangeMesAno()">
+
+        <select id="selecionarAno" onchange="aoMudarMesAno()">
           <option value="2025">2025</option>
           <option value="2026" selected>2026</option>
           <option value="2027">2027</option>
           <option value="2028">2028</option>
         </select>
-        <button class="btn-outline" onclick="limparFiltrosColunas()">Limpar Filtros</button>
+
+        <button class="btn-secondary" onclick="limparFiltrosExcel()">Limpar Filtros</button>
       </div>
 
-      <!-- Controles de Print -->
-      <div class="controls-row">
-        <label class="check-wrap">
-          <input type="checkbox" id="chkOcultarBrancos" />
+      <!-- Opção de ocultar dias em branco + Botão Print -->
+      <div class="print-bar">
+        <label class="checkbox-label">
+          <input type="checkbox" id="ocultarVaziosPrint" />
           Ocultar dias em branco no print
         </label>
-        <button class="btn-print" onclick="prepararPrintWhatsApp()">📲 Preparar Print / WhatsApp</button>
+
+        <button class="btn-whatsapp" onclick="gerarPrintWhatsApp()">📲 Preparar Print / WhatsApp</button>
       </div>
 
-      <!-- Área da Planilha -->
-      <div id="printArea">
-        <div class="print-only-header">
-          <div id="printLogoSlot"></div>
-          <h3>Rodízio de Organistas<br>Jd. Souza Ramos</h3>
-          <p id="printSubtitulo"></p>
+      <!-- Área da Planilha (Capturada no Print) -->
+      <div id="area-print">
+        <div class="print-header" id="printHeader">
+          <div id="printLogoClone"></div>
+          <h3>Rodízio de Organistas - Jd. Souza Ramos</h3>
+          <div class="print-subtitle" id="printMesTitulo"></div>
         </div>
 
-        <div class="table-scroll">
+        <div class="table-wrapper">
           <table>
             <thead>
               <tr>
-                <th>DATA</th>
-                <th>DIA DA SEMANA</th>
-                <th>EVENTO</th>
-                <th>MEIA HORA</th>
-                <th>CULTO</th>
-                <th class="no-print">+ / -</th>
-              </tr>
-              <!-- Filtros estilo Excel em TODAS as colunas -->
-              <tr class="filter-row no-print">
-                <th><select id="fData" class="col-filter" onchange="renderTabela()"><option value="">Todos</option></select></th>
                 <th>
-                  <select id="fDia" class="col-filter" onchange="renderTabela()">
-                    <option value="">Todos</option>
-                    <option value="dom">dom</option>
-                    <option value="seg">seg</option>
-                    <option value="ter">ter</option>
-                    <option value="qua">qua</option>
-                    <option value="qui">qui</option>
-                    <option value="sex">sex</option>
-                    <option value="sáb">sáb</option>
-                  </select>
+                  <div class="th-excel-box" id="boxFiltroData" title="Filtrar DATA">
+                    <span class="th-excel-title">DATA</span>
+                    <span class="th-filter-badge">▼</span>
+                    <select class="th-native-select" id="filtroData" onchange="renderCalendario()">
+                      <option value="">Todos</option>
+                    </select>
+                  </div>
                 </th>
-                <th><select id="fEvento" class="col-filter" onchange="renderTabela()"><option value="">Todos</option></select></th>
-                <th><select id="fMeiaHora" class="col-filter" onchange="renderTabela()"><option value="">Todas</option></select></th>
-                <th><select id="fCulto" class="col-filter" onchange="renderTabela()"><option value="">Todas</option></select></th>
-                <th></th>
+                <th>
+                  <div class="th-excel-box" id="boxFiltroDia" title="Filtrar DIA DA SEMANA">
+                    <span class="th-excel-title">DIA DA SEMANA</span>
+                    <span class="th-filter-badge">▼</span>
+                    <select class="th-native-select" id="filtroDia" onchange="renderCalendario()">
+                      <option value="">Todos</option>
+                      <option value="dom">dom</option>
+                      <option value="seg">seg</option>
+                      <option value="ter">ter</option>
+                      <option value="qua">qua</option>
+                      <option value="qui">qui</option>
+                      <option value="sex">sex</option>
+                      <option value="sáb">sáb</option>
+                    </select>
+                  </div>
+                </th>
+                <th>
+                  <div class="th-excel-box" id="boxFiltroEvento" title="Filtrar EVENTO">
+                    <span class="th-excel-title">EVENTO</span>
+                    <span class="th-filter-badge">▼</span>
+                    <select class="th-native-select" id="filtroEvento" onchange="renderCalendario()">
+                      <option value="">Todos</option>
+                    </select>
+                  </div>
+                </th>
+                <th>
+                  <div class="th-excel-box" id="boxFiltroMeia" title="Filtrar MEIA HORA">
+                    <span class="th-excel-title">MEIA HORA</span>
+                    <span class="th-filter-badge">▼</span>
+                    <select class="th-native-select" id="filtroMeia" onchange="renderCalendario()">
+                      <option value="">Todas</option>
+                    </select>
+                  </div>
+                </th>
+                <th>
+                  <div class="th-excel-box" id="boxFiltroCulto" title="Filtrar CULTO">
+                    <span class="th-excel-title">CULTO</span>
+                    <span class="th-filter-badge">▼</span>
+                    <select class="th-native-select" id="filtroCulto" onchange="renderCalendario()">
+                      <option value="">Todas</option>
+                    </select>
+                  </div>
+                </th>
+                <th class="no-print">+ / −</th>
               </tr>
             </thead>
-            <tbody id="tbodyEscala"></tbody>
+            <tbody id="tabelaCalendarioBody"></tbody>
           </table>
         </div>
       </div>
     </section>
 
     <!-- ABA 2: CADASTRO DE ORGANISTAS -->
-    <section id="tabOrganistas" class="panel">
+    <section id="tab-organistas" class="section">
       <h2>Cadastro de Organistas</h2>
-      <div class="controls-row">
-        <input type="text" id="orgNome" placeholder="Nome da organista" />
-        <input type="tel" id="orgTel" placeholder="WhatsApp (11) 99999-9999" maxlength="15" oninput="maskPhone(this)" />
-        <button class="btn-primary" id="btnOrgSalvar" onclick="salvarOrganista()">Salvar</button>
-        <button class="btn-outline" id="btnOrgCancelar" style="display:none;" onclick="cancelarEditOrg()">Cancelar</button>
+      <div class="form-row">
+        <input type="text" id="novaOrganistaNome" placeholder="Nome da organista (ex: Karina)" />
+        <input type="tel" id="novaOrganistaTelefone" placeholder="Telefone / WhatsApp" oninput="mascaraTelefone(this)" maxlength="15" />
+        <button class="btn-primary" id="btnSalvarOrganista" onclick="salvarOrganista()">Cadastrar</button>
+        <button class="btn-secondary" id="btnCancelarOrg" style="display:none;" onclick="cancelarEdicaoOrganista()">Cancelar</button>
       </div>
-      <ul class="crud-list" id="ulOrganistas"></ul>
+      <ul class="item-list" id="listaOrganistas"></ul>
     </section>
 
     <!-- ABA 3: CADASTRO DE EVENTOS -->
-    <section id="tabEventos" class="panel">
-      <h2>Cadastro de Eventos com Horário (24h)</h2>
-      <div class="controls-row">
-        <input type="text" id="evNome" placeholder="Nome do evento (ex: culto oficial)" />
-        <div class="time-24-box" title="Horário 24h">
-          <select id="evHora"></select>
+    <section id="tab-eventos" class="section">
+      <h2>Cadastro de Eventos e Horários (24h)</h2>
+      <div class="form-row">
+        <select id="novoEventoDia">
+          <option value="dom">dom (Domingo)</option>
+          <option value="seg">seg (Segunda)</option>
+          <option value="ter">ter (Terça)</option>
+          <option value="qua">qua (Quarta)</option>
+          <option value="qui">qui (Quinta)</option>
+          <option value="sex" selected>sex (Sexta)</option>
+          <option value="sáb">sáb (Sábado)</option>
+        </select>
+        <input type="text" id="novoEventoNome" placeholder="Nome do evento (ex: Culto Oficial)" />
+        <div class="time-24h-group" title="Horário 24h">
+          <select id="novoEventoHora"></select>
           <span>:</span>
-          <select id="evMin"></select>
+          <select id="novoEventoMinuto"></select>
         </div>
-        <button class="btn-primary" id="btnEvSalvar" onclick="salvarEvento()">Salvar</button>
-        <button class="btn-outline" id="btnEvCancelar" style="display:none;" onclick="cancelarEditEv()">Cancelar</button>
+        <button class="btn-primary" id="btnSalvarEvento" onclick="salvarEvento()">Cadastrar</button>
+        <button class="btn-secondary" id="btnCancelarEv" style="display:none;" onclick="cancelarEdicaoEvento()">Cancelar</button>
       </div>
-      <ul class="crud-list" id="ulEventos"></ul>
+      <ul class="item-list" id="listaEventos"></ul>
     </section>
   </div>
 
-  <!-- Modal para digitar evento avulso -->
-  <div class="modal-backdrop" id="modalAvulso">
-    <div class="modal-card">
-      <h3>Evento Avulso (Formato 24h)</h3>
-      <div class="controls-row" style="margin-bottom:12px;">
-        <input type="text" id="avulsoNome" placeholder="Ex: santa ceia" style="width:100%;" />
-        <div class="time-24-box">
-          <select id="avulsoHora"></select>
-          <span>:</span>
-          <select id="avulsoMin"></select>
-        </div>
-      </div>
-      <div class="controls-row" style="margin-bottom:0;">
-        <button class="btn-primary" onclick="confirmarEventoAvulso()">Aplicar</button>
-        <button class="btn-outline" onclick="fecharModalAvulso()">Cancelar</button>
-      </div>
-    </div>
-  </div>
-
+  <!-- Firebase Realtime Database -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
     const diasSemana = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
-    const mesesNomes = {
+    const nomesMeses = {
       '01': 'Janeiro', '02': 'Fevereiro', '03': 'Março', '04': 'Abril',
       '05': 'Maio', '06': 'Junho', '07': 'Julho', '08': 'Agosto',
       '09': 'Setembro', '10': 'Outubro', '11': 'Novembro', '12': 'Dezembro'
     };
 
-    const LOCAL_KEY = 'rodizio_jd_souza_ramos_clean_v1';
+    const STORAGE_KEY = 'rodizio_jd_souza_ramos_firebase_v1';
+    const hoje = new Date();
+    const anoAtualStr = String(hoje.getFullYear());
+    const mesAtualStr = String(hoje.getMonth() + 1).padStart(2, '0');
+
+    let editandoOrgIndex = null;
+    let editandoEvIndex = null;
+    let ignorarProximoRemoto = false;
+
+    function inicializarSeletores24h() {
+      const selH = document.getElementById('novoEventoHora');
+      const selM = document.getElementById('novoEventoMinuto');
+      selH.innerHTML = '';
+      selM.innerHTML = '';
+      for (let h = 0; h < 24; h++) {
+        const hh = String(h).padStart(2, '0');
+        selH.innerHTML += `<option value="${hh}" ${hh === '19' ? 'selected' : ''}>${hh}h</option>`;
+      }
+      for (let m = 0; m < 60; m++) {
+        const mm = String(m).padStart(2, '0');
+        selM.innerHTML += `<option value="${mm}" ${mm === '30' ? 'selected' : ''}>${mm}</option>`;
+      }
+    }
+
+    function formatarHorario24h(valor) {
+      if (!valor) return '19:30';
+      const str = String(valor).trim();
+      const ampm = str.match(/(\d{1,2}):(\d{2})\s*(AM|PM)/i);
+      if (ampm) {
+        let h = parseInt(ampm[1], 10);
+        const m = parseInt(ampm[2], 10);
+        const p = ampm[3].toUpperCase();
+        if (p === 'PM' && h < 12) h += 12;
+        if (p === 'AM' && h === 12) h = 0;
+        return `${String(Math.min(23, Math.max(0, h))).padStart(2, '0')}:${String(Math.min(59, Math.max(0, m))).padStart(2, '0')}`;
+      }
+      const dig = str.replace(/\D/g, '');
+      if (!dig) return '19:30';
+      let h = parseInt(dig.slice(0, 2), 10) || 0;
+      let m = parseInt(dig.slice(2, 4).padEnd(2, '0'), 10) || 0;
+      if (h > 23) h = 23;
+      if (m > 59) m = 59;
+      return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+    }
+
+    function normalizarTextoEvento24h(texto) {
+      if (!texto) return '';
+      return String(texto).replace(/(\d{1,2}):(\d{2})(?:\s*(AM|PM))?/gi, (m) => formatarHorario24h(m));
+    }
+
+    function normalizarOrganistas(lista) {
+      if (!Array.isArray(lista)) return [];
+      return lista.map(item => typeof item === 'string'
+        ? { nome: item, telefone: '' }
+        : { nome: item?.nome || '', telefone: item?.telefone || '' }
+      ).filter(o => o.nome.trim() !== '');
+    }
+
+    function normalizarEventos(lista) {
+      if (!Array.isArray(lista)) return [];
+      return lista.map(ev => ({
+        dia: ev.dia || 'sex',
+        nome: ev.nome || '',
+        horario: formatarHorario24h(ev.horario || '19:30')
+      }));
+    }
+
+    // Conexão Firebase
     const app = initializeApp({
       databaseURL: "https://escala-de-organistas-81bd4-default-rtdb.firebaseio.com/"
     });
     const db = getDatabase(app);
     const dbRef = ref(db, 'rodizio_jd_souza_ramos');
 
-    let editOrgIdx = null;
-    let editEvIdx = null;
-    let rowIdAvulso = null;
-    let ignoreRemote = false;
-    let theme = localStorage.getItem('rodizio_theme') || 'light';
-
-    function format24h(val) {
-      if (!val) return '';
-      const s = String(val).trim();
-      const mAmPm = s.match(/(\d{1,2}):(\d{2})\s*(AM|PM)/i);
-      if (mAmPm) {
-        let h = parseInt(mAmPm[1], 10);
-        const min = parseInt(mAmPm[2], 10);
-        const p = mAmPm[3].toUpperCase();
-        if (p === 'PM' && h < 12) h += 12;
-        if (p === 'AM' && h === 12) h = 0;
-        return `${String(Math.min(23, h)).padStart(2, '0')}:${String(Math.min(59, min)).padStart(2, '0')}`;
-      }
-      const digits = s.replace(/\D/g, '');
-      if (!digits) return '';
-      const h = Math.min(23, parseInt(digits.slice(0, 2), 10) || 0);
-      const min = Math.min(59, parseInt(digits.slice(2, 4).padEnd(2, '0'), 10) || 0);
-      return `${String(h).padStart(2, '0')}:${String(min).padStart(2, '0')}`;
-    }
-
-    function normalizeText24h(txt) {
-      if (!txt) return '';
-      return String(txt).replace(/(\d{1,2}):(\d{2})(?:\s*(AM|PM))?/gi, m => format24h(m));
-    }
-
-    function normalizeOrgs(list) {
-      if (!Array.isArray(list)) return [];
-      return list.map(o => typeof o === 'string'
-        ? { nome: o, telefone: '' }
-        : { nome: String(o?.nome || '').trim(), telefone: String(o?.telefone || '').trim() }
-      ).filter(o => o.nome);
-    }
-
-    function normalizeEvs(list) {
-      if (!Array.isArray(list)) return [];
-      return list.map(e => ({
-        nome: String(e?.nome || '').trim(),
-        horario: format24h(e?.horario || '19:30')
-      })).filter(e => e.nome);
-    }
-
-    const cached = JSON.parse(localStorage.getItem(LOCAL_KEY) || 'null');
-    let data = cached ? {
-      organistas: normalizeOrgs(cached.organistas),
-      eventos: normalizeEvs(cached.eventos),
-      escala: Array.isArray(cached.escala) ? cached.escala : []
+    const cacheLocal = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    let sharedData = cacheLocal ? {
+      organistas: normalizarOrganistas(cacheLocal.organistas),
+      eventos: normalizarEventos(cacheLocal.eventos),
+      escala: Array.isArray(cacheLocal.escala) ? cacheLocal.escala : []
     } : {
       organistas: [{ nome: 'Karina', telefone: '' }],
-      eventos: [{ nome: 'culto oficial', horario: '19:30' }],
+      eventos: [],
       escala: []
     };
 
-    function setBadge(txt) {
-      document.getElementById('syncBadge').textContent = txt;
+    let localTheme = localStorage.getItem('rodizio_theme') || 'light';
+
+    function setSyncStatus(msg) {
+      document.getElementById('syncStatus').textContent = msg;
     }
 
-    onValue(dbRef, (snap) => {
-      if (ignoreRemote) {
-        ignoreRemote = false;
-        setBadge('☁️ Sincronizado');
+    onValue(dbRef, (snapshot) => {
+      if (ignorarProximoRemoto) {
+        ignorarProximoRemoto = false;
+        setSyncStatus('☁️ Sincronizado (Firebase)');
         return;
       }
-      const val = snap.val();
+      const val = snapshot.val();
       if (val) {
-        data = {
-          organistas: normalizeOrgs(val.organistas),
-          eventos: normalizeEvs(val.eventos),
-          escala: Array.isArray(val.escala) ? val.escala.map(r => ({
-            ...r,
-            evento: normalizeText24h(r.evento)
+        sharedData = {
+          organistas: normalizarOrganistas(val.organistas),
+          eventos: normalizarEventos(val.eventos),
+          escala: Array.isArray(val.escala) ? val.escala.map(i => ({
+            ...i,
+            evento: normalizarTextoEvento24h(i.evento)
           })) : []
         };
-        localStorage.setItem(LOCAL_KEY, JSON.stringify(data));
-        ensureMonthDays(false);
-        renderAll();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(sharedData));
+        const ano = document.getElementById('selecionarAno').value;
+        const mes = document.getElementById('selecionarMes').value;
+        garantirDiasDoMes(ano, mes);
+        atualizarTudo();
       } else {
-        ensureMonthDays(false);
-        saveData();
-        renderAll();
+        const ano = document.getElementById('selecionarAno').value;
+        const mes = document.getElementById('selecionarMes').value;
+        garantirDiasDoMes(ano, mes);
+        salvarDados();
+        atualizarTudo();
       }
-      setBadge('☁️ Sincronizado');
+      setSyncStatus('☁️ Sincronizado (Firebase)');
     }, () => {
-      setBadge('💾 Modo Offline');
+      setSyncStatus('⚠️ Modo Offline');
     });
 
-    function saveData() {
-      data.organistas.sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR', { sensitivity: 'base' }));
-      localStorage.setItem(LOCAL_KEY, JSON.stringify(data));
-      ignoreRemote = true;
-      setBadge('⏳ Salvando...');
-      set(dbRef, data)
-        .then(() => setBadge('☁️ Salvo no Firebase'))
+    function ordenarOrganistas() {
+      sharedData.organistas.sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR', { sensitivity: 'base' }));
+    }
+
+    function salvarDados() {
+      ordenarOrganistas();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(sharedData));
+      ignorarProximoRemoto = true;
+      setSyncStatus('⏳ Salvando...');
+      set(dbRef, sharedData)
+        .then(() => setSyncStatus('☁️ Salvo no Firebase'))
         .catch(() => {
-          ignoreRemote = false;
-          setBadge('💾 Salvo Localmente');
+          ignorarProximoRemoto = false;
+          setSyncStatus('⚠️ Erro ao salvar na nuvem');
         });
     }
 
-    // Popula seletores 24h (00-23 e 00-59)
-    function fill24hSelects(hId, mId) {
-      const hEl = document.getElementById(hId);
-      const mEl = document.getElementById(mId);
-      hEl.innerHTML = '';
-      mEl.innerHTML = '';
-      for (let h = 0; h < 24; h++) {
-        const hh = String(h).padStart(2, '0');
-        hEl.innerHTML += `<option value="${hh}" ${hh === '19' ? 'selected' : ''}>${hh}h</option>`;
-      }
-      for (let m = 0; m < 60; m++) {
-        const mm = String(m).padStart(2, '0');
-        mEl.innerHTML += `<option value="${mm}" ${mm === '30' ? 'selected' : ''}>${mm}</option>`;
-      }
-    }
-
     // Tema
-    function applyTheme() {
+    window.aplicarTema = function() {
       const btn = document.getElementById('themeBtn');
-      if (theme === 'dark') {
+      if (localTheme === 'dark') {
         document.body.classList.add('dark-theme');
         btn.textContent = '☀️ Tema Claro';
       } else {
         document.body.classList.remove('dark-theme');
         btn.textContent = '🌙 Tema Escuro';
       }
-    }
+    };
 
     window.toggleTheme = function() {
-      theme = theme === 'light' ? 'dark' : 'light';
-      localStorage.setItem('rodizio_theme', theme);
-      applyTheme();
+      localTheme = localTheme === 'light' ? 'dark' : 'light';
+      localStorage.setItem('rodizio_theme', localTheme);
+      window.aplicarTema();
     };
 
     // Abas
-    window.openTab = function(id, btn) {
-      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    window.openTab = function(tabId, btnEl) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      document.getElementById(id).classList.add('active');
-      btn.classList.add('active');
+      document.getElementById(tabId).classList.add('active');
+      btnEl.classList.add('active');
     };
 
-    // Telefone e WhatsApp
-    window.maskPhone = function(el) {
-      let v = el.value.replace(/\D/g, '').slice(0, 11);
-      if (v.length > 6) el.value = `(${v.slice(0, 2)}) ${v.slice(2, 7)}-${v.slice(7)}`;
-      else if (v.length > 2) el.value = `(${v.slice(0, 2)}) ${v.slice(2)}`;
-      else if (v.length > 0) el.value = `(${v}`;
+    // Telefone & WhatsApp
+    window.mascaraTelefone = function(input) {
+      let v = input.value.replace(/\D/g, '').slice(0, 11);
+      if (v.length > 6) input.value = `(${v.slice(0, 2)}) ${v.slice(2, 7)}-${v.slice(7)}`;
+      else if (v.length > 2) input.value = `(${v.slice(0, 2)}) ${v.slice(2)}`;
+      else if (v.length > 0) input.value = `(${v}`;
     };
 
-    const waSvg = `<svg viewBox="0 0 32 32"><path d="M16 2.667C8.64 2.667 2.667 8.64 2.667 16c0 2.353.613 4.647 1.78 6.667L2.667 29.333l6.84-1.793A13.28 13.28 0 0 0 16 29.333c7.36 0 13.333-5.973 13.333-13.333S23.36 2.667 16 2.667zm7.767 18.82c-.327.92-1.9 1.76-2.627 1.867-.673.1-1.527.14-2.467-.153-.573-.18-1.307-.42-2.247-.827-3.953-1.707-6.533-5.687-6.733-5.953-.2-.267-1.607-2.14-1.607-4.08 0-1.94 1.013-2.893 1.373-3.287.36-.393.787-.493 1.047-.493.26 0 .527.007.753.013.24.013.567-.093.887.673.327.787 1.113 2.713 1.213 2.913.1.2.167.433.033.693-.133.267-.2.433-.393.66-.2.227-.413.507-.593.68-.2.193-.407.407-.173.8.233.393 1.033 1.707 2.22 2.76 1.527 1.36 2.813 1.78 3.207 1.98.393.2.627.167.86-.1.233-.267.987-1.153 1.253-1.547.267-.393.527-.327.887-.193.367.133 2.313 1.093 2.707 1.287.393.2.66.293.753.46.1.167.1.953-.227 1.873z"/></svg>`;
+    function linkWhatsApp(tel, nome) {
+      const dig = (tel || '').replace(/\D/g, '');
+      if (!dig) return '';
+      const ddi = dig.startsWith('55') ? dig : `55${dig}`;
+      return `https://wa.me/${ddi}?text=${encodeURIComponent(`A Paz de Deus, irmã ${nome}!`)}`;
+    }
 
+    const waSVG = `<svg viewBox="0 0 32 32"><path d="M16 2.667C8.64 2.667 2.667 8.64 2.667 16c0 2.353.613 4.647 1.78 6.667L2.667 29.333l6.84-1.793A13.28 13.28 0 0 0 16 29.333c7.36 0 13.333-5.973 13.333-13.333S23.36 2.667 16 2.667zm7.767 18.82c-.327.92-1.9 1.76-2.627 1.867-.673.1-1.527.14-2.467-.153-.573-.18-1.307-.42-2.247-.827-3.953-1.707-6.533-5.687-6.733-5.953-.2-.267-1.607-2.14-1.607-4.08 0-1.94 1.013-2.893 1.373-3.287.36-.393.787-.493 1.047-.493.26 0 .527.007.753.013.24.013.567-.093.887.673.327.787 1.113 2.713 1.213 2.913.1.2.167.433.033.693-.133.267-.2.433-.393.66-.2.227-.413.507-.593.68-.2.193-.407.407-.173.8.233.393 1.033 1.707 2.22 2.76 1.527 1.36 2.813 1.78 3.207 1.98.393.2.627.167.86-.1.233-.267.987-1.153 1.253-1.547.267-.393.527-.327.887-.193.367.133 2.313 1.093 2.707 1.287.393.2.66.293.753.46.1.167.1.953-.227 1.873z"/></svg>`;
+
+    // CRUD Organistas
     function renderOrganistas() {
-      data.organistas.sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR', { sensitivity: 'base' }));
-      const ul = document.getElementById('ulOrganistas');
-      ul.innerHTML = '';
+      ordenarOrganistas();
+      const lista = document.getElementById('listaOrganistas');
+      lista.innerHTML = '';
 
-      data.organistas.forEach((org, idx) => {
-        const digits = (org.telefone || '').replace(/\D/g, '');
-        const waUrl = digits ? `https://wa.me/${digits.startsWith('55') ? digits : '55' + digits}` : '';
-        const waLink = waUrl ? `<a href="${waUrl}" target="_blank" rel="noopener" class="wa-btn" title="WhatsApp ${org.nome}">${waSvg}</a>` : '';
-        const telTxt = org.telefone ? `<span class="tel-muted">${org.telefone}</span>` : '';
-
+      sharedData.organistas.forEach((org, idx) => {
+        const wa = linkWhatsApp(org.telefone, org.nome);
+        const waBtn = wa ? `<a href="${wa}" target="_blank" rel="noopener noreferrer" class="wa-direct-link" title="WhatsApp de ${org.nome}">${waSVG}</a>` : '';
+        const telTxt = org.telefone ? `<span class="org-phone-tag">${org.telefone}</span>` : '';
         const li = document.createElement('li');
         li.innerHTML = `
-          <div class="org-left"><strong>${org.nome}</strong> ${waLink} ${telTxt}</div>
-          <div>
-            <button class="btn-edit" onclick="editOrg(${idx})">Editar</button>
-            <button class="btn-del" onclick="delOrg(${idx})">Excluir</button>
+          <div class="org-info">
+            <strong>${org.nome}</strong>
+            ${waBtn}
+            ${telTxt}
+          </div>
+          <div class="item-actions">
+            <button class="btn-edit" onclick="editarOrganista(${idx})">Editar</button>
+            <button class="btn-danger" onclick="excluirOrganista(${idx})">Excluir</button>
           </div>
         `;
-        ul.appendChild(li);
+        lista.appendChild(li);
       });
     }
 
     window.salvarOrganista = function() {
-      const nome = document.getElementById('orgNome').value.trim();
-      const telefone = document.getElementById('orgTel').value.trim();
-      if (!nome) return;
+      const inpNome = document.getElementById('novaOrganistaNome');
+      const inpTel = document.getElementById('novaOrganistaTelefone');
+      const nome = inpNome.value.trim();
+      const telefone = inpTel.value.trim();
+      if (!nome) return alert('Digite o nome da organista.');
 
-      if (editOrgIdx !== null) {
-        const oldName = data.organistas[editOrgIdx].nome;
-        data.organistas[editOrgIdx] = { nome, telefone };
-        data.escala.forEach(r => {
-          if (r.meiaHora === oldName) r.meiaHora = nome;
-          if (r.culto === oldName) r.culto = nome;
+      if (editandoOrgIndex !== null) {
+        const antigo = sharedData.organistas[editandoOrgIndex].nome;
+        sharedData.organistas[editandoOrgIndex] = { nome, telefone };
+        sharedData.escala.forEach(item => {
+          if (item.meiaHora === antigo) item.meiaHora = nome;
+          if (item.culto === antigo) item.culto = nome;
         });
-        cancelarEditOrg();
+        window.cancelarEdicaoOrganista();
       } else {
-        data.organistas.push({ nome, telefone });
+        sharedData.organistas.push({ nome, telefone });
       }
-      document.getElementById('orgNome').value = '';
-      document.getElementById('orgTel').value = '';
-      saveData();
-      renderAll();
+      inpNome.value = '';
+      inpTel.value = '';
+      salvarDados();
+      atualizarTudo();
     };
 
-    window.editOrg = function(idx) {
-      editOrgIdx = idx;
-      document.getElementById('orgNome').value = data.organistas[idx].nome;
-      document.getElementById('orgTel').value = data.organistas[idx].telefone || '';
-      document.getElementById('btnOrgSalvar').textContent = 'Atualizar';
-      document.getElementById('btnOrgCancelar').style.display = 'inline-block';
+    window.editarOrganista = function(idx) {
+      editandoOrgIndex = idx;
+      const org = sharedData.organistas[idx];
+      document.getElementById('novaOrganistaNome').value = org.nome;
+      document.getElementById('novaOrganistaTelefone').value = org.telefone || '';
+      document.getElementById('btnSalvarOrganista').textContent = 'Salvar';
+      document.getElementById('btnCancelarOrg').style.display = 'inline-block';
     };
 
-    window.cancelarEditOrg = function() {
-      editOrgIdx = null;
-      document.getElementById('orgNome').value = '';
-      document.getElementById('orgTel').value = '';
-      document.getElementById('btnOrgSalvar').textContent = 'Salvar';
-      document.getElementById('btnOrgCancelar').style.display = 'none';
+    window.cancelarEdicaoOrganista = function() {
+      editandoOrgIndex = null;
+      document.getElementById('novaOrganistaNome').value = '';
+      document.getElementById('novaOrganistaTelefone').value = '';
+      document.getElementById('btnSalvarOrganista').textContent = 'Cadastrar';
+      document.getElementById('btnCancelarOrg').style.display = 'none';
     };
 
-    window.delOrg = function(idx) {
-      if (editOrgIdx === idx) cancelarEditOrg();
-      data.organistas.splice(idx, 1);
-      saveData();
-      renderAll();
+    window.excluirOrganista = function(idx) {
+      if (editandoOrgIndex === idx) window.cancelarEdicaoOrganista();
+      sharedData.organistas.splice(idx, 1);
+      salvarDados();
+      atualizarTudo();
     };
 
-    // Eventos
+    // CRUD Eventos
     function renderEventos() {
-      const ul = document.getElementById('ulEventos');
-      ul.innerHTML = '';
+      const lista = document.getElementById('listaEventos');
+      lista.innerHTML = '';
 
-      data.eventos.forEach((ev, idx) => {
-        const h24 = format24h(ev.horario);
+      sharedData.eventos.forEach((ev, idx) => {
+        const hora24 = formatarHorario24h(ev.horario);
         const li = document.createElement('li');
         li.innerHTML = `
-          <span><strong>${ev.nome}</strong> — ${h24}</span>
-          <div>
-            <button class="btn-edit" onclick="editEv(${idx})">Editar</button>
-            <button class="btn-del" onclick="delEv(${idx})">Excluir</button>
+          <span><span class="badge-dia">${ev.dia}</span><strong>${ev.nome}</strong> - ${hora24}</span>
+          <div class="item-actions">
+            <button class="btn-edit" onclick="editarEvento(${idx})">Editar</button>
+            <button class="btn-danger" onclick="excluirEvento(${idx})">Excluir</button>
           </div>
         `;
-        ul.appendChild(li);
+        lista.appendChild(li);
       });
     }
 
     window.salvarEvento = function() {
-      const nome = document.getElementById('evNome').value.trim();
-      const horario = `${document.getElementById('evHora').value}:${document.getElementById('evMin').value}`;
-      if (!nome) return;
+      const dia = document.getElementById('novoEventoDia').value;
+      const nome = document.getElementById('novoEventoNome').value.trim();
+      const horario = `${document.getElementById('novoEventoHora').value}:${document.getElementById('novoEventoMinuto').value}`;
+      if (!nome) return alert('Digite o nome do evento.');
 
-      if (editEvIdx !== null) {
-        const oldEv = data.eventos[editEvIdx];
-        const oldLabel = `${oldEv.nome} (${format24h(oldEv.horario)})`;
-        const newLabel = `${nome} (${horario})`;
-        data.eventos[editEvIdx] = { nome, horario };
-        data.escala.forEach(r => {
-          if (r.evento === oldLabel) r.evento = newLabel;
+      if (editandoEvIndex !== null) {
+        const antigo = sharedData.eventos[editandoEvIndex];
+        const lblAntigo = `${antigo.nome} (${formatarHorario24h(antigo.horario)})`;
+        const lblNovo = `${nome} (${horario})`;
+        sharedData.eventos[editandoEvIndex] = { dia, nome, horario };
+        sharedData.escala.forEach(item => {
+          if (item.evento === lblAntigo) item.evento = lblNovo;
         });
-        cancelarEditEv();
+        window.cancelarEdicaoEvento();
       } else {
-        data.eventos.push({ nome, horario });
+        sharedData.eventos.push({ dia, nome, horario });
       }
-      document.getElementById('evNome').value = '';
-      saveData();
-      renderAll();
+      document.getElementById('novoEventoNome').value = '';
+      salvarDados();
+      atualizarTudo();
     };
 
-    window.editEv = function(idx) {
-      editEvIdx = idx;
-      const ev = data.eventos[idx];
-      const [hh, mm] = format24h(ev.horario).split(':');
-      document.getElementById('evNome').value = ev.nome;
-      document.getElementById('evHora').value = hh || '19';
-      document.getElementById('evMin').value = mm || '30';
-      document.getElementById('btnEvSalvar').textContent = 'Atualizar';
-      document.getElementById('btnEvCancelar').style.display = 'inline-block';
+    window.editarEvento = function(idx) {
+      editandoEvIndex = idx;
+      const ev = sharedData.eventos[idx];
+      const [hh, mm] = formatarHorario24h(ev.horario).split(':');
+      document.getElementById('novoEventoDia').value = ev.dia || 'sex';
+      document.getElementById('novoEventoNome').value = ev.nome;
+      document.getElementById('novoEventoHora').value = hh || '19';
+      document.getElementById('novoEventoMinuto').value = mm || '30';
+      document.getElementById('btnSalvarEvento').textContent = 'Salvar';
+      document.getElementById('btnCancelarEv').style.display = 'inline-block';
     };
 
-    window.cancelarEditEv = function() {
-      editEvIdx = null;
-      document.getElementById('evNome').value = '';
-      document.getElementById('btnEvSalvar').textContent = 'Salvar';
-      document.getElementById('btnEvCancelar').style.display = 'none';
+    window.cancelarEdicaoEvento = function() {
+      editandoEvIndex = null;
+      document.getElementById('novoEventoNome').value = '';
+      document.getElementById('btnSalvarEvento').textContent = 'Cadastrar';
+      document.getElementById('btnCancelarEv').style.display = 'none';
     };
 
-    window.delEv = function(idx) {
-      if (editEvIdx === idx) cancelarEditEv();
-      data.eventos.splice(idx, 1);
-      saveData();
-      renderAll();
+    window.excluirEvento = function(idx) {
+      if (editandoEvIndex === idx) window.cancelarEdicaoEvento();
+      sharedData.eventos.splice(idx, 1);
+      salvarDados();
+      atualizarTudo();
     };
 
-    // Calendário / Planilha
-    function getDateInfo(iso) {
-      const [y, m, d] = iso.split('-').map(Number);
-      const dt = new Date(y, m - 1, d);
+    // Calendário (todos os dias do mês + filtros estilo Excel dentro do próprio cabeçalho)
+    function infoData(dataISO) {
+      const [ano, mes, dia] = dataISO.split('-').map(Number);
+      const dt = new Date(ano, mes - 1, dia);
       return {
-        ddmm: `${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}`,
+        ddmm: `${String(dia).padStart(2, '0')}/${String(mes).padStart(2, '0')}`,
         ddd: diasSemana[dt.getDay()],
-        mes: String(m).padStart(2, '0'),
-        ano: String(y)
+        mes: String(mes).padStart(2, '0'),
+        ano: String(ano)
       };
     }
 
-    function ensureMonthDays(shouldSave = true) {
-      const ano = document.getElementById('selAno').value;
-      const mes = document.getElementById('selMes').value;
-      const total = new Date(parseInt(ano, 10), parseInt(mes, 10), 0).getDate();
-      let changed = false;
+    function garantirDiasDoMes(anoStr, mesStr) {
+      const ano = parseInt(anoStr, 10);
+      const mes = parseInt(mesStr, 10);
+      const totalDias = new Date(ano, mes, 0).getDate();
+      let alterou = false;
 
-      for (let d = 1; d <= total; d++) {
-        const iso = `${ano}-${mes}-${String(d).padStart(2, '0')}`;
-        if (!data.escala.some(r => r.dataISO === iso)) {
-          data.escala.push({
-            id: `${iso}_0_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
-            dataISO: iso,
-            ordem: 0,
-            evento: '',
-            meiaHora: '',
-            culto: ''
-          });
-          changed = true;
+      for (let d = 1; d <= totalDias; d++) {
+        const dt = new Date(ano, mes - 1, d);
+        const ddd = diasSemana[dt.getDay()];
+        const dataISO = `${anoStr}-${mesStr}-${String(d).padStart(2, '0')}`;
+        const existentes = sharedData.escala.filter(i => i.dataISO === dataISO);
+
+        if (existentes.length === 0) {
+          const evsDia = sharedData.eventos.filter(e => e.dia === ddd);
+          if (evsDia.length > 0) {
+            evsDia.forEach((ev, idx) => {
+              sharedData.escala.push({
+                id: `${dataISO}-${idx}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+                dataISO,
+                ordem: idx,
+                evento: `${ev.nome} (${formatarHorario24h(ev.horario)})`,
+                meiaHora: '',
+                culto: ''
+              });
+            });
+          } else {
+            sharedData.escala.push({
+              id: `${dataISO}-0-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+              dataISO,
+              ordem: 0,
+              evento: '',
+              meiaHora: '',
+              culto: ''
+            });
+          }
+          alterou = true;
         }
       }
-      if (changed && shouldSave) saveData();
+      return alterou;
     }
 
-    window.onChangeMesAno = function() {
-      limparFiltrosColunas(false);
-      ensureMonthDays(true);
-      renderTabela();
+    window.aoMudarMesAno = function() {
+      const ano = document.getElementById('selecionarAno').value;
+      const mes = document.getElementById('selecionarMes').value;
+      if (garantirDiasDoMes(ano, mes)) {
+        salvarDados();
+      }
+      renderCalendario();
     };
 
-    window.limparFiltrosColunas = function(reRender = true) {
-      document.getElementById('fData').value = '';
-      document.getElementById('fDia').value = '';
-      document.getElementById('fEvento').value = '';
-      document.getElementById('fMeiaHora').value = '';
-      document.getElementById('fCulto').value = '';
-      if (reRender) renderTabela();
+    window.limparFiltrosExcel = function() {
+      document.getElementById('filtroData').value = '';
+      document.getElementById('filtroDia').value = '';
+      document.getElementById('filtroEvento').value = '';
+      document.getElementById('filtroMeia').value = '';
+      document.getElementById('filtroCulto').value = '';
+      renderCalendario();
     };
 
-    function updateColumnFilterOptions(monthRows) {
-      const fData = document.getElementById('fData');
-      const fEvento = document.getElementById('fEvento');
-      const fMeia = document.getElementById('fMeiaHora');
-      const fCulto = document.getElementById('fCulto');
+    window.adicionarLinhaNoDia = function(idRef) {
+      const idx = sharedData.escala.findIndex(i => String(i.id) === String(idRef));
+      if (idx === -1) return;
+      const refItem = sharedData.escala[idx];
+      sharedData.escala.splice(idx + 1, 0, {
+        id: `${refItem.dataISO}-extra-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        dataISO: refItem.dataISO,
+        ordem: (refItem.ordem || 0) + 1,
+        evento: '',
+        meiaHora: '',
+        culto: ''
+      });
+      salvarDados();
+      renderCalendario();
+    };
 
-      const vData = fData.value, vEv = fEvento.value, vMeia = fMeia.value, vCulto = fCulto.value;
+    window.removerOuLimparLinha = function(id) {
+      const item = sharedData.escala.find(i => String(i.id) === String(id));
+      if (!item) return;
+      const mesmoDia = sharedData.escala.filter(i => i.dataISO === item.dataISO);
+      if (mesmoDia.length > 1) {
+        sharedData.escala = sharedData.escala.filter(i => String(i.id) !== String(id));
+      } else {
+        item.evento = '';
+        item.meiaHora = '';
+        item.culto = '';
+      }
+      salvarDados();
+      renderCalendario();
+    };
 
-      const datas = [...new Set(monthRows.map(r => getDateInfo(r.dataISO).ddmm))];
-      const eventos = [...new Set(monthRows.map(r => r.evento).filter(Boolean))];
-      const meias = [...new Set(monthRows.map(r => r.meiaHora).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
-      const cultos = [...new Set(monthRows.map(r => r.culto).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+    window.aoMudarEventoCelula = function(id, sel) {
+      if (sel.value === '__DIGITAR__') {
+        const txt = prompt('Digite o evento e horário em 24h (ex: Santa Ceia (19:30)):');
+        if (txt && txt.trim()) {
+          window.atualizarCelula(id, 'evento', txt.trim());
+        } else {
+          renderCalendario();
+        }
+        return;
+      }
+      window.atualizarCelula(id, 'evento', sel.value);
+    };
 
-      fData.innerHTML = '<option value="">Todos</option>' + datas.map(v => `<option value="${v}">${v}</option>`).join('');
-      fEvento.innerHTML = '<option value="">Todos</option>' + eventos.map(v => `<option value="${v}">${v}</option>`).join('');
-      fMeia.innerHTML = '<option value="">Todas</option>' + meias.map(v => `<option value="${v}">${v}</option>`).join('');
-      fCulto.innerHTML = '<option value="">Todas</option>' + cultos.map(v => `<option value="${v}">${v}</option>`).join('');
+    window.atualizarCelula = function(id, campo, valor) {
+      const item = sharedData.escala.find(i => String(i.id) === String(id));
+      if (item) {
+        item[campo] = campo === 'evento' ? normalizarTextoEvento24h(valor) : valor;
+        salvarDados();
+        renderCalendario();
+      }
+    };
 
-      if (datas.includes(vData)) fData.value = vData;
-      if (eventos.includes(vEv)) fEvento.value = vEv;
-      if (meias.includes(vMeia)) fMeia.value = vMeia;
-      if (cultos.includes(vCulto)) fCulto.value = vCulto;
+    function preencherOpcoesFiltrosExcel(itensDoMes) {
+      const selData = document.getElementById('filtroData');
+      const selEv = document.getElementById('filtroEvento');
+      const selMeia = document.getElementById('filtroMeia');
+      const selCulto = document.getElementById('filtroCulto');
+
+      const vData = selData.value;
+      const vEv = selEv.value;
+      const vMeia = selMeia.value;
+      const vCulto = selCulto.value;
+
+      const datasUnicas = [...new Set(itensDoMes.map(i => infoData(i.dataISO).ddmm))];
+      selData.innerHTML = '<option value="">DATA: Todos</option>' + datasUnicas.map(d => `<option value="${d}">${d}</option>`).join('');
+      selData.value = datasUnicas.includes(vData) ? vData : '';
+
+      const eventosUnicos = [...new Set(itensDoMes.map(i => normalizarTextoEvento24h(i.evento)).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+      selEv.innerHTML = '<option value="">EVENTO: Todos</option><option value="__VAZIO__">(Em branco)</option>' +
+        eventosUnicos.map(e => `<option value="${e.replace(/"/g, '&quot;')}">${e}</option>`).join('');
+      selEv.value = (vEv === '__VAZIO__' || eventosUnicos.includes(vEv)) ? vEv : '';
+
+      const orgsNomes = sharedData.organistas.map(o => o.nome);
+      const htmlOrgs = orgsNomes.map(n => `<option value="${n}">${n}</option>`).join('');
+
+      selMeia.innerHTML = '<option value="">MEIA HORA: Todas</option><option value="__VAZIO__">(Em branco)</option>' + htmlOrgs;
+      selMeia.value = (vMeia === '__VAZIO__' || orgsNomes.includes(vMeia)) ? vMeia : '';
+
+      selCulto.innerHTML = '<option value="">CULTO: Todas</option><option value="__VAZIO__">(Em branco)</option>' + htmlOrgs;
+      selCulto.value = (vCulto === '__VAZIO__' || orgsNomes.includes(vCulto)) ? vCulto : '';
+
+      // Destaca visualmente as colunas que estão com filtro ativo
+      document.getElementById('boxFiltroData').classList.toggle('filtered', Boolean(selData.value));
+      document.getElementById('boxFiltroDia').classList.toggle('filtered', Boolean(document.getElementById('filtroDia').value));
+      document.getElementById('boxFiltroEvento').classList.toggle('filtered', Boolean(selEv.value));
+      document.getElementById('boxFiltroMeia').classList.toggle('filtered', Boolean(selMeia.value));
+      document.getElementById('boxFiltroCulto').classList.toggle('filtered', Boolean(selCulto.value));
     }
 
-    window.renderTabela = function() {
-      data.organistas.sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR', { sensitivity: 'base' }));
-      data.escala.sort((a, b) => a.dataISO.localeCompare(b.dataISO) || (a.ordem || 0) - (b.ordem || 0));
+    function obterEventosBaseSelect() {
+      const setEv = new Set();
+      sharedData.eventos.forEach(ev => setEv.add(`${ev.nome} (${formatarHorario24h(ev.horario)})`));
+      if (setEv.size === 0) {
+        ['Culto Oficial (19:30)', 'Culto Oficial (18:30)', 'Reunião de Jovens (14:00)', 'Ensaio Local (19:30)'].forEach(x => setEv.add(x));
+      }
+      return [...setEv];
+    }
 
-      const ano = document.getElementById('selAno').value;
-      const mes = document.getElementById('selMes').value;
-      document.getElementById('printSubtitulo').textContent = `${mesesNomes[mes]} / ${ano}`;
+    window.renderCalendario = function() {
+      ordenarOrganistas();
+      const tbody = document.getElementById('tabelaCalendarioBody');
+      const anoSel = document.getElementById('selecionarAno').value;
+      const mesSel = document.getElementById('selecionarMes').value;
 
-      const monthRows = data.escala.filter(r => {
-        const info = getDateInfo(r.dataISO);
-        return info.ano === ano && info.mes === mes;
+      document.getElementById('printMesTitulo').textContent = `${nomesMeses[mesSel]} / ${anoSel}`;
+
+      sharedData.escala.sort((a, b) => {
+        const cmp = a.dataISO.localeCompare(b.dataISO);
+        return cmp !== 0 ? cmp : (a.ordem || 0) - (b.ordem || 0);
       });
 
-      updateColumnFilterOptions(monthRows);
+      const itensDoMes = sharedData.escala.filter(i => {
+        const inf = infoData(i.dataISO);
+        return inf.ano === anoSel && inf.mes === mesSel;
+      });
 
-      const fData = document.getElementById('fData').value;
-      const fDia = document.getElementById('fDia').value;
-      const fEvento = document.getElementById('fEvento').value;
-      const fMeia = document.getElementById('fMeiaHora').value;
-      const fCulto = document.getElementById('fCulto').value;
+      preencherOpcoesFiltrosExcel(itensDoMes);
 
-      const evOptionsBase = data.eventos.map(e => `${e.nome} (${format24h(e.horario)})`);
-      const tbody = document.getElementById('tbodyEscala');
+      const fData = document.getElementById('filtroData').value;
+      const fDia = document.getElementById('filtroDia').value;
+      const fEvento = document.getElementById('filtroEvento').value;
+      const fMeia = document.getElementById('filtroMeia').value;
+      const fCulto = document.getElementById('filtroCulto').value;
+
+      const eventosBase = obterEventosBaseSelect();
+      const contagemData = {};
+      itensDoMes.forEach(i => contagemData[i.dataISO] = (contagemData[i.dataISO] || 0) + 1);
+
       tbody.innerHTML = '';
 
-      monthRows.forEach(row => {
-        const info = getDateInfo(row.dataISO);
-        if (fData && info.ddmm !== fData) return;
-        if (fDia && info.ddd !== fDia) return;
-        if (fEvento && row.evento !== fEvento) return;
-        if (fMeia && row.meiaHora !== fMeia) return;
-        if (fCulto && row.culto !== fCulto) return;
+      itensDoMes.forEach(item => {
+        const inf = infoData(item.dataISO);
+        const evNorm = normalizarTextoEvento24h(item.evento || '');
 
-        const isBlank = !row.evento && !row.meiaHora && !row.culto;
-        const evList = [...evOptionsBase];
-        if (row.evento && !evList.includes(row.evento)) evList.unshift(row.evento);
+        if (fData && inf.ddmm !== fData) return;
+        if (fDia && inf.ddd !== fDia) return;
+        if (fEvento === '__VAZIO__' && evNorm !== '') return;
+        if (fEvento && fEvento !== '__VAZIO__' && evNorm !== fEvento) return;
+        if (fMeia === '__VAZIO__' && (item.meiaHora || '') !== '') return;
+        if (fMeia && fMeia !== '__VAZIO__' && item.meiaHora !== fMeia) return;
+        if (fCulto === '__VAZIO__' && (item.culto || '') !== '') return;
+        if (fCulto && fCulto !== '__VAZIO__' && item.culto !== fCulto) return;
 
-        const evHtml = evList.map(v => `<option value="${v.replace(/"/g, '&quot;')}" ${v === row.evento ? 'selected' : ''}>${v}</option>`).join('');
-        const orgMeiaHtml = data.organistas.map(o => `<option value="${o.nome}" ${o.nome === row.meiaHora ? 'selected' : ''}>${o.nome}</option>`).join('');
-        const orgCultoHtml = data.organistas.map(o => `<option value="${o.nome}" ${o.nome === row.culto ? 'selected' : ''}>${o.nome}</option>`).join('');
+        const isEmpty = !evNorm && !item.meiaHora && !item.culto;
+
+        const listaEv = [...eventosBase];
+        if (evNorm && !listaEv.includes(evNorm)) listaEv.unshift(evNorm);
+
+        const optEventos = listaEv.map(e =>
+          `<option value="${e.replace(/"/g, '&quot;')}" ${e === evNorm ? 'selected' : ''}>${e}</option>`
+        ).join('');
+
+        const optMeia = sharedData.organistas.map(o =>
+          `<option value="${o.nome}" ${o.nome === item.meiaHora ? 'selected' : ''}>${o.nome}</option>`
+        ).join('');
+
+        const optCulto = sharedData.organistas.map(o =>
+          `<option value="${o.nome}" ${o.nome === item.culto ? 'selected' : ''}>${o.nome}</option>`
+        ).join('');
+
+        const multi = (contagemData[item.dataISO] || 0) > 1;
 
         const tr = document.createElement('tr');
-        if (isBlank) tr.classList.add('blank-row');
+        if (isEmpty) tr.classList.add('empty-row');
 
         tr.innerHTML = `
-          <td>${info.ddmm}</td>
-          <td>${info.ddd}</td>
+          <td>${inf.ddmm}</td>
+          <td>${inf.ddd}</td>
           <td>
-            <select class="ev-select" onchange="onSelectEvento('${row.id}', this)">
+            <select class="event-select" onchange="aoMudarEventoCelula('${item.id}', this)">
               <option value="">--</option>
-              ${evHtml}
-              <option value="__CUSTOM__">✏️ Outro evento...</option>
+              ${optEventos}
+              <option value="__DIGITAR__">✏️ Digitar outro...</option>
             </select>
           </td>
           <td>
-            <select onchange="updateCell('${row.id}', 'meiaHora', this.value)">
+            <select onchange="atualizarCelula('${item.id}', 'meiaHora', this.value)">
               <option value="">--</option>
-              ${orgMeiaHtml}
+              ${optMeia}
             </select>
           </td>
           <td>
-            <select onchange="updateCell('${row.id}', 'culto', this.value)">
+            <select onchange="atualizarCelula('${item.id}', 'culto', this.value)">
               <option value="">--</option>
-              ${orgCultoHtml}
+              ${optCulto}
             </select>
           </td>
           <td class="no-print">
-            <div class="row-btns">
-              <button class="btn-plus" title="Adicionar evento neste dia" onclick="addRowDay('${row.id}')">+</button>
-              <button class="btn-minus" title="Limpar ou remover linha" onclick="removeRowDay('${row.id}')">−</button>
+            <div class="row-actions-group">
+              <button class="btn-add-row" title="Inserir linha neste dia" onclick="adicionarLinhaNoDia('${item.id}')">+</button>
+              <button class="btn-del-row" title="${multi ? 'Remover linha extra' : 'Limpar linha'}" onclick="removerOuLimparLinha('${item.id}')">−</button>
             </div>
           </td>
         `;
@@ -1097,86 +1372,23 @@
       });
     };
 
-    window.onSelectEvento = function(id, sel) {
-      if (sel.value === '__CUSTOM__') {
-        rowIdAvulso = id;
-        document.getElementById('avulsoNome').value = '';
-        document.getElementById('modalAvulso').classList.add('open');
-        renderTabela();
-        return;
-      }
-      window.updateCell(id, 'evento', sel.value);
-    };
-
-    window.confirmarEventoAvulso = function() {
-      const nome = document.getElementById('avulsoNome').value.trim();
-      const h = document.getElementById('avulsoHora').value;
-      const m = document.getElementById('avulsoMin').value;
-      if (nome && rowIdAvulso) {
-        window.updateCell(rowIdAvulso, 'evento', `${nome} (${h}:${m})`);
-      }
-      fecharModalAvulso();
-    };
-
-    window.fecharModalAvulso = function() {
-      rowIdAvulso = null;
-      document.getElementById('modalAvulso').classList.remove('open');
-    };
-
-    window.updateCell = function(id, field, val) {
-      const row = data.escala.find(r => String(r.id) === String(id));
-      if (!row) return;
-      row[field] = field === 'evento' ? normalizeText24h(val) : val;
-      saveData();
-      renderTabela();
-    };
-
-    window.addRowDay = function(id) {
-      const idx = data.escala.findIndex(r => String(r.id) === String(id));
-      if (idx === -1) return;
-      const refRow = data.escala[idx];
-      data.escala.splice(idx + 1, 0, {
-        id: `${refRow.dataISO}_extra_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
-        dataISO: refRow.dataISO,
-        ordem: (refRow.ordem || 0) + 1,
-        evento: '',
-        meiaHora: '',
-        culto: ''
-      });
-      saveData();
-      renderTabela();
-    };
-
-    window.removeRowDay = function(id) {
-      const row = data.escala.find(r => String(r.id) === String(id));
-      if (!row) return;
-      const sameDay = data.escala.filter(r => r.dataISO === row.dataISO);
-      if (sameDay.length > 1) {
-        data.escala = data.escala.filter(r => String(r.id) !== String(id));
-      } else {
-        row.evento = '';
-        row.meiaHora = '';
-        row.culto = '';
-      }
-      saveData();
-      renderTabela();
-    };
-
     // Print / WhatsApp
-    window.prepararPrintWhatsApp = async function() {
-      const area = document.getElementById('printArea');
-      const hideBlank = document.getElementById('chkOcultarBrancos').checked;
-      document.getElementById('printLogoSlot').innerHTML = document.getElementById('mainLogoBox').innerHTML;
+    window.gerarPrintWhatsApp = async function() {
+      const area = document.getElementById('area-print');
+      document.getElementById('printLogoClone').innerHTML = document.getElementById('headerLogoContainer').innerHTML;
 
-      area.classList.add('printing');
-      if (hideBlank) area.classList.add('hide-blank');
+      area.classList.add('printing-mode');
+      if (document.getElementById('ocultarVaziosPrint').checked) {
+        area.classList.add('hide-empty-rows');
+      }
 
       try {
         const canvas = await html2canvas(area, {
           scale: 2,
-          backgroundColor: theme === 'dark' ? '#1e293b' : '#ffffff'
+          backgroundColor: localTheme === 'dark' ? '#1e293b' : '#ffffff'
         });
-        area.classList.remove('printing', 'hide-blank');
+
+        area.classList.remove('printing-mode', 'hide-empty-rows');
 
         canvas.toBlob(async (blob) => {
           const file = new File([blob], 'rodizio-organistas-jd-souza-ramos.png', { type: 'image/png' });
@@ -1187,39 +1399,34 @@
               text: 'Rodízio de Organistas - Jd. Souza Ramos'
             });
           } else {
-            const a = document.createElement('a');
-            a.download = 'rodizio-organistas-jd-souza-ramos.png';
-            a.href = canvas.toDataURL('image/png');
-            a.click();
+            const link = document.createElement('a');
+            link.download = 'rodizio-organistas-jd-souza-ramos.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
             window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent('Segue o Rodízio de Organistas - Jd. Souza Ramos.')}`, '_blank');
           }
         }, 'image/png');
-      } catch (e) {
-        area.classList.remove('printing', 'hide-blank');
-        console.error(e);
+      } catch (err) {
+        area.classList.remove('printing-mode', 'hide-empty-rows');
+        alert('Erro ao preparar imagem para print.');
       }
     };
 
-    function renderAll() {
-      applyTheme();
+    function atualizarTudo() {
+      window.aplicarTema();
       renderOrganistas();
       renderEventos();
-      renderTabela();
+      renderCalendario();
     }
 
-    // Inicialização
-    fill24hSelects('evHora', 'evMin');
-    fill24hSelects('avulsoHora', 'avulsoMin');
+    inicializarSeletores24h();
+    const selAno = document.getElementById('selecionarAno');
+    const selMes = document.getElementById('selecionarMes');
+    if ([...selAno.options].some(o => o.value === anoAtualStr)) selAno.value = anoAtualStr;
+    selMes.value = mesAtualStr;
 
-    const now = new Date();
-    const yNow = String(now.getFullYear());
-    const mNow = String(now.getMonth() + 1).padStart(2, '0');
-    const selAno = document.getElementById('selAno');
-    if ([...selAno.options].some(o => o.value === yNow)) selAno.value = yNow;
-    document.getElementById('selMes').value = mNow;
-
-    ensureMonthDays(false);
-    renderAll();
+    garantirDiasDoMes(selAno.value, selMes.value);
+    atualizarTudo();
   </script>
 </body>
 </html>

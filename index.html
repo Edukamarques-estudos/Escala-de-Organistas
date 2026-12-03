@@ -6,6 +6,7 @@
   <title>Rodízio de Organistas - Jd. Souza Ramos</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <style>
+    /* Tema 1 (Atual): Claro Azul */
     :root {
       --bg-body: #f1f5f9;
       --bg-card: #ffffff;
@@ -25,7 +26,8 @@
       --sync-text: #166534;
     }
 
-    body.dark-theme {
+    /* Tema 2 (Atual): Escuro */
+    body.theme-dark {
       --bg-body: #0f172a;
       --bg-card: #1e293b;
       --text-main: #f8fafc;
@@ -42,6 +44,106 @@
       --input-bg: #0f172a;
       --sync-bg: #064e3b;
       --sync-text: #a7f3d0;
+    }
+
+    /* Tema 3 (Novo): Tons de Cinza */
+    body.theme-gray {
+      --bg-body: #e5e5e5;
+      --bg-card: #fafafa;
+      --text-main: #1f1f1f;
+      --text-muted: #595959;
+      --border-color: #bdbdbd;
+      --primary: #424242;
+      --primary-hover: #212121;
+      --accent-whatsapp: #4a5568;
+      --accent-whatsapp-hover: #2d3748;
+      --warning: #616161;
+      --danger: #333333;
+      --table-header-bg: #dcdcdc;
+      --table-stripe: #f2f2f2;
+      --input-bg: #ffffff;
+      --sync-bg: #e0e0e0;
+      --sync-text: #262626;
+    }
+
+    /* Tema 4 (Novo): Verde Esmeralda */
+    body.theme-emerald {
+      --bg-body: #ecfdf5;
+      --bg-card: #ffffff;
+      --text-main: #064e3b;
+      --text-muted: #047857;
+      --border-color: #a7f3d0;
+      --primary: #065f46;
+      --primary-hover: #047857;
+      --accent-whatsapp: #16a34a;
+      --accent-whatsapp-hover: #15803d;
+      --warning: #d97706;
+      --danger: #dc2626;
+      --table-header-bg: #d1fae5;
+      --table-stripe: #f0fdf4;
+      --input-bg: #ffffff;
+      --sync-bg: #d1fae5;
+      --sync-text: #065f46;
+    }
+
+    /* Tema 5 (Novo): Sépia / Creme */
+    body.theme-sepia {
+      --bg-body: #f5efe6;
+      --bg-card: #fffdf9;
+      --text-main: #3e2723;
+      --text-muted: #6d4c41;
+      --border-color: #d7ccc8;
+      --primary: #5d4037;
+      --primary-hover: #4e342e;
+      --accent-whatsapp: #2e7d32;
+      --accent-whatsapp-hover: #1b5e20;
+      --warning: #e65100;
+      --danger: #c62828;
+      --table-header-bg: #ebe0d0;
+      --table-stripe: #faf6f0;
+      --input-bg: #fffdf9;
+      --sync-bg: #e8e0d5;
+      --sync-text: #4e342e;
+    }
+
+    /* Tema 6 (Novo): Vinho / Bordô */
+    body.theme-bordeaux {
+      --bg-body: #fdf2f4;
+      --bg-card: #ffffff;
+      --text-main: #4c0519;
+      --text-muted: #881337;
+      --border-color: #fecdd3;
+      --primary: #881337;
+      --primary-hover: #9f1239;
+      --accent-whatsapp: #16a34a;
+      --accent-whatsapp-hover: #15803d;
+      --warning: #d97706;
+      --danger: #be123c;
+      --table-header-bg: #ffe4e6;
+      --table-stripe: #fff1f2;
+      --input-bg: #ffffff;
+      --sync-bg: #ffe4e6;
+      --sync-text: #881337;
+    }
+
+    /* Tema 7 (Novo): Índigo / Lavanda */
+    body.theme-indigo {
+      --bg-body: #eef2ff;
+      --bg-card: #ffffff;
+      --text-main: #1e1b4b;
+      --text-muted: #4338ca;
+      --border-color: #c7d2fe;
+      --primary: #3730a3;
+      --primary-hover: #312e81;
+      --accent-whatsapp: #16a34a;
+      --accent-whatsapp-hover: #15803d;
+      --warning: #d97706;
+      --danger: #dc2626;
+      --table-header-bg: #e0e7ff;
+      --table-stripe: #f5f7ff;
+      --input-bg: #ffffff;
+      --sync-bg: #e0e7ff;
+      --sync-text: #312e81;
     }
 
     * {
@@ -92,15 +194,16 @@
       gap: 4px;
     }
 
-    .btn-theme {
+    .theme-select {
       background: var(--bg-card);
       color: var(--text-main);
       border: 1px solid var(--border-color);
-      padding: 4px 10px;
+      padding: 4px 8px;
       border-radius: 20px;
       font-size: 0.74rem;
       cursor: pointer;
       font-weight: 600;
+      text-align: left;
     }
 
     /* Sino de Notificações */
@@ -934,7 +1037,15 @@
     <div class="top-bar">
       <div class="sync-badge" id="syncStatus">☁️ Conectando ao Firebase...</div>
       <div class="top-bar-right">
-        <button class="btn-theme" onclick="toggleTheme()" id="themeBtn">🌙 Tema Escuro</button>
+        <select class="theme-select" id="themeSelector" onchange="selecionarTema(this.value)" title="Escolher paleta de cores">
+          <option value="light">☀️ Claro Azul</option>
+          <option value="dark">🌙 Escuro</option>
+          <option value="gray">🩶 Tons de Cinza</option>
+          <option value="emerald">🌿 Verde Esmeralda</option>
+          <option value="sepia">📜 Sépia / Creme</option>
+          <option value="bordeaux">🍷 Vinho / Bordô</option>
+          <option value="indigo">🔮 Índigo / Lavanda</option>
+        </select>
       </div>
     </div>
 
@@ -1161,10 +1272,10 @@
         </div>
 
         <div class="tutorial-card">
-          <h3>6. 🔔 Sino de Notificações e Nuvem</h3>
+          <h3>6. 🎨 Temas, Notificações e Nuvem</h3>
           <ul>
-            <li>Todas as alterações são salvas automaticamente no <strong>Firebase</strong> e sincronizadas entre celular e computador.</li>
-            <li>Clique no <strong>Sino (🔔)</strong> ao lado do seletor de ano para ver o histórico recente de tudo o que foi alterado no sistema.</li>
+            <li>Use o seletor no canto superior direito para alternar entre <strong>7 paletas de cores</strong> (incluindo Tons de Cinza, Escuro, Esmeralda, Sépia, Bordô e Índigo).</li>
+            <li>Todas as alterações são salvas no <strong>Firebase</strong> e registradas no <strong>Sino (🔔)</strong>.</li>
           </ul>
         </div>
       </div>
@@ -1320,7 +1431,19 @@
       versaoSeq: 1
     };
 
+    const TEMAS_VALIDOS = ['light', 'dark', 'gray', 'emerald', 'sepia', 'bordeaux', 'indigo'];
+    const TEMA_CARD_BG = {
+      light: '#ffffff',
+      dark: '#1e293b',
+      gray: '#fafafa',
+      emerald: '#ffffff',
+      sepia: '#fffdf9',
+      bordeaux: '#ffffff',
+      indigo: '#ffffff'
+    };
+
     let localTheme = localStorage.getItem('rodizio_theme') || 'light';
+    if (!TEMAS_VALIDOS.includes(localTheme)) localTheme = 'light';
 
     function setSyncStatus(msg) {
       document.getElementById('syncStatus').textContent = msg;
@@ -1470,20 +1593,18 @@
         });
     }
 
-    // Tema
+    // Temas (2 atuais + 5 novas paletas)
     window.aplicarTema = function() {
-      const btn = document.getElementById('themeBtn');
-      if (localTheme === 'dark') {
-        document.body.classList.add('dark-theme');
-        btn.textContent = '☀️ Tema Claro';
-      } else {
-        document.body.classList.remove('dark-theme');
-        btn.textContent = '🌙 Tema Escuro';
+      TEMAS_VALIDOS.forEach(t => document.body.classList.remove(`theme-${t}`));
+      if (localTheme !== 'light') {
+        document.body.classList.add(`theme-${localTheme}`);
       }
+      const sel = document.getElementById('themeSelector');
+      if (sel) sel.value = localTheme;
     };
 
-    window.toggleTheme = function() {
-      localTheme = localTheme === 'light' ? 'dark' : 'light';
+    window.selecionarTema = function(novoTema) {
+      localTheme = TEMAS_VALIDOS.includes(novoTema) ? novoTema : 'light';
       localStorage.setItem('rodizio_theme', localTheme);
       window.aplicarTema();
     };
@@ -1521,7 +1642,7 @@
 
     const waSVG = `<svg viewBox="0 0 32 32"><path d="M16 2.667C8.64 2.667 2.667 8.64 2.667 16c0 2.353.613 4.647 1.78 6.667L2.667 29.333l6.84-1.793A13.28 13.28 0 0 0 16 29.333c7.36 0 13.333-5.973 13.333-13.333S23.36 2.667 16 2.667zm7.767 18.82c-.327.92-1.9 1.76-2.627 1.867-.673.1-1.527.14-2.467-.153-.573-.18-1.307-.42-2.247-.827-3.953-1.707-6.533-5.687-6.733-5.953-.2-.267-1.607-2.14-1.607-4.08 0-1.94 1.013-2.893 1.373-3.287.36-.393.787-.493 1.047-.493.26 0 .527.007.753.013.24.013.567-.093.887.673.327.787 1.113 2.713 1.213 2.913.1.2.167.433.033.693-.133.267-.2.433-.393.66-.2.227-.413.507-.593.68-.2.193-.407.407-.173.8.233.393 1.033 1.707 2.22 2.76 1.527 1.36 2.813 1.78 3.207 1.98.393.2.627.167.86-.1.233-.267.987-1.153 1.253-1.547.267-.393.527-.327.887-.193.367.133 2.313 1.093 2.707 1.287.393.2.66.293.753.46.1.167.1.953-.227 1.873z"/></svg>`;
 
-    // CRUD Organistas (Nome, Apelido, Aniversário, Telefone)
+    // CRUD Organistas
     function renderOrganistas() {
       ordenarOrganistas();
       const lista = document.getElementById('listaOrganistas');
@@ -2109,7 +2230,7 @@
           scale: 3,
           width: 410,
           windowWidth: 450,
-          backgroundColor: localTheme === 'dark' ? '#1e293b' : '#ffffff'
+          backgroundColor: TEMA_CARD_BG[localTheme] || '#ffffff'
         });
 
         area.classList.remove('printing-mode', 'hide-empty-rows');

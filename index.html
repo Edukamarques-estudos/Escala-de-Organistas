@@ -3,7 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="theme-color" content="#1e3a8a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Rodízio Organistas" />
   <title>Rodízio de Organistas - Jd. Souza Ramos</title>
+  <link id="dynamicManifest" rel="manifest" />
+  <link id="dynamicAppleIcon" rel="apple-touch-icon" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <style>
     /* Tema 1 (Atual): Claro Azul */
@@ -167,6 +173,87 @@
       text-align: center;
     }
 
+    /* ============================================================
+       TELA DE LOGIN GOOGLE
+       ============================================================ */
+    .login-screen {
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .login-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 28px 22px;
+      max-width: 390px;
+      width: 100%;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+      text-align: center;
+    }
+
+    .login-app-icon {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 14px;
+      border-radius: 18px;
+      background: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(30, 58, 138, 0.28);
+    }
+
+    .login-card h1 {
+      font-size: 1.32rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .login-card p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+      margin-bottom: 20px;
+    }
+
+    .btn-google-login {
+      width: 100%;
+      background: #ffffff;
+      color: #1f2937;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      cursor: pointer;
+    }
+
+    .btn-google-login:hover {
+      background: #f8fafc;
+    }
+
+    .login-install-wrap {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border-color);
+    }
+
+    .login-status-msg {
+      margin-top: 12px;
+      font-size: 0.8rem;
+      color: var(--danger);
+      font-weight: 600;
+    }
+
     .container {
       width: 100%;
       max-width: 960px;
@@ -179,31 +266,68 @@
       justify-content: space-between;
       align-items: center;
       margin-bottom: 6px;
-      gap: 6px;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .top-bar-left, .top-bar-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
     }
 
     .sync-badge {
       background: var(--sync-bg);
       color: var(--sync-text);
-      padding: 4px 9px;
+      padding: 4px 8px;
       border-radius: 20px;
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       font-weight: 600;
       display: inline-flex;
       align-items: center;
       gap: 4px;
     }
 
+    .btn-install-app {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 4px 9px;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .btn-install-app.installed {
+      display: none;
+    }
+
     .theme-select {
       background: var(--bg-card);
       color: var(--text-main);
       border: 1px solid var(--border-color);
-      padding: 4px 8px;
+      padding: 4px 7px;
       border-radius: 20px;
-      font-size: 0.74rem;
+      font-size: 0.7rem;
       cursor: pointer;
       font-weight: 600;
       text-align: left;
+    }
+
+    .btn-logout {
+      background: transparent;
+      color: var(--danger);
+      border: 1px solid var(--danger);
+      padding: 3px 8px;
+      border-radius: 20px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      cursor: pointer;
     }
 
     /* Sino de Notificações */
@@ -335,24 +459,30 @@
       background: var(--bg-card);
       border: 1px solid var(--border-color);
       border-radius: 10px;
-      padding: 10px 14px;
+      padding: 9px 14px;
       margin-bottom: 8px;
       box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
       text-align: center;
     }
 
     header h1 {
-      font-size: clamp(1.08rem, 4.5vw, 1.4rem);
+      font-size: clamp(1.06rem, 4.4vw, 1.38rem);
       font-weight: 800;
       line-height: 1.2;
       color: var(--text-main);
     }
 
     .header-subtitle {
-      font-size: clamp(0.8rem, 3.3vw, 0.96rem);
+      font-size: clamp(0.78rem, 3.2vw, 0.94rem);
       font-weight: 600;
       color: var(--text-muted);
       margin-top: 2px;
+    }
+
+    .user-logged-tag {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 3px;
     }
 
     /* Abas compactas para caber todas na largura do celular */
@@ -590,7 +720,6 @@
       font-size: clamp(0.68rem, 2.7vw, 0.86rem);
     }
 
-    /* Larguras proporcionais para caber inteiro em qualquer celular */
     col.col-data   { width: 22%; }
     col.col-evento { width: 32%; }
     col.col-meia   { width: 19%; }
@@ -815,7 +944,7 @@
       padding: 0;
     }
 
-    /* Formulários e Listas de Cadastro */
+    /* Formulários e Listas de Cadastro Agrupadas por Comum */
     .form-row {
       display: flex;
       justify-content: center;
@@ -838,9 +967,44 @@
       color: var(--text-muted);
     }
 
+    .comum-groups-container {
+      max-width: 720px;
+      margin: 0 auto;
+      text-align: left;
+    }
+
+    .comum-group-card {
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      background: var(--bg-card);
+    }
+
+    .comum-group-header {
+      background: var(--table-header-bg);
+      color: var(--text-main);
+      padding: 7px 10px;
+      font-weight: 800;
+      font-size: 0.84rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .comum-group-count {
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-weight: 700;
+    }
+
     .item-list {
       list-style: none;
-      max-width: 680px;
+      max-width: 720px;
       margin: 0 auto;
     }
 
@@ -848,10 +1012,14 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 9px 8px;
+      padding: 8px 10px;
       border-bottom: 1px solid var(--border-color);
       gap: 6px;
       flex-wrap: wrap;
+    }
+
+    .item-list li:last-child {
+      border-bottom: none;
     }
 
     .org-info {
@@ -860,20 +1028,20 @@
       gap: 6px;
       flex-wrap: wrap;
       text-align: left;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
     }
 
     .org-nick-badge {
       background: var(--primary);
       color: #ffffff;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 700;
       padding: 2px 7px;
       border-radius: 12px;
     }
 
     .org-meta-tag {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--text-muted);
     }
 
@@ -1032,10 +1200,51 @@
 </head>
 <body>
 
-  <div class="container">
+  <!-- TELA DE LOGIN GOOGLE -->
+  <div id="loginScreen" class="login-screen">
+    <div class="login-card">
+      <div class="login-app-icon" aria-hidden="true">
+        <svg width="42" height="42" viewBox="0 0 64 64" fill="none">
+          <rect x="6" y="12" width="52" height="40" rx="6" fill="#ffffff"/>
+          <rect x="10" y="16" width="8" height="32" rx="1.5" fill="#e2e8f0"/>
+          <rect x="19" y="16" width="8" height="32" rx="1.5" fill="#e2e8f0"/>
+          <rect x="28" y="16" width="8" height="32" rx="1.5" fill="#e2e8f0"/>
+          <rect x="37" y="16" width="8" height="32" rx="1.5" fill="#e2e8f0"/>
+          <rect x="46" y="16" width="8" height="32" rx="1.5" fill="#e2e8f0"/>
+          <rect x="16" y="16" width="5" height="19" rx="1" fill="#1e3a8a"/>
+          <rect x="25" y="16" width="5" height="19" rx="1" fill="#1e3a8a"/>
+          <rect x="43" y="16" width="5" height="19" rx="1" fill="#1e3a8a"/>
+        </svg>
+      </div>
+      <h1>Rodízio de Organistas</h1>
+      <p>Entre com sua conta Google para acessar, editar e sincronizar sua escala de organistas na nuvem.</p>
+
+      <button class="btn-google-login" onclick="fazerLoginGoogle()">
+        <svg width="20" height="20" viewBox="0 0 48 48">
+          <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+          <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+          <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+          <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+        </svg>
+        Entrar com Google
+      </button>
+
+      <div class="login-install-wrap">
+        <button class="btn-install-app" id="btnInstallLogin" onclick="instalarAppNoCelular()">📲 Instalar App no Celular</button>
+      </div>
+
+      <div class="login-status-msg" id="loginStatusMsg"></div>
+    </div>
+  </div>
+
+  <!-- SISTEMA PRINCIPAL (EXIBIDO APÓS LOGIN) -->
+  <div class="container" id="appContainer" style="display:none;">
     <!-- Barra Superior -->
     <div class="top-bar">
-      <div class="sync-badge" id="syncStatus">☁️ Conectando ao Firebase...</div>
+      <div class="top-bar-left">
+        <div class="sync-badge" id="syncStatus">☁️ Conectando...</div>
+        <button class="btn-install-app" id="btnInstallTop" onclick="instalarAppNoCelular()" title="Instalar aplicativo com ícone próprio na tela inicial">📲 Instalar App</button>
+      </div>
       <div class="top-bar-right">
         <select class="theme-select" id="themeSelector" onchange="selecionarTema(this.value)" title="Escolher paleta de cores">
           <option value="light">☀️ Claro Azul</option>
@@ -1046,6 +1255,7 @@
           <option value="bordeaux">🍷 Vinho / Bordô</option>
           <option value="indigo">🔮 Índigo / Lavanda</option>
         </select>
+        <button class="btn-logout" onclick="sairDaConta()" title="Sair da conta Google">Sair</button>
       </div>
     </div>
 
@@ -1053,6 +1263,7 @@
     <header>
       <h1>Rodízio de Organistas</h1>
       <div class="header-subtitle">Jd. Souza Ramos</div>
+      <div class="user-logged-tag" id="userLoggedInfo"></div>
     </header>
 
     <!-- 4 Abas Principais -->
@@ -1171,6 +1382,11 @@
       <h2>Cadastro de Organistas</h2>
       <div class="form-row">
         <div class="input-group-labeled">
+          <small>Comum Congregação *</small>
+          <input type="text" id="novaOrganistaComum" list="listaComunsSugeridas" placeholder="Ex: Jd. Souza Ramos" />
+          <datalist id="listaComunsSugeridas"></datalist>
+        </div>
+        <div class="input-group-labeled">
           <small>Nome Completo *</small>
           <input type="text" id="novaOrganistaNome" placeholder="Ex: Karina da Silva" />
         </div>
@@ -1194,7 +1410,9 @@
           </div>
         </div>
       </div>
-      <ul class="item-list" id="listaOrganistas"></ul>
+
+      <!-- Lista Agrupada por Comum Congregação em Ordem Alfabética -->
+      <div class="comum-groups-container" id="listaOrganistasAgrupada"></div>
     </section>
 
     <!-- ABA 3: CADASTRO DE EVENTOS -->
@@ -1227,17 +1445,23 @@
       <h2>📖 Tutorial: Como Usar o Sistema</h2>
       <div class="tutorial-grid">
         <div class="tutorial-card">
-          <h3>1. 🎹 Cadastrar Organistas</h3>
+          <h3>1. 🔐 Login Google e Instalação</h3>
           <ul>
-            <li>Acesse a aba <strong>Organistas</strong>.</li>
-            <li>Preencha <strong>Nome Completo</strong>, <strong>Apelido</strong> (que será exibido no calendário), <strong>Aniversário (DD/MM)</strong> e <strong>Telefone/WhatsApp</strong>.</li>
-            <li>Se o apelido ficar em branco, o sistema usa automaticamente o primeiro nome.</li>
-            <li>Clique no ícone verde do WhatsApp na lista para enviar mensagem direta à irmã.</li>
+            <li>Faça login com sua <strong>conta Google</strong> para manter sua escala protegida e sincronizada na nuvem.</li>
+            <li>Toque em <strong>📲 Instalar App</strong> na barra superior para instalar no celular como aplicativo nativo com ícone próprio (sem ícone do Chrome).</li>
           </ul>
         </div>
 
         <div class="tutorial-card">
-          <h3>2. 🕒 Cadastrar Eventos Fixos</h3>
+          <h3>2. 🎹 Organistas por Comum</h3>
+          <ul>
+            <li>Acesse a aba <strong>Organistas</strong> e informe a <strong>Comum Congregação</strong>, <strong>Nome Completo</strong>, <strong>Apelido</strong>, <strong>Aniversário</strong> e <strong>WhatsApp</strong>.</li>
+            <li>As organistas são agrupadas automaticamente por <strong>Comum</strong> e ordenadas em ordem alfabética (Comum e Nome).</li>
+          </ul>
+        </div>
+
+        <div class="tutorial-card">
+          <h3>3. 🕒 Cadastrar Eventos Fixos</h3>
           <ul>
             <li>Acesse a aba <strong>Eventos</strong>.</li>
             <li>Escolha o <strong>dia da semana</strong>, o <strong>nome do culto/reunião</strong> e o <strong>horário 24h</strong>.</li>
@@ -1246,7 +1470,7 @@
         </div>
 
         <div class="tutorial-card">
-          <h3>3. 📅 Preencher o Calendário</h3>
+          <h3>4. 📅 Preencher o Calendário</h3>
           <ul>
             <li>Selecione o <strong>Mês e Ano</strong> no topo da aba <strong>Calendário</strong>.</li>
             <li>A coluna <strong>DATA</strong> exibe o dia e a semana juntos (ex.: <strong>13/12 dom</strong>) para caber inteiro na tela do celular.</li>
@@ -1255,27 +1479,18 @@
         </div>
 
         <div class="tutorial-card">
-          <h3>4. 🔍 Filtros estilo Excel</h3>
+          <h3>5. 🔍 Filtros estilo Excel e Print</h3>
           <ul>
-            <li>Clique sobre o título de qualquer coluna (<strong>DATA</strong>, <strong>EVENTO</strong>, <strong>MEIA HORA</strong> ou <strong>CULTO</strong>).</li>
-            <li>Marque <strong>um ou vários itens</strong> ao mesmo tempo (ou pesquise por dia da semana como <em>dom</em> ou <em>qua</em>) e clique em <strong>OK</strong>.</li>
-            <li>Use <strong>Limpar Filtros</strong> para voltar a exibir todos os dias do mês.</li>
+            <li>Clique sobre o título de qualquer coluna (<strong>DATA</strong>, <strong>EVENTO</strong>, <strong>MEIA HORA</strong> ou <strong>CULTO</strong>) para filtrar múltiplos itens.</li>
+            <li>Clique em <strong>Preparar Print / WhatsApp</strong> para gerar a imagem pronta para compartilhar.</li>
           </ul>
         </div>
 
         <div class="tutorial-card">
-          <h3>5. 📲 Gerar Print para WhatsApp</h3>
+          <h3>6. 🎨 Temas e Sino de Notificações</h3>
           <ul>
-            <li>Marque <strong>Ocultar dias em branco no print</strong> para mostrar apenas os dias que têm culto/evento.</li>
-            <li>Clique em <strong>Preparar Print / WhatsApp</strong>. O sistema gera uma imagem limpa otimizada para tela de celular.</li>
-          </ul>
-        </div>
-
-        <div class="tutorial-card">
-          <h3>6. 🎨 Temas, Notificações e Nuvem</h3>
-          <ul>
-            <li>Use o seletor no canto superior direito para alternar entre <strong>7 paletas de cores</strong> (incluindo Tons de Cinza, Escuro, Esmeralda, Sépia, Bordô e Índigo).</li>
-            <li>Todas as alterações são salvas no <strong>Firebase</strong> e registradas no <strong>Sino (🔔)</strong>.</li>
+            <li>Use o seletor no topo direito para alternar entre <strong>7 paletas de cores</strong> (incluindo Tons de Cinza, Escuro, Esmeralda, Sépia, Bordô e Índigo).</li>
+            <li>Clique no <strong>Sino (🔔)</strong> para ver o histórico recente de alterações.</li>
           </ul>
         </div>
       </div>
@@ -1305,10 +1520,147 @@
     </div>
   </div>
 
-  <!-- Firebase Realtime Database -->
+  <!-- Configuração PWA (Ícone Próprio + Manifest + Service Worker) -->
+  <script>
+    (function configurarPWA() {
+      function gerarIconeAppDataURL(tamanho) {
+        const c = document.createElement('canvas');
+        c.width = tamanho;
+        c.height = tamanho;
+        const ctx = c.getContext('2d');
+
+        const r = tamanho * 0.22;
+        ctx.fillStyle = '#1e3a8a';
+        ctx.beginPath();
+        ctx.moveTo(r, 0);
+        ctx.lineTo(tamanho - r, 0);
+        ctx.quadraticCurveTo(tamanho, 0, tamanho, r);
+        ctx.lineTo(tamanho, tamanho - r);
+        ctx.quadraticCurveTo(tamanho, tamanho, tamanho - r, tamanho);
+        ctx.lineTo(r, tamanho);
+        ctx.quadraticCurveTo(0, tamanho, 0, tamanho - r);
+        ctx.lineTo(0, r);
+        ctx.quadraticCurveTo(0, 0, r, 0);
+        ctx.closePath();
+        ctx.fill();
+
+        const padX = tamanho * 0.16;
+        const padY = tamanho * 0.22;
+        const w = tamanho - padX * 2;
+        const h = tamanho - padY * 2;
+
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(padX, padY, w, h);
+
+        ctx.strokeStyle = '#94a3b8';
+        ctx.lineWidth = Math.max(2, tamanho * 0.012);
+        const numTeclas = 5;
+        const teclaW = w / numTeclas;
+        for (let i = 1; i < numTeclas; i++) {
+          ctx.beginPath();
+          ctx.moveTo(padX + teclaW * i, padY);
+          ctx.lineTo(padX + teclaW * i, padY + h);
+          ctx.stroke();
+        }
+
+        ctx.fillStyle = '#0f172a';
+        const blackIndices = [1, 2, 4];
+        blackIndices.forEach(idx => {
+          const bx = padX + teclaW * idx - teclaW * 0.28;
+          ctx.fillRect(bx, padY, teclaW * 0.56, h * 0.58);
+        });
+
+        return c.toDataURL('image/png');
+      }
+
+      const icon192 = gerarIconeAppDataURL(192);
+      const icon512 = gerarIconeAppDataURL(512);
+
+      const appleLink = document.getElementById('dynamicAppleIcon');
+      if (appleLink) appleLink.href = icon192;
+
+      const manifestObj = {
+        name: "Rodízio de Organistas",
+        short_name: "Organistas",
+        description: "Escala e Rodízio de Organistas",
+        start_url: location.href,
+        scope: "./",
+        display: "standalone",
+        orientation: "portrait",
+        background_color: "#f1f5f9",
+        theme_color: "#1e3a8a",
+        icons: [
+          { src: icon192, sizes: "192x192", type: "image/png", purpose: "any maskable" },
+          { src: icon512, sizes: "512x512", type: "image/png", purpose: "any maskable" }
+        ]
+      };
+
+      const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+      const manifestURL = URL.createObjectURL(manifestBlob);
+      const manifestLink = document.getElementById('dynamicManifest');
+      if (manifestLink) manifestLink.href = manifestURL;
+
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+        const swCode = `
+          self.addEventListener('install', (e) => self.skipWaiting());
+          self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
+          self.addEventListener('fetch', (e) => {});
+        `;
+        const swBlob = new Blob([swCode], { type: 'application/javascript' });
+        navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+      }
+    })();
+
+    let deferredInstallPrompt = null;
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      document.querySelectorAll('.btn-install-app').forEach(b => b.classList.add('installed'));
+    });
+
+    if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true) {
+      document.addEventListener('DOMContentLoaded', () => {
+        document.querySelectorAll('.btn-install-app').forEach(b => b.classList.add('installed'));
+      });
+    }
+
+    window.instalarAppNoCelular = async function() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        const { outcome } = await deferredInstallPrompt.userChoice;
+        if (outcome === 'accepted') {
+          deferredInstallPrompt = null;
+        }
+        return;
+      }
+
+      const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+      if (isIOS) {
+        alert('Para instalar no iPhone/iPad:\n1. Toque no ícone de Compartilhar (quadrado com seta para cima) na barra do Safari.\n2. Role e toque em "Adicionar à Tela de Início".');
+      } else {
+        alert('Para instalar como Aplicativo no celular:\n1. Toque nos 3 pontinhos (⋮) no canto superior direito do navegador.\n2. Toque em "Instalar aplicativo" ou "Adicionar à tela inicial".\n\nEle será instalado como um App independente na sua tela inicial.');
+      }
+    };
+  </script>
+
+  <!-- Firebase Authentication + Realtime Database -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+    import { getDatabase, ref, set, onValue, off } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signInWithRedirect,
+      getRedirectResult,
+      onAuthStateChanged,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
     const diasSemana = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
     const nomesMeses = {
@@ -1317,7 +1669,6 @@
       '09': 'Setembro', '10': 'Outubro', '11': 'Novembro', '12': 'Dezembro'
     };
 
-    const STORAGE_KEY = 'rodizio_jd_souza_ramos_firebase_v1';
     const NOTIF_SEEN_KEY = 'rodizio_notif_last_seen_ts';
     const hoje = new Date();
     const anoAtualStr = String(hoje.getFullYear());
@@ -1326,6 +1677,8 @@
     let editandoOrgIndex = null;
     let editandoEvIndex = null;
     let ignorarProximoRemoto = false;
+    let currentUser = null;
+    let currentDbRef = null;
 
     const filtrosMulti = {
       data: null,
@@ -1387,11 +1740,19 @@
       if (!Array.isArray(lista)) return [];
       return lista.map(item => {
         if (typeof item === 'string') {
-          return { nome: item, apelido: item.split(/\s+/)[0], aniversario: '', telefone: '' };
+          return {
+            comum: 'Não informada',
+            nome: item,
+            apelido: item.split(/\s+/)[0],
+            aniversario: '',
+            telefone: ''
+          };
         }
+        const comum = (item?.comum || '').trim() || 'Não informada';
         const nome = (item?.nome || '').trim();
         const apelido = (item?.apelido || '').trim() || nome.split(/\s+/)[0] || '';
         return {
+          comum,
           nome,
           apelido,
           aniversario: item?.aniversario || '',
@@ -1409,22 +1770,22 @@
       }));
     }
 
-    // Conexão Firebase
-    const app = initializeApp({
-      databaseURL: "https://escala-de-organistas-81bd4-default-rtdb.firebaseio.com/"
-    });
-    const db = getDatabase(app);
-    const dbRef = ref(db, 'rodizio_jd_souza_ramos');
+    // Configuração do Firebase
+    const firebaseConfig = {
+      apiKey: "AIzaSyAYBfUikYcAunj62s1MAyN1f-ImqQp7030",
+      authDomain: "escala-de-organistas-81bd4.firebaseapp.com",
+      databaseURL: "https://escala-de-organistas-81bd4-default-rtdb.firebaseio.com/",
+      projectId: "escala-de-organistas-81bd4"
+    };
 
-    const cacheLocal = JSON.parse(localStorage.getItem(STORAGE_KEY));
-    let sharedData = cacheLocal ? {
-      organistas: normalizarOrganistas(cacheLocal.organistas),
-      eventos: normalizarEventos(cacheLocal.eventos),
-      escala: Array.isArray(cacheLocal.escala) ? cacheLocal.escala : [],
-      notificacoes: Array.isArray(cacheLocal.notificacoes) ? cacheLocal.notificacoes : [],
-      versaoSeq: Number(cacheLocal.versaoSeq) || 1
-    } : {
-      organistas: [{ nome: 'Karina', apelido: 'Karina', aniversario: '', telefone: '' }],
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+    const auth = getAuth(app);
+    const googleProvider = new GoogleAuthProvider();
+    googleProvider.setCustomParameters({ prompt: 'select_account' });
+
+    let sharedData = {
+      organistas: [],
       eventos: [],
       escala: [],
       notificacoes: [],
@@ -1445,8 +1806,111 @@
     let localTheme = localStorage.getItem('rodizio_theme') || 'light';
     if (!TEMAS_VALIDOS.includes(localTheme)) localTheme = 'light';
 
+    function getStorageKeyUsuario() {
+      return currentUser ? `rodizio_user_${currentUser.uid}` : 'rodizio_default';
+    }
+
     function setSyncStatus(msg) {
       document.getElementById('syncStatus').textContent = msg;
+    }
+
+    // Login com Google
+    getRedirectResult(auth).catch((err) => {
+      if (err && err.code) {
+        document.getElementById('loginStatusMsg').textContent = `Erro no login: ${err.message}`;
+      }
+    });
+
+    window.fazerLoginGoogle = async function() {
+      const msgEl = document.getElementById('loginStatusMsg');
+      msgEl.textContent = 'Conectando ao Google...';
+      try {
+        await signInWithPopup(auth, googleProvider);
+        msgEl.textContent = '';
+      } catch (error) {
+        if (error.code === 'auth/popup-blocked' || error.code === 'auth/operation-not-supported-in-this-environment') {
+          await signInWithRedirect(auth, googleProvider);
+        } else {
+          msgEl.textContent = `Não foi possível entrar: ${error.message}`;
+        }
+      }
+    };
+
+    window.sairDaConta = async function() {
+      if (currentDbRef) off(currentDbRef);
+      await signOut(auth);
+    };
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        currentUser = user;
+        document.getElementById('loginScreen').style.display = 'none';
+        document.getElementById('appContainer').style.display = 'block';
+        document.getElementById('userLoggedInfo').textContent = `👤 ${user.displayName || user.email}`;
+
+        const cacheLocal = JSON.parse(localStorage.getItem(getStorageKeyUsuario()));
+        sharedData = cacheLocal ? {
+          organistas: normalizarOrganistas(cacheLocal.organistas),
+          eventos: normalizarEventos(cacheLocal.eventos),
+          escala: Array.isArray(cacheLocal.escala) ? cacheLocal.escala : [],
+          notificacoes: Array.isArray(cacheLocal.notificacoes) ? cacheLocal.notificacoes : [],
+          versaoSeq: Number(cacheLocal.versaoSeq) || 1
+        } : {
+          organistas: [],
+          eventos: [],
+          escala: [],
+          notificacoes: [],
+          versaoSeq: 1
+        };
+
+        conectarFirebaseUsuario(user.uid);
+      } else {
+        currentUser = null;
+        if (currentDbRef) off(currentDbRef);
+        currentDbRef = null;
+        document.getElementById('appContainer').style.display = 'none';
+        document.getElementById('loginScreen').style.display = 'flex';
+      }
+    });
+
+    function conectarFirebaseUsuario(uid) {
+      if (currentDbRef) off(currentDbRef);
+      currentDbRef = ref(db, `usuarios_rodizio/${uid}`);
+      setSyncStatus('☁️ Sincronizando...');
+
+      onValue(currentDbRef, (snapshot) => {
+        if (ignorarProximoRemoto) {
+          ignorarProximoRemoto = false;
+          setSyncStatus('☁️ Sincronizado');
+          return;
+        }
+        const val = snapshot.val();
+        const ano = document.getElementById('selecionarAno').value;
+        const mes = document.getElementById('selecionarMes').value;
+
+        if (val) {
+          sharedData = {
+            organistas: normalizarOrganistas(val.organistas),
+            eventos: normalizarEventos(val.eventos),
+            escala: Array.isArray(val.escala) ? val.escala.map(i => ({
+              ...i,
+              evento: normalizarTextoEvento24h(i.evento)
+            })) : [],
+            notificacoes: Array.isArray(val.notificacoes) ? val.notificacoes : [],
+            versaoSeq: Number(val.versaoSeq) || 1
+          };
+          localStorage.setItem(getStorageKeyUsuario(), JSON.stringify(sharedData));
+          garantirDiasDoMes(ano, mes);
+          atualizarTudo();
+        } else {
+          garantirDiasDoMes(ano, mes);
+          salvarDados();
+          atualizarTudo();
+        }
+        setSyncStatus('☁️ Sincronizado');
+      }, () => {
+        setSyncStatus('⚠️ Modo Offline');
+      });
     }
 
     function formatarDataHoraAgora() {
@@ -1534,62 +1998,31 @@
       renderNotificacoes();
     };
 
-    onValue(dbRef, (snapshot) => {
-      if (ignorarProximoRemoto) {
-        ignorarProximoRemoto = false;
-        setSyncStatus('☁️ Sincronizado (Firebase)');
-        return;
-      }
-      const val = snapshot.val();
-      if (val) {
-        sharedData = {
-          organistas: normalizarOrganistas(val.organistas),
-          eventos: normalizarEventos(val.eventos),
-          escala: Array.isArray(val.escala) ? val.escala.map(i => ({
-            ...i,
-            evento: normalizarTextoEvento24h(i.evento)
-          })) : [],
-          notificacoes: Array.isArray(val.notificacoes) ? val.notificacoes : [],
-          versaoSeq: Number(val.versaoSeq) || 1
-        };
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(sharedData));
-        const ano = document.getElementById('selecionarAno').value;
-        const mes = document.getElementById('selecionarMes').value;
-        garantirDiasDoMes(ano, mes);
-        atualizarTudo();
-      } else {
-        const ano = document.getElementById('selecionarAno').value;
-        const mes = document.getElementById('selecionarMes').value;
-        garantirDiasDoMes(ano, mes);
-        salvarDados();
-        atualizarTudo();
-      }
-      setSyncStatus('☁️ Sincronizado (Firebase)');
-    }, () => {
-      setSyncStatus('⚠️ Modo Offline');
-    });
-
+    // Ordena primeiro por COMUM e depois por NOME DA ORGANISTA
     function ordenarOrganistas() {
-      sharedData.organistas.sort((a, b) =>
-        obterApelidoExibicao(a).localeCompare(obterApelidoExibicao(b), 'pt-BR', { sensitivity: 'base' })
-      );
+      sharedData.organistas.sort((a, b) => {
+        const cmpComum = (a.comum || 'Não informada').localeCompare(b.comum || 'Não informada', 'pt-BR', { sensitivity: 'base' });
+        if (cmpComum !== 0) return cmpComum;
+        return (a.nome || '').localeCompare(b.nome || '', 'pt-BR', { sensitivity: 'base' });
+      });
     }
 
     function salvarDados(descricaoAlteracao) {
+      if (!currentUser || !currentDbRef) return;
       if (descricaoAlteracao) {
         registrarAlteracao(descricaoAlteracao);
       }
       ordenarOrganistas();
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(sharedData));
+      localStorage.setItem(getStorageKeyUsuario(), JSON.stringify(sharedData));
       atualizarVersaoVisual();
       renderNotificacoes();
       ignorarProximoRemoto = true;
       setSyncStatus('⏳ Salvando...');
-      set(dbRef, sharedData)
-        .then(() => setSyncStatus('☁️ Salvo no Firebase'))
+      set(currentDbRef, sharedData)
+        .then(() => setSyncStatus('☁️ Salvo'))
         .catch(() => {
           ignorarProximoRemoto = false;
-          setSyncStatus('⚠️ Erro ao salvar na nuvem');
+          setSyncStatus('⚠️ Erro ao salvar');
         });
     }
 
@@ -1642,66 +2075,106 @@
 
     const waSVG = `<svg viewBox="0 0 32 32"><path d="M16 2.667C8.64 2.667 2.667 8.64 2.667 16c0 2.353.613 4.647 1.78 6.667L2.667 29.333l6.84-1.793A13.28 13.28 0 0 0 16 29.333c7.36 0 13.333-5.973 13.333-13.333S23.36 2.667 16 2.667zm7.767 18.82c-.327.92-1.9 1.76-2.627 1.867-.673.1-1.527.14-2.467-.153-.573-.18-1.307-.42-2.247-.827-3.953-1.707-6.533-5.687-6.733-5.953-.2-.267-1.607-2.14-1.607-4.08 0-1.94 1.013-2.893 1.373-3.287.36-.393.787-.493 1.047-.493.26 0 .527.007.753.013.24.013.567-.093.887.673.327.787 1.113 2.713 1.213 2.913.1.2.167.433.033.693-.133.267-.2.433-.393.66-.2.227-.413.507-.593.68-.2.193-.407.407-.173.8.233.393 1.033 1.707 2.22 2.76 1.527 1.36 2.813 1.78 3.207 1.98.393.2.627.167.86-.1.233-.267.987-1.153 1.253-1.547.267-.393.527-.327.887-.193.367.133 2.313 1.093 2.707 1.287.393.2.66.293.753.46.1.167.1.953-.227 1.873z"/></svg>`;
 
-    // CRUD Organistas
+    // CRUD Organistas agrupadas por Comum Congregação (Ordem alfabética: Comum -> Nome)
     function renderOrganistas() {
       ordenarOrganistas();
-      const lista = document.getElementById('listaOrganistas');
-      lista.innerHTML = '';
+      const container = document.getElementById('listaOrganistasAgrupada');
+      const datalist = document.getElementById('listaComunsSugeridas');
+      container.innerHTML = '';
 
+      const comunsUnicas = [...new Set(sharedData.organistas.map(o => o.comum).filter(Boolean))];
+      datalist.innerHTML = comunsUnicas.map(c => `<option value="${c.replace(/"/g, '&quot;')}"></option>`).join('');
+
+      if (sharedData.organistas.length === 0) {
+        container.innerHTML = '<p style="font-size:0.85rem; color:var(--text-muted); padding:14px;">Nenhuma organista cadastrada ainda.</p>';
+        return;
+      }
+
+      const grupos = new Map();
       sharedData.organistas.forEach((org, idx) => {
-        const apelido = obterApelidoExibicao(org);
-        const wa = linkWhatsApp(org.telefone, apelido);
-        const waBtn = wa ? `<a href="${wa}" target="_blank" rel="noopener noreferrer" class="wa-direct-link" title="WhatsApp de ${apelido}">${waSVG}</a>` : '';
-        const niverTxt = org.aniversario ? `<span class="org-meta-tag">🎂 ${org.aniversario}</span>` : '';
-        const telTxt = org.telefone ? `<span class="org-meta-tag">📱 ${org.telefone}</span>` : '';
-        const li = document.createElement('li');
-        li.innerHTML = `
-          <div class="org-info">
-            <span class="org-nick-badge" title="Apelido exibido no calendário">${apelido}</span>
-            <strong>${org.nome}</strong>
-            ${waBtn}
-            ${niverTxt}
-            ${telTxt}
-          </div>
-          <div class="item-actions">
-            <button class="btn-edit" onclick="editarOrganista(${idx})">Editar</button>
-            <button class="btn-danger" onclick="excluirOrganista(${idx})">Excluir</button>
-          </div>
+        const nomeComum = (org.comum || 'Não informada').trim();
+        if (!grupos.has(nomeComum)) grupos.set(nomeComum, []);
+        grupos.get(nomeComum).push({ org, idx });
+      });
+
+      grupos.forEach((membros, nomeComum) => {
+        const card = document.createElement('div');
+        card.className = 'comum-group-card';
+
+        const header = document.createElement('div');
+        header.className = 'comum-group-header';
+        header.innerHTML = `
+          <span>⛪ ${nomeComum}</span>
+          <span class="comum-group-count">${membros.length} ${membros.length === 1 ? 'organista' : 'organistas'}</span>
         `;
-        lista.appendChild(li);
+        card.appendChild(header);
+
+        const ul = document.createElement('ul');
+        ul.className = 'item-list';
+
+        membros.forEach(({ org, idx }) => {
+          const apelido = obterApelidoExibicao(org);
+          const wa = linkWhatsApp(org.telefone, apelido);
+          const waBtn = wa ? `<a href="${wa}" target="_blank" rel="noopener noreferrer" class="wa-direct-link" title="WhatsApp de ${apelido}">${waSVG}</a>` : '';
+          const niverTxt = org.aniversario ? `<span class="org-meta-tag">🎂 ${org.aniversario}</span>` : '';
+          const telTxt = org.telefone ? `<span class="org-meta-tag">📱 ${org.telefone}</span>` : '';
+
+          const li = document.createElement('li');
+          li.innerHTML = `
+            <div class="org-info">
+              <strong>${org.nome}</strong>
+              <span class="org-nick-badge" title="Apelido exibido no calendário">${apelido}</span>
+              ${waBtn}
+              ${niverTxt}
+              ${telTxt}
+            </div>
+            <div class="item-actions">
+              <button class="btn-edit" onclick="editarOrganista(${idx})">Editar</button>
+              <button class="btn-danger" onclick="excluirOrganista(${idx})">Excluir</button>
+            </div>
+          `;
+          ul.appendChild(li);
+        });
+
+        card.appendChild(ul);
+        container.appendChild(card);
       });
     }
 
     window.salvarOrganista = function() {
+      const inpComum = document.getElementById('novaOrganistaComum');
       const inpNome = document.getElementById('novaOrganistaNome');
       const inpApelido = document.getElementById('novaOrganistaApelido');
       const inpNiver = document.getElementById('novaOrganistaAniversario');
       const inpTel = document.getElementById('novaOrganistaTelefone');
 
+      const comum = inpComum.value.trim();
       const nome = inpNome.value.trim();
       const apelido = inpApelido.value.trim() || nome.split(/\s+/)[0];
       const aniversario = inpNiver.value.trim();
       const telefone = inpTel.value.trim();
 
+      if (!comum) return alert('Digite a Comum Congregação da organista.');
       if (!nome) return alert('Digite o nome da organista.');
 
       if (editandoOrgIndex !== null) {
         const antigoObj = sharedData.organistas[editandoOrgIndex];
         const antigoApelido = obterApelidoExibicao(antigoObj);
         const antigoNome = antigoObj.nome;
-        sharedData.organistas[editandoOrgIndex] = { nome, apelido, aniversario, telefone };
+        sharedData.organistas[editandoOrgIndex] = { comum, nome, apelido, aniversario, telefone };
 
         sharedData.escala.forEach(item => {
           if (item.meiaHora === antigoApelido || item.meiaHora === antigoNome) item.meiaHora = apelido;
           if (item.culto === antigoApelido || item.culto === antigoNome) item.culto = apelido;
         });
         window.cancelarEdicaoOrganista();
-        salvarDados(`🎹 Organista atualizada: ${nome} (${apelido})`);
+        salvarDados(`🎹 Organista atualizada: ${nome} (${comum})`);
       } else {
-        sharedData.organistas.push({ nome, apelido, aniversario, telefone });
-        salvarDados(`🎹 Organista cadastrada: ${nome} (${apelido})`);
+        sharedData.organistas.push({ comum, nome, apelido, aniversario, telefone });
+        salvarDados(`🎹 Organista cadastrada: ${nome} (${comum})`);
       }
 
+      inpComum.value = '';
       inpNome.value = '';
       inpApelido.value = '';
       inpNiver.value = '';
@@ -1712,6 +2185,7 @@
     window.editarOrganista = function(idx) {
       editandoOrgIndex = idx;
       const org = sharedData.organistas[idx];
+      document.getElementById('novaOrganistaComum').value = org.comum || '';
       document.getElementById('novaOrganistaNome').value = org.nome;
       document.getElementById('novaOrganistaApelido').value = org.apelido || '';
       document.getElementById('novaOrganistaAniversario').value = org.aniversario || '';
@@ -1722,6 +2196,7 @@
 
     window.cancelarEdicaoOrganista = function() {
       editandoOrgIndex = null;
+      document.getElementById('novaOrganistaComum').value = '';
       document.getElementById('novaOrganistaNome').value = '';
       document.getElementById('novaOrganistaApelido').value = '';
       document.getElementById('novaOrganistaAniversario').value = '';
@@ -2137,7 +2612,8 @@
       const contagemData = {};
       itensDoMes.forEach(i => contagemData[i.dataISO] = (contagemData[i.dataISO] || 0) + 1);
 
-      const apelidosCadastrados = [...new Set(sharedData.organistas.map(o => obterApelidoExibicao(o)).filter(Boolean))];
+      const apelidosCadastrados = [...new Set(sharedData.organistas.map(o => obterApelidoExibicao(o)).filter(Boolean))]
+        .sort((a, b) => a.localeCompare(b, 'pt-BR'));
 
       tbody.innerHTML = '';
 
@@ -2236,19 +2712,19 @@
         area.classList.remove('printing-mode', 'hide-empty-rows');
 
         canvas.toBlob(async (blob) => {
-          const file = new File([blob], 'rodizio-organistas-jd-souza-ramos.png', { type: 'image/png' });
+          const file = new File([blob], 'rodizio-organistas.png', { type: 'image/png' });
           if (navigator.canShare && navigator.canShare({ files: [file] })) {
             await navigator.share({
               files: [file],
-              title: 'Rodízio de Organistas - Jd. Souza Ramos',
-              text: 'Rodízio de Organistas - Jd. Souza Ramos'
+              title: 'Rodízio de Organistas',
+              text: 'Rodízio de Organistas'
             });
           } else {
             const link = document.createElement('a');
-            link.download = 'rodizio-organistas-jd-souza-ramos.png';
+            link.download = 'rodizio-organistas.png';
             link.href = canvas.toDataURL('image/png');
             link.click();
-            window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent('Segue o Rodízio de Organistas - Jd. Souza Ramos.')}`, '_blank');
+            window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent('Segue o Rodízio de Organistas.')}`, '_blank');
           }
         }, 'image/png');
       } catch (err) {
@@ -2272,8 +2748,7 @@
     if ([...selAno.options].some(o => o.value === anoAtualStr)) selAno.value = anoAtualStr;
     selMes.value = mesAtualStr;
 
-    garantirDiasDoMes(selAno.value, selMes.value);
-    atualizarTudo();
+    window.aplicarTema();
   </script>
 </body>
 </html>

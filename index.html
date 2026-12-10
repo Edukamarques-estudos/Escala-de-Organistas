@@ -307,6 +307,17 @@
       display: none;
     }
 
+    .btn-import-legacy {
+      background: var(--bg-card);
+      color: var(--primary);
+      border: 1px solid var(--primary);
+      padding: 3px 8px;
+      border-radius: 20px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
     .theme-select {
       background: var(--bg-card);
       color: var(--text-main);
@@ -1244,6 +1255,7 @@
       <div class="top-bar-left">
         <div class="sync-badge" id="syncStatus">☁️ Conectando...</div>
         <button class="btn-install-app" id="btnInstallTop" onclick="instalarAppNoCelular()" title="Instalar aplicativo com ícone próprio na tela inicial">📲 Instalar App</button>
+        <button class="btn-import-legacy" onclick="importarDadosAntigosManual()" title="Importar organistas, eventos e calendário salvos anteriormente">☁️ Importar Dados Antigos</button>
       </div>
       <div class="top-bar-right">
         <select class="theme-select" id="themeSelector" onchange="selecionarTema(this.value)" title="Escolher paleta de cores">
@@ -1651,7 +1663,7 @@
   <!-- Firebase Authentication + Realtime Database -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getDatabase, ref, set, onValue, off } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+    import { getDatabase, ref, set, get, onValue, off } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
     import {
       getAuth,
       GoogleAuthProvider,
@@ -1741,14 +1753,14 @@
       return lista.map(item => {
         if (typeof item === 'string') {
           return {
-            comum: 'Não informada',
+            comum: 'Jd. Souza Ramos',
             nome: item,
             apelido: item.split(/\s+/)[0],
             aniversario: '',
             telefone: ''
           };
         }
-        const comum = (item?.comum || '').trim() || 'Não informada';
+        const comum = (item?.comum || '').trim() || 'Jd. Souza Ramos';
         const nome = (item?.nome || '').trim();
         const apelido = (item?.apelido || '').trim() || nome.split(/\s+/)[0] || '';
         return {
@@ -1841,6 +1853,53 @@
       await signOut(auth);
     };
 
+    // Importa automaticamente do nó antigo (rodizio_jd_souza_ramos) caso o usuário ainda não tenha dados
+    async function buscarDadosLegadosFirebase() {
+      try {
+        const legacySnap = await get(ref(db, 'rodizio_jd_souza_ramos'));
+        if (legacySnap.exists()) {
+          return legacySnap.val();
+        }
+      } catch (e) {
+        console.warn('Não foi possível ler dados legados:', e);
+      }
+      return null;
+    }
+
+    window.importarDadosAntigosManual = async function() {
+      if (!currentUser || !currentDbRef) return;
+      if (!confirm('Deseja importar as organistas, eventos e escalas do banco anterior (rodizio_jd_souza_ramos) para a sua conta?')) return;
+
+      setSyncStatus('⏳ Importando dados antigos...');
+      const legacyVal = await buscarDadosLegadosFirebase();
+      if (!legacyVal) {
+        setSyncStatus('☁️ Sincronizado');
+        return alert('Nenhum dado antigo encontrado em rodizio_jd_souza_ramos.');
+      }
+
+      const orgsImportadas = normalizarOrganistas(legacyVal.organistas);
+      const evsImportados = normalizarEventos(legacyVal.eventos);
+      const escalaImportada = Array.isArray(legacyVal.escala) ? legacyVal.escala.map(i => ({
+        ...i,
+        evento: normalizarTextoEvento24h(i.evento)
+      })) : [];
+
+      sharedData = {
+        organistas: orgsImportadas,
+        eventos: evsImportados,
+        escala: escalaImportada,
+        notificacoes: Array.isArray(legacyVal.notificacoes) ? legacyVal.notificacoes : [],
+        versaoSeq: (Number(legacyVal.versaoSeq) || 1) + 1
+      };
+
+      const ano = document.getElementById('selecionarAno').value;
+      const mes = document.getElementById('selecionarMes').value;
+      garantirDiasDoMes(ano, mes);
+      salvarDados(`☁️ Importação concluída: ${orgsImportadas.length} organistas e ${evsImportados.length} eventos`);
+      atualizarTudo();
+      alert(`Importação concluída com sucesso!\n• ${orgsImportadas.length} organistas\n• ${evsImportados.length} eventos\n• ${escalaImportada.length} registros de calendário`);
+    };
+
     onAuthStateChanged(auth, (user) => {
       if (user) {
         currentUser = user;
@@ -1878,7 +1937,7 @@
       currentDbRef = ref(db, `usuarios_rodizio/${uid}`);
       setSyncStatus('☁️ Sincronizando...');
 
-      onValue(currentDbRef, (snapshot) => {
+      onValue(currentDbRef, async (snapshot) => {
         if (ignorarProximoRemoto) {
           ignorarProximoRemoto = false;
           setSyncStatus('☁️ Sincronizado');
@@ -1888,7 +1947,7 @@
         const ano = document.getElementById('selecionarAno').value;
         const mes = document.getElementById('selecionarMes').value;
 
-        if (val) {
+        if (val && (Array.isArray(val.organistas) && val.organistas.length > 0 || Array.isArray(val.escala) && val.escala.length > 0)) {
           sharedData = {
             organistas: normalizarOrganistas(val.organistas),
             eventos: normalizarEventos(val.eventos),
@@ -1902,12 +1961,32 @@
           localStorage.setItem(getStorageKeyUsuario(), JSON.stringify(sharedData));
           garantirDiasDoMes(ano, mes);
           atualizarTudo();
+          setSyncStatus('☁️ Sincronizado');
         } else {
-          garantirDiasDoMes(ano, mes);
-          salvarDados();
-          atualizarTudo();
+          // Primeira vez no login Google: importa automaticamente de rodizio_jd_souza_ramos
+          setSyncStatus('⏳ Importando seus dados...');
+          const legacyVal = await buscarDadosLegadosFirebase();
+          if (legacyVal) {
+            sharedData = {
+              organistas: normalizarOrganistas(legacyVal.organistas),
+              eventos: normalizarEventos(legacyVal.eventos),
+              escala: Array.isArray(legacyVal.escala) ? legacyVal.escala.map(i => ({
+                ...i,
+                evento: normalizarTextoEvento24h(i.evento)
+              })) : [],
+              notificacoes: Array.isArray(legacyVal.notificacoes) ? legacyVal.notificacoes : [],
+              versaoSeq: Number(legacyVal.versaoSeq) || 1
+            };
+            garantirDiasDoMes(ano, mes);
+            salvarDados('☁️ Dados importados automaticamente para sua conta Google');
+            atualizarTudo();
+          } else {
+            garantirDiasDoMes(ano, mes);
+            salvarDados();
+            atualizarTudo();
+          }
+          setSyncStatus('☁️ Sincronizado');
         }
-        setSyncStatus('☁️ Sincronizado');
       }, () => {
         setSyncStatus('⚠️ Modo Offline');
       });
@@ -2001,7 +2080,7 @@
     // Ordena primeiro por COMUM e depois por NOME DA ORGANISTA
     function ordenarOrganistas() {
       sharedData.organistas.sort((a, b) => {
-        const cmpComum = (a.comum || 'Não informada').localeCompare(b.comum || 'Não informada', 'pt-BR', { sensitivity: 'base' });
+        const cmpComum = (a.comum || 'Jd. Souza Ramos').localeCompare(b.comum || 'Jd. Souza Ramos', 'pt-BR', { sensitivity: 'base' });
         if (cmpComum !== 0) return cmpComum;
         return (a.nome || '').localeCompare(b.nome || '', 'pt-BR', { sensitivity: 'base' });
       });
@@ -2092,7 +2171,7 @@
 
       const grupos = new Map();
       sharedData.organistas.forEach((org, idx) => {
-        const nomeComum = (org.comum || 'Não informada').trim();
+        const nomeComum = (org.comum || 'Jd. Souza Ramos').trim();
         if (!grupos.has(nomeComum)) grupos.set(nomeComum, []);
         grupos.get(nomeComum).push({ org, idx });
       });

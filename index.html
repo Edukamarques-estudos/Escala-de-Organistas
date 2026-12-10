@@ -7,12 +7,12 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Rodízio Organistas" />
-  <title>Rodízio de Organistas - Jd. Souza Ramos</title>
+  <title>Rodízio de Organistas</title>
   <link id="dynamicManifest" rel="manifest" />
   <link id="dynamicAppleIcon" rel="apple-touch-icon" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <style>
-    /* Tema 1 (Atual): Claro Azul */
+    /* Tema 1: Claro Azul */
     :root {
       --bg-body: #f1f5f9;
       --bg-card: #ffffff;
@@ -32,7 +32,7 @@
       --sync-text: #166534;
     }
 
-    /* Tema 2 (Atual): Escuro */
+    /* Tema 2: Escuro */
     body.theme-dark {
       --bg-body: #0f172a;
       --bg-card: #1e293b;
@@ -52,7 +52,7 @@
       --sync-text: #a7f3d0;
     }
 
-    /* Tema 3 (Novo): Tons de Cinza */
+    /* Tema 3: Tons de Cinza */
     body.theme-gray {
       --bg-body: #e5e5e5;
       --bg-card: #fafafa;
@@ -72,7 +72,7 @@
       --sync-text: #262626;
     }
 
-    /* Tema 4 (Novo): Verde Esmeralda */
+    /* Tema 4: Verde Esmeralda */
     body.theme-emerald {
       --bg-body: #ecfdf5;
       --bg-card: #ffffff;
@@ -92,7 +92,7 @@
       --sync-text: #065f46;
     }
 
-    /* Tema 5 (Novo): Sépia / Creme */
+    /* Tema 5: Sépia / Creme */
     body.theme-sepia {
       --bg-body: #f5efe6;
       --bg-card: #fffdf9;
@@ -112,7 +112,7 @@
       --sync-text: #4e342e;
     }
 
-    /* Tema 6 (Novo): Vinho / Bordô */
+    /* Tema 6: Vinho / Bordô */
     body.theme-bordeaux {
       --bg-body: #fdf2f4;
       --bg-card: #ffffff;
@@ -132,7 +132,7 @@
       --sync-text: #881337;
     }
 
-    /* Tema 7 (Novo): Índigo / Lavanda */
+    /* Tema 7: Índigo / Lavanda */
     body.theme-indigo {
       --bg-body: #eef2ff;
       --bg-card: #ffffff;
@@ -307,17 +307,6 @@
       display: none;
     }
 
-    .btn-import-legacy {
-      background: var(--bg-card);
-      color: var(--primary);
-      border: 1px solid var(--primary);
-      padding: 3px 8px;
-      border-radius: 20px;
-      font-size: 0.68rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
     .theme-select {
       background: var(--bg-card);
       color: var(--text-main);
@@ -465,7 +454,7 @@
       padding: 14px 6px;
     }
 
-    /* Cabeçalho limpo sem logo */
+    /* Cabeçalho com Seletor de Comum Congregação */
     header {
       background: var(--bg-card);
       border: 1px solid var(--border-color);
@@ -483,24 +472,41 @@
       color: var(--text-main);
     }
 
-    .header-subtitle {
-      font-size: clamp(0.78rem, 3.2vw, 0.94rem);
-      font-weight: 600;
-      color: var(--text-muted);
-      margin-top: 2px;
+    .header-comum-selector-wrap {
+      margin-top: 4px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .header-comum-select {
+      background: var(--table-stripe);
+      color: var(--primary);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 4px 14px;
+      font-size: clamp(0.82rem, 3.3vw, 0.96rem);
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      max-width: 92%;
+    }
+
+    .header-comum-select:hover {
+      border-color: var(--primary);
     }
 
     .user-logged-tag {
       font-size: 0.7rem;
       color: var(--text-muted);
-      margin-top: 3px;
+      margin-top: 4px;
     }
 
-    /* Abas compactas para caber todas na largura do celular */
+    /* 5 Abas compactas para caber todas na largura do celular */
     .tabs {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 4px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 3px;
       margin-bottom: 8px;
     }
 
@@ -508,11 +514,11 @@
       background: var(--bg-card);
       color: var(--text-main);
       border: 1px solid var(--border-color);
-      padding: 8px 4px;
+      padding: 8px 2px;
       border-radius: 7px;
       font-weight: 700;
       cursor: pointer;
-      font-size: clamp(0.72rem, 2.9vw, 0.88rem);
+      font-size: clamp(0.66rem, 2.5vw, 0.85rem);
       transition: all 0.2s;
       white-space: nowrap;
       overflow: hidden;
@@ -707,7 +713,7 @@
 
     .print-header .print-local {
       font-size: 0.84rem;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--text-muted);
     }
 
@@ -1092,6 +1098,16 @@
       margin-right: 5px;
     }
 
+    .comum-active-pill {
+      background: var(--sync-bg);
+      color: var(--sync-text);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 12px;
+      margin-left: 6px;
+    }
+
     /* Aba Tutorial */
     .tutorial-grid {
       display: grid;
@@ -1255,7 +1271,6 @@
       <div class="top-bar-left">
         <div class="sync-badge" id="syncStatus">☁️ Conectando...</div>
         <button class="btn-install-app" id="btnInstallTop" onclick="instalarAppNoCelular()" title="Instalar aplicativo com ícone próprio na tela inicial">📲 Instalar App</button>
-        <button class="btn-import-legacy" onclick="importarDadosAntigosManual()" title="Importar organistas, eventos e calendário salvos anteriormente">☁️ Importar Dados Antigos</button>
       </div>
       <div class="top-bar-right">
         <select class="theme-select" id="themeSelector" onchange="selecionarTema(this.value)" title="Escolher paleta de cores">
@@ -1271,18 +1286,23 @@
       </div>
     </div>
 
-    <!-- Cabeçalho -->
+    <!-- Cabeçalho com Seletor de Casa de Oração (Comum) -->
     <header>
       <h1>Rodízio de Organistas</h1>
-      <div class="header-subtitle">Jd. Souza Ramos</div>
+      <div class="header-comum-selector-wrap">
+        <select id="headerComumSelect" class="header-comum-select" onchange="aoTrocarComumAtiva(this.value)" title="Selecionar Casa de Oração (Comum)">
+          <option value="Jd. Souza Ramos">Jd. Souza Ramos</option>
+        </select>
+      </div>
       <div class="user-logged-tag" id="userLoggedInfo"></div>
     </header>
 
-    <!-- 4 Abas Principais -->
+    <!-- 5 Abas Principais -->
     <nav class="tabs">
       <button class="tab-btn active" onclick="openTab('tab-calendario', this)">📅 Calendário</button>
       <button class="tab-btn" onclick="openTab('tab-organistas', this)">🎹 Organistas</button>
       <button class="tab-btn" onclick="openTab('tab-eventos', this)">🕒 Eventos</button>
+      <button class="tab-btn" onclick="openTab('tab-comuns', this)">⛪ Comum</button>
       <button class="tab-btn" onclick="openTab('tab-tutorial', this)">📖 Tutorial</button>
     </nav>
 
@@ -1338,7 +1358,7 @@
       <div id="area-print">
         <div class="print-header" id="printHeader">
           <h3>Rodízio de Organistas</h3>
-          <div class="print-local">Jd. Souza Ramos</div>
+          <div class="print-local" id="printComumTitulo">Jd. Souza Ramos</div>
           <div class="print-subtitle" id="printMesTitulo"></div>
         </div>
 
@@ -1395,8 +1415,7 @@
       <div class="form-row">
         <div class="input-group-labeled">
           <small>Comum Congregação *</small>
-          <input type="text" id="novaOrganistaComum" list="listaComunsSugeridas" placeholder="Ex: Jd. Souza Ramos" />
-          <datalist id="listaComunsSugeridas"></datalist>
+          <select id="novaOrganistaComum"></select>
         </div>
         <div class="input-group-labeled">
           <small>Nome Completo *</small>
@@ -1452,23 +1471,42 @@
       <ul class="item-list" id="listaEventos"></ul>
     </section>
 
-    <!-- ABA 4: TUTORIAL -->
+    <!-- ABA 4: CADASTRO DE COMUM (CASAS DE ORAÇÃO) -->
+    <section id="tab-comuns" class="section">
+      <h2>Cadastro de Comum (Casas de Oração)</h2>
+      <div class="form-row">
+        <div class="input-group-labeled">
+          <small>Nome da Comum / Casa de Oração *</small>
+          <input type="text" id="novaComumNome" placeholder="Ex: Jd. Souza Ramos" style="width:260px;" />
+        </div>
+        <div class="input-group-labeled">
+          <small>&nbsp;</small>
+          <div>
+            <button class="btn-primary" id="btnSalvarComum" onclick="salvarComum()">Cadastrar</button>
+            <button class="btn-secondary" id="btnCancelarComum" style="display:none;" onclick="cancelarEdicaoComum()">Cancelar</button>
+          </div>
+        </div>
+      </div>
+      <ul class="item-list" id="listaComuns"></ul>
+    </section>
+
+    <!-- ABA 5: TUTORIAL -->
     <section id="tab-tutorial" class="section">
       <h2>📖 Tutorial: Como Usar o Sistema</h2>
       <div class="tutorial-grid">
         <div class="tutorial-card">
-          <h3>1. 🔐 Login Google e Instalação</h3>
+          <h3>1. ⛪ Casas de Oração (Comum)</h3>
           <ul>
-            <li>Faça login com sua <strong>conta Google</strong> para manter sua escala protegida e sincronizada na nuvem.</li>
-            <li>Toque em <strong>📲 Instalar App</strong> na barra superior para instalar no celular como aplicativo nativo com ícone próprio (sem ícone do Chrome).</li>
+            <li>Acesse a aba <strong>Comum</strong> para cadastrar todas as casas de oração que você administra.</li>
+            <li>No topo da tela, logo abaixo de <strong>Rodízio de Organistas</strong>, selecione a comum desejada para visualizar apenas as organistas e a escala daquela casa de oração.</li>
           </ul>
         </div>
 
         <div class="tutorial-card">
           <h3>2. 🎹 Organistas por Comum</h3>
           <ul>
-            <li>Acesse a aba <strong>Organistas</strong> e informe a <strong>Comum Congregação</strong>, <strong>Nome Completo</strong>, <strong>Apelido</strong>, <strong>Aniversário</strong> e <strong>WhatsApp</strong>.</li>
-            <li>As organistas são agrupadas automaticamente por <strong>Comum</strong> e ordenadas em ordem alfabética (Comum e Nome).</li>
+            <li>Acesse a aba <strong>Organistas</strong>, selecione a <strong>Comum Congregação</strong> e preencha <strong>Nome</strong>, <strong>Apelido</strong>, <strong>Aniversário</strong> e <strong>WhatsApp</strong>.</li>
+            <li>No calendário, aparecerão somente as organistas cadastradas na comum selecionada no topo.</li>
           </ul>
         </div>
 
@@ -1477,16 +1515,15 @@
           <ul>
             <li>Acesse a aba <strong>Eventos</strong>.</li>
             <li>Escolha o <strong>dia da semana</strong>, o <strong>nome do culto/reunião</strong> e o <strong>horário 24h</strong>.</li>
-            <li>Sempre que abrir um mês novo no calendário, os eventos fixos daquele dia já aparecem preenchidos automaticamente.</li>
+            <li>Ao abrir um mês novo para qualquer comum, os eventos fixos já aparecem preenchidos.</li>
           </ul>
         </div>
 
         <div class="tutorial-card">
           <h3>4. 📅 Preencher o Calendário</h3>
           <ul>
-            <li>Selecione o <strong>Mês e Ano</strong> no topo da aba <strong>Calendário</strong>.</li>
-            <li>A coluna <strong>DATA</strong> exibe o dia e a semana juntos (ex.: <strong>13/12 dom</strong>) para caber inteiro na tela do celular.</li>
-            <li>Use o botão azul <strong>+</strong> para adicionar um segundo evento no mesmo dia e o botão <strong>−</strong> para limpar ou remover.</li>
+            <li>Selecione a <strong>Comum</strong> no topo e o <strong>Mês e Ano</strong> na aba <strong>Calendário</strong>.</li>
+            <li>Use o botão azul <strong>+</strong> para adicionar um segundo evento no mesmo dia e <strong>−</strong> para limpar ou remover.</li>
           </ul>
         </div>
 
@@ -1494,15 +1531,15 @@
           <h3>5. 🔍 Filtros estilo Excel e Print</h3>
           <ul>
             <li>Clique sobre o título de qualquer coluna (<strong>DATA</strong>, <strong>EVENTO</strong>, <strong>MEIA HORA</strong> ou <strong>CULTO</strong>) para filtrar múltiplos itens.</li>
-            <li>Clique em <strong>Preparar Print / WhatsApp</strong> para gerar a imagem pronta para compartilhar.</li>
+            <li>Clique em <strong>Preparar Print / WhatsApp</strong> para gerar a imagem já com o nome da comum selecionada.</li>
           </ul>
         </div>
 
         <div class="tutorial-card">
-          <h3>6. 🎨 Temas e Sino de Notificações</h3>
+          <h3>6. 🎨 Temas e Instalação no Celular</h3>
           <ul>
-            <li>Use o seletor no topo direito para alternar entre <strong>7 paletas de cores</strong> (incluindo Tons de Cinza, Escuro, Esmeralda, Sépia, Bordô e Índigo).</li>
-            <li>Clique no <strong>Sino (🔔)</strong> para ver o histórico recente de alterações.</li>
+            <li>Toque em <strong>📲 Instalar App</strong> na barra superior para instalar no celular com ícone próprio.</li>
+            <li>Alterne entre as <strong>7 paletas de cores</strong> no seletor do topo direito.</li>
           </ul>
         </div>
       </div>
@@ -1681,6 +1718,7 @@
       '09': 'Setembro', '10': 'Outubro', '11': 'Novembro', '12': 'Dezembro'
     };
 
+    const COMUM_PADRAO = 'Jd. Souza Ramos';
     const NOTIF_SEEN_KEY = 'rodizio_notif_last_seen_ts';
     const hoje = new Date();
     const anoAtualStr = String(hoje.getFullYear());
@@ -1688,9 +1726,11 @@
 
     let editandoOrgIndex = null;
     let editandoEvIndex = null;
+    let editandoComumIndex = null;
     let ignorarProximoRemoto = false;
     let currentUser = null;
     let currentDbRef = null;
+    let comumAtiva = localStorage.getItem('rodizio_comum_ativa') || COMUM_PADRAO;
 
     const filtrosMulti = {
       data: null,
@@ -1748,19 +1788,45 @@
       return (org.nome || '').trim().split(/\s+/)[0] || '';
     }
 
+    function normalizarComuns(listaComuns, organistasList, escalaList) {
+      const setComuns = new Set();
+      if (Array.isArray(listaComuns)) {
+        listaComuns.forEach(c => {
+          const nome = typeof c === 'string' ? c.trim() : (c?.nome || '').trim();
+          if (nome) setComuns.add(nome);
+        });
+      }
+      if (Array.isArray(organistasList)) {
+        organistasList.forEach(o => {
+          const c = (o?.comum || '').trim();
+          if (c) setComuns.add(c);
+        });
+      }
+      if (Array.isArray(escalaList)) {
+        escalaList.forEach(i => {
+          const c = (i?.comum || '').trim();
+          if (c) setComuns.add(c);
+        });
+      }
+      if (setComuns.size === 0) {
+        setComuns.add(COMUM_PADRAO);
+      }
+      return [...setComuns].sort((a, b) => a.localeCompare(b, 'pt-BR', { sensitivity: 'base' }));
+    }
+
     function normalizarOrganistas(lista) {
       if (!Array.isArray(lista)) return [];
       return lista.map(item => {
         if (typeof item === 'string') {
           return {
-            comum: 'Jd. Souza Ramos',
+            comum: COMUM_PADRAO,
             nome: item,
             apelido: item.split(/\s+/)[0],
             aniversario: '',
             telefone: ''
           };
         }
-        const comum = (item?.comum || '').trim() || 'Jd. Souza Ramos';
+        const comum = (item?.comum || '').trim() || COMUM_PADRAO;
         const nome = (item?.nome || '').trim();
         const apelido = (item?.apelido || '').trim() || nome.split(/\s+/)[0] || '';
         return {
@@ -1782,6 +1848,15 @@
       }));
     }
 
+    function normalizarEscala(lista, comumDefault) {
+      if (!Array.isArray(lista)) return [];
+      return lista.map(i => ({
+        ...i,
+        comum: (i.comum || '').trim() || comumDefault,
+        evento: normalizarTextoEvento24h(i.evento)
+      }));
+    }
+
     // Configuração do Firebase
     const firebaseConfig = {
       apiKey: "AIzaSyAYBfUikYcAunj62s1MAyN1f-ImqQp7030",
@@ -1797,6 +1872,7 @@
     googleProvider.setCustomParameters({ prompt: 'select_account' });
 
     let sharedData = {
+      comuns: [COMUM_PADRAO],
       organistas: [],
       eventos: [],
       escala: [],
@@ -1853,7 +1929,6 @@
       await signOut(auth);
     };
 
-    // Importa automaticamente do nó antigo (rodizio_jd_souza_ramos) caso o usuário ainda não tenha dados
     async function buscarDadosLegadosFirebase() {
       try {
         const legacySnap = await get(ref(db, 'rodizio_jd_souza_ramos'));
@@ -1866,40 +1941,6 @@
       return null;
     }
 
-    window.importarDadosAntigosManual = async function() {
-      if (!currentUser || !currentDbRef) return;
-      if (!confirm('Deseja importar as organistas, eventos e escalas do banco anterior (rodizio_jd_souza_ramos) para a sua conta?')) return;
-
-      setSyncStatus('⏳ Importando dados antigos...');
-      const legacyVal = await buscarDadosLegadosFirebase();
-      if (!legacyVal) {
-        setSyncStatus('☁️ Sincronizado');
-        return alert('Nenhum dado antigo encontrado em rodizio_jd_souza_ramos.');
-      }
-
-      const orgsImportadas = normalizarOrganistas(legacyVal.organistas);
-      const evsImportados = normalizarEventos(legacyVal.eventos);
-      const escalaImportada = Array.isArray(legacyVal.escala) ? legacyVal.escala.map(i => ({
-        ...i,
-        evento: normalizarTextoEvento24h(i.evento)
-      })) : [];
-
-      sharedData = {
-        organistas: orgsImportadas,
-        eventos: evsImportados,
-        escala: escalaImportada,
-        notificacoes: Array.isArray(legacyVal.notificacoes) ? legacyVal.notificacoes : [],
-        versaoSeq: (Number(legacyVal.versaoSeq) || 1) + 1
-      };
-
-      const ano = document.getElementById('selecionarAno').value;
-      const mes = document.getElementById('selecionarMes').value;
-      garantirDiasDoMes(ano, mes);
-      salvarDados(`☁️ Importação concluída: ${orgsImportadas.length} organistas e ${evsImportados.length} eventos`);
-      atualizarTudo();
-      alert(`Importação concluída com sucesso!\n• ${orgsImportadas.length} organistas\n• ${evsImportados.length} eventos\n• ${escalaImportada.length} registros de calendário`);
-    };
-
     onAuthStateChanged(auth, (user) => {
       if (user) {
         currentUser = user;
@@ -1908,19 +1949,29 @@
         document.getElementById('userLoggedInfo').textContent = `👤 ${user.displayName || user.email}`;
 
         const cacheLocal = JSON.parse(localStorage.getItem(getStorageKeyUsuario()));
-        sharedData = cacheLocal ? {
-          organistas: normalizarOrganistas(cacheLocal.organistas),
-          eventos: normalizarEventos(cacheLocal.eventos),
-          escala: Array.isArray(cacheLocal.escala) ? cacheLocal.escala : [],
-          notificacoes: Array.isArray(cacheLocal.notificacoes) ? cacheLocal.notificacoes : [],
-          versaoSeq: Number(cacheLocal.versaoSeq) || 1
-        } : {
-          organistas: [],
-          eventos: [],
-          escala: [],
-          notificacoes: [],
-          versaoSeq: 1
-        };
+        if (cacheLocal) {
+          const orgs = normalizarOrganistas(cacheLocal.organistas);
+          const comuns = normalizarComuns(cacheLocal.comuns, orgs, cacheLocal.escala);
+          const primeiraComum = comuns.includes(comumAtiva) ? comumAtiva : comuns[0];
+          comumAtiva = primeiraComum;
+          sharedData = {
+            comuns,
+            organistas: orgs,
+            eventos: normalizarEventos(cacheLocal.eventos),
+            escala: normalizarEscala(cacheLocal.escala, primeiraComum),
+            notificacoes: Array.isArray(cacheLocal.notificacoes) ? cacheLocal.notificacoes : [],
+            versaoSeq: Number(cacheLocal.versaoSeq) || 1
+          };
+        } else {
+          sharedData = {
+            comuns: [COMUM_PADRAO],
+            organistas: [],
+            eventos: [],
+            escala: [],
+            notificacoes: [],
+            versaoSeq: 1
+          };
+        }
 
         conectarFirebaseUsuario(user.uid);
       } else {
@@ -1947,41 +1998,46 @@
         const ano = document.getElementById('selecionarAno').value;
         const mes = document.getElementById('selecionarMes').value;
 
-        if (val && (Array.isArray(val.organistas) && val.organistas.length > 0 || Array.isArray(val.escala) && val.escala.length > 0)) {
+        if (val && ((Array.isArray(val.organistas) && val.organistas.length > 0) || (Array.isArray(val.escala) && val.escala.length > 0) || (Array.isArray(val.comuns) && val.comuns.length > 0))) {
+          const orgs = normalizarOrganistas(val.organistas);
+          const comuns = normalizarComuns(val.comuns, orgs, val.escala);
+          if (!comuns.includes(comumAtiva)) {
+            comumAtiva = comuns[0];
+            localStorage.setItem('rodizio_comum_ativa', comumAtiva);
+          }
+
           sharedData = {
-            organistas: normalizarOrganistas(val.organistas),
+            comuns,
+            organistas: orgs,
             eventos: normalizarEventos(val.eventos),
-            escala: Array.isArray(val.escala) ? val.escala.map(i => ({
-              ...i,
-              evento: normalizarTextoEvento24h(i.evento)
-            })) : [],
+            escala: normalizarEscala(val.escala, comumAtiva),
             notificacoes: Array.isArray(val.notificacoes) ? val.notificacoes : [],
             versaoSeq: Number(val.versaoSeq) || 1
           };
           localStorage.setItem(getStorageKeyUsuario(), JSON.stringify(sharedData));
-          garantirDiasDoMes(ano, mes);
+          garantirDiasDoMes(ano, mes, comumAtiva);
           atualizarTudo();
           setSyncStatus('☁️ Sincronizado');
         } else {
-          // Primeira vez no login Google: importa automaticamente de rodizio_jd_souza_ramos
-          setSyncStatus('⏳ Importando seus dados...');
+          // Primeira vez em conta nova: importa silenciosamente se houver dados antigos
           const legacyVal = await buscarDadosLegadosFirebase();
           if (legacyVal) {
+            const orgs = normalizarOrganistas(legacyVal.organistas);
+            const comuns = normalizarComuns(legacyVal.comuns, orgs, legacyVal.escala);
+            comumAtiva = comuns[0];
             sharedData = {
-              organistas: normalizarOrganistas(legacyVal.organistas),
+              comuns,
+              organistas: orgs,
               eventos: normalizarEventos(legacyVal.eventos),
-              escala: Array.isArray(legacyVal.escala) ? legacyVal.escala.map(i => ({
-                ...i,
-                evento: normalizarTextoEvento24h(i.evento)
-              })) : [],
+              escala: normalizarEscala(legacyVal.escala, comumAtiva),
               notificacoes: Array.isArray(legacyVal.notificacoes) ? legacyVal.notificacoes : [],
               versaoSeq: Number(legacyVal.versaoSeq) || 1
             };
-            garantirDiasDoMes(ano, mes);
-            salvarDados('☁️ Dados importados automaticamente para sua conta Google');
+            garantirDiasDoMes(ano, mes, comumAtiva);
+            salvarDados('☁️ Dados importados para sua conta Google');
             atualizarTudo();
           } else {
-            garantirDiasDoMes(ano, mes);
+            garantirDiasDoMes(ano, mes, comumAtiva);
             salvarDados();
             atualizarTudo();
           }
@@ -2077,10 +2133,13 @@
       renderNotificacoes();
     };
 
-    // Ordena primeiro por COMUM e depois por NOME DA ORGANISTA
+    function ordenarComuns() {
+      sharedData.comuns = normalizarComuns(sharedData.comuns, sharedData.organistas, sharedData.escala);
+    }
+
     function ordenarOrganistas() {
       sharedData.organistas.sort((a, b) => {
-        const cmpComum = (a.comum || 'Jd. Souza Ramos').localeCompare(b.comum || 'Jd. Souza Ramos', 'pt-BR', { sensitivity: 'base' });
+        const cmpComum = (a.comum || COMUM_PADRAO).localeCompare(b.comum || COMUM_PADRAO, 'pt-BR', { sensitivity: 'base' });
         if (cmpComum !== 0) return cmpComum;
         return (a.nome || '').localeCompare(b.nome || '', 'pt-BR', { sensitivity: 'base' });
       });
@@ -2091,6 +2150,7 @@
       if (descricaoAlteracao) {
         registrarAlteracao(descricaoAlteracao);
       }
+      ordenarComuns();
       ordenarOrganistas();
       localStorage.setItem(getStorageKeyUsuario(), JSON.stringify(sharedData));
       atualizarVersaoVisual();
@@ -2105,7 +2165,7 @@
         });
     }
 
-    // Temas (2 atuais + 5 novas paletas)
+    // Temas
     window.aplicarTema = function() {
       TEMAS_VALIDOS.forEach(t => document.body.classList.remove(`theme-${t}`));
       if (localTheme !== 'light') {
@@ -2129,6 +2189,155 @@
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       document.getElementById(tabId).classList.add('active');
       btnEl.classList.add('active');
+    };
+
+    // ============================================================
+    // COMUNS (CASAS DE ORAÇÃO) E SELETOR DO CABEÇALHO
+    // ============================================================
+    function renderSeletoresComum() {
+      ordenarComuns();
+      if (!sharedData.comuns.includes(comumAtiva)) {
+        comumAtiva = sharedData.comuns[0];
+        localStorage.setItem('rodizio_comum_ativa', comumAtiva);
+      }
+
+      const headerSel = document.getElementById('headerComumSelect');
+      headerSel.innerHTML = sharedData.comuns.map(c =>
+        `<option value="${c.replace(/"/g, '&quot;')}" ${c === comumAtiva ? 'selected' : ''}>⛪ ${c}</option>`
+      ).join('');
+
+      document.getElementById('printComumTitulo').textContent = comumAtiva;
+      document.title = `Rodízio de Organistas - ${comumAtiva}`;
+
+      const orgComumSel = document.getElementById('novaOrganistaComum');
+      const valorAtualOrgComum = orgComumSel.value;
+      orgComumSel.innerHTML = sharedData.comuns.map(c =>
+        `<option value="${c.replace(/"/g, '&quot;')}">${c}</option>`
+      ).join('');
+
+      if (valorAtualOrgComum && sharedData.comuns.includes(valorAtualOrgComum)) {
+        orgComumSel.value = valorAtualOrgComum;
+      } else {
+        orgComumSel.value = comumAtiva;
+      }
+    }
+
+    window.aoTrocarComumAtiva = function(novaComum) {
+      comumAtiva = novaComum;
+      localStorage.setItem('rodizio_comum_ativa', comumAtiva);
+      const ano = document.getElementById('selecionarAno').value;
+      const mes = document.getElementById('selecionarMes').value;
+      if (garantirDiasDoMes(ano, mes, comumAtiva)) {
+        salvarDados(`⛪ Comum selecionada: ${comumAtiva}`);
+      }
+      renderSeletoresComum();
+      renderComuns();
+      window.limparFiltrosExcel();
+    };
+
+    function renderComuns() {
+      ordenarComuns();
+      const ul = document.getElementById('listaComuns');
+      ul.innerHTML = '';
+
+      sharedData.comuns.forEach((nomeComum, idx) => {
+        const qtdOrgs = sharedData.organistas.filter(o => o.comum === nomeComum).length;
+        const isAtiva = nomeComum === comumAtiva;
+        const li = document.createElement('li');
+        li.innerHTML = `
+          <div class="org-info">
+            <strong>⛪ ${nomeComum}</strong>
+            ${isAtiva ? '<span class="comum-active-pill">Selecionada</span>' : ''}
+            <span class="org-meta-tag">(${qtdOrgs} ${qtdOrgs === 1 ? 'organista' : 'organistas'})</span>
+          </div>
+          <div class="item-actions">
+            ${!isAtiva ? `<button class="btn-secondary" onclick="aoTrocarComumAtiva('${nomeComum.replace(/'/g, "\\'")}')">Abrir Escala</button>` : ''}
+            <button class="btn-edit" onclick="editarComum(${idx})">Editar</button>
+            <button class="btn-danger" onclick="excluirComum(${idx})">Excluir</button>
+          </div>
+        `;
+        ul.appendChild(li);
+      });
+    }
+
+    window.salvarComum = function() {
+      const inp = document.getElementById('novaComumNome');
+      const nome = inp.value.trim();
+      if (!nome) return alert('Digite o nome da Comum / Casa de Oração.');
+
+      if (editandoComumIndex !== null) {
+        const antigoNome = sharedData.comuns[editandoComumIndex];
+        if (nome !== antigoNome && sharedData.comuns.some(c => c.toLowerCase() === nome.toLowerCase())) {
+          return alert('Já existe uma Comum cadastrada com esse nome.');
+        }
+
+        sharedData.comuns[editandoComumIndex] = nome;
+        sharedData.organistas.forEach(o => {
+          if (o.comum === antigoNome) o.comum = nome;
+        });
+        sharedData.escala.forEach(i => {
+          if (i.comum === antigoNome) i.comum = nome;
+        });
+        if (comumAtiva === antigoNome) {
+          comumAtiva = nome;
+          localStorage.setItem('rodizio_comum_ativa', comumAtiva);
+        }
+
+        window.cancelarEdicaoComum();
+        salvarDados(`⛪ Comum renomeada: ${antigoNome} → ${nome}`);
+      } else {
+        if (sharedData.comuns.some(c => c.toLowerCase() === nome.toLowerCase())) {
+          return alert('Essa Comum já está cadastrada.');
+        }
+        sharedData.comuns.push(nome);
+        comumAtiva = nome;
+        localStorage.setItem('rodizio_comum_ativa', comumAtiva);
+        const ano = document.getElementById('selecionarAno').value;
+        const mes = document.getElementById('selecionarMes').value;
+        garantirDiasDoMes(ano, mes, comumAtiva);
+        salvarDados(`⛪ Nova Comum cadastrada: ${nome}`);
+      }
+
+      inp.value = '';
+      atualizarTudo();
+    };
+
+    window.editarComum = function(idx) {
+      editandoComumIndex = idx;
+      document.getElementById('novaComumNome').value = sharedData.comuns[idx];
+      document.getElementById('btnSalvarComum').textContent = 'Salvar';
+      document.getElementById('btnCancelarComum').style.display = 'inline-block';
+    };
+
+    window.cancelarEdicaoComum = function() {
+      editandoComumIndex = null;
+      document.getElementById('novaComumNome').value = '';
+      document.getElementById('btnSalvarComum').textContent = 'Cadastrar';
+      document.getElementById('btnCancelarComum').style.display = 'none';
+    };
+
+    window.excluirComum = function(idx) {
+      if (sharedData.comuns.length <= 1) {
+        return alert('É necessário manter pelo menos uma Comum cadastrada no sistema.');
+      }
+      const nome = sharedData.comuns[idx];
+      const temOrgs = sharedData.organistas.some(o => o.comum === nome);
+      if (temOrgs) {
+        return alert(`Não é possível excluir "${nome}" porque existem organistas vinculadas a ela. Edite ou mova as organistas primeiro.`);
+      }
+      if (!confirm(`Deseja excluir a Comum "${nome}" e sua escala?`)) return;
+
+      if (editandoComumIndex === idx) window.cancelarEdicaoComum();
+      sharedData.comuns.splice(idx, 1);
+      sharedData.escala = sharedData.escala.filter(i => i.comum !== nome);
+
+      if (comumAtiva === nome) {
+        comumAtiva = sharedData.comuns[0];
+        localStorage.setItem('rodizio_comum_ativa', comumAtiva);
+      }
+
+      salvarDados(`🗑️ Comum excluída: ${nome}`);
+      atualizarTudo();
     };
 
     // Máscaras Telefone & Aniversário & WhatsApp
@@ -2157,12 +2366,9 @@
     // CRUD Organistas agrupadas por Comum Congregação (Ordem alfabética: Comum -> Nome)
     function renderOrganistas() {
       ordenarOrganistas();
+      renderSeletoresComum();
       const container = document.getElementById('listaOrganistasAgrupada');
-      const datalist = document.getElementById('listaComunsSugeridas');
       container.innerHTML = '';
-
-      const comunsUnicas = [...new Set(sharedData.organistas.map(o => o.comum).filter(Boolean))];
-      datalist.innerHTML = comunsUnicas.map(c => `<option value="${c.replace(/"/g, '&quot;')}"></option>`).join('');
 
       if (sharedData.organistas.length === 0) {
         container.innerHTML = '<p style="font-size:0.85rem; color:var(--text-muted); padding:14px;">Nenhuma organista cadastrada ainda.</p>';
@@ -2171,7 +2377,7 @@
 
       const grupos = new Map();
       sharedData.organistas.forEach((org, idx) => {
-        const nomeComum = (org.comum || 'Jd. Souza Ramos').trim();
+        const nomeComum = (org.comum || COMUM_PADRAO).trim();
         if (!grupos.has(nomeComum)) grupos.set(nomeComum, []);
         grupos.get(nomeComum).push({ org, idx });
       });
@@ -2227,13 +2433,13 @@
       const inpNiver = document.getElementById('novaOrganistaAniversario');
       const inpTel = document.getElementById('novaOrganistaTelefone');
 
-      const comum = inpComum.value.trim();
+      const comum = inpComum.value.trim() || comumAtiva;
       const nome = inpNome.value.trim();
       const apelido = inpApelido.value.trim() || nome.split(/\s+/)[0];
       const aniversario = inpNiver.value.trim();
       const telefone = inpTel.value.trim();
 
-      if (!comum) return alert('Digite a Comum Congregação da organista.');
+      if (!comum) return alert('Selecione a Comum Congregação da organista.');
       if (!nome) return alert('Digite o nome da organista.');
 
       if (editandoOrgIndex !== null) {
@@ -2243,8 +2449,10 @@
         sharedData.organistas[editandoOrgIndex] = { comum, nome, apelido, aniversario, telefone };
 
         sharedData.escala.forEach(item => {
-          if (item.meiaHora === antigoApelido || item.meiaHora === antigoNome) item.meiaHora = apelido;
-          if (item.culto === antigoApelido || item.culto === antigoNome) item.culto = apelido;
+          if ((item.comum || COMUM_PADRAO) === comum) {
+            if (item.meiaHora === antigoApelido || item.meiaHora === antigoNome) item.meiaHora = apelido;
+            if (item.culto === antigoApelido || item.culto === antigoNome) item.culto = apelido;
+          }
         });
         window.cancelarEdicaoOrganista();
         salvarDados(`🎹 Organista atualizada: ${nome} (${comum})`);
@@ -2253,7 +2461,6 @@
         salvarDados(`🎹 Organista cadastrada: ${nome} (${comum})`);
       }
 
-      inpComum.value = '';
       inpNome.value = '';
       inpApelido.value = '';
       inpNiver.value = '';
@@ -2264,7 +2471,7 @@
     window.editarOrganista = function(idx) {
       editandoOrgIndex = idx;
       const org = sharedData.organistas[idx];
-      document.getElementById('novaOrganistaComum').value = org.comum || '';
+      document.getElementById('novaOrganistaComum').value = org.comum || comumAtiva;
       document.getElementById('novaOrganistaNome').value = org.nome;
       document.getElementById('novaOrganistaApelido').value = org.apelido || '';
       document.getElementById('novaOrganistaAniversario').value = org.aniversario || '';
@@ -2275,7 +2482,7 @@
 
     window.cancelarEdicaoOrganista = function() {
       editandoOrgIndex = null;
-      document.getElementById('novaOrganistaComum').value = '';
+      document.getElementById('novaOrganistaComum').value = comumAtiva;
       document.getElementById('novaOrganistaNome').value = '';
       document.getElementById('novaOrganistaApelido').value = '';
       document.getElementById('novaOrganistaAniversario').value = '';
@@ -2362,7 +2569,7 @@
       atualizarTudo();
     };
 
-    // Calendário (DATA unificada: 13/12 dom)
+    // Calendário filtrado pela Comum Congregação selecionada
     function infoData(dataISO) {
       const [ano, mes, dia] = dataISO.split('-').map(Number);
       const dt = new Date(ano, mes - 1, dia);
@@ -2377,7 +2584,7 @@
       };
     }
 
-    function garantirDiasDoMes(anoStr, mesStr) {
+    function garantirDiasDoMes(anoStr, mesStr, comumAlvo = comumAtiva) {
       const ano = parseInt(anoStr, 10);
       const mes = parseInt(mesStr, 10);
       const totalDias = new Date(ano, mes, 0).getDate();
@@ -2387,7 +2594,7 @@
         const dt = new Date(ano, mes - 1, d);
         const ddd = diasSemana[dt.getDay()];
         const dataISO = `${anoStr}-${mesStr}-${String(d).padStart(2, '0')}`;
-        const existentes = sharedData.escala.filter(i => i.dataISO === dataISO);
+        const existentes = sharedData.escala.filter(i => (i.comum || COMUM_PADRAO) === comumAlvo && i.dataISO === dataISO);
 
         if (existentes.length === 0) {
           const evsDia = sharedData.eventos.filter(e => e.dia === ddd);
@@ -2395,6 +2602,7 @@
             evsDia.forEach((ev, idx) => {
               sharedData.escala.push({
                 id: `${dataISO}-${idx}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+                comum: comumAlvo,
                 dataISO,
                 ordem: idx,
                 evento: `${ev.nome} (${formatarHorario24h(ev.horario)})`,
@@ -2405,6 +2613,7 @@
           } else {
             sharedData.escala.push({
               id: `${dataISO}-0-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+              comum: comumAlvo,
               dataISO,
               ordem: 0,
               evento: '',
@@ -2422,8 +2631,8 @@
       fecharPopoverFiltro();
       const ano = document.getElementById('selecionarAno').value;
       const mes = document.getElementById('selecionarMes').value;
-      if (garantirDiasDoMes(ano, mes)) {
-        salvarDados(`📅 Mês aberto: ${nomesMeses[mes]}/${ano}`);
+      if (garantirDiasDoMes(ano, mes, comumAtiva)) {
+        salvarDados(`📅 Mês aberto (${comumAtiva}): ${nomesMeses[mes]}/${ano}`);
       }
       window.limparFiltrosExcel();
     };
@@ -2444,13 +2653,14 @@
       const inf = infoData(refItem.dataISO);
       sharedData.escala.splice(idx + 1, 0, {
         id: `${refItem.dataISO}-extra-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        comum: refItem.comum || comumAtiva,
         dataISO: refItem.dataISO,
         ordem: (refItem.ordem || 0) + 1,
         evento: '',
         meiaHora: '',
         culto: ''
       });
-      salvarDados(`➕ Linha extra adicionada em ${inf.dataUnificada}`);
+      salvarDados(`➕ Linha extra em ${inf.dataUnificada} (${comumAtiva})`);
       renderCalendario();
     };
 
@@ -2458,15 +2668,16 @@
       const item = sharedData.escala.find(i => String(i.id) === String(id));
       if (!item) return;
       const inf = infoData(item.dataISO);
-      const mesmoDia = sharedData.escala.filter(i => i.dataISO === item.dataISO);
+      const itemComum = item.comum || comumAtiva;
+      const mesmoDia = sharedData.escala.filter(i => (i.comum || COMUM_PADRAO) === itemComum && i.dataISO === item.dataISO);
       if (mesmoDia.length > 1) {
         sharedData.escala = sharedData.escala.filter(i => String(i.id) !== String(id));
-        salvarDados(`➖ Linha extra removida de ${inf.dataUnificada}`);
+        salvarDados(`➖ Linha removida de ${inf.dataUnificada} (${itemComum})`);
       } else {
         item.evento = '';
         item.meiaHora = '';
         item.culto = '';
-        salvarDados(`🧹 Dia ${inf.dataUnificada} limpo`);
+        salvarDados(`🧹 Dia ${inf.dataUnificada} limpo (${itemComum})`);
       }
       renderCalendario();
     };
@@ -2491,7 +2702,7 @@
         const novoVal = campo === 'evento' ? normalizarTextoEvento24h(valor) : valor;
         item[campo] = novoVal;
         const nomeCampo = campo === 'evento' ? 'Evento' : (campo === 'meiaHora' ? 'Meia Hora' : 'Culto');
-        salvarDados(`📅 ${inf.dataUnificada} (${nomeCampo}): ${novoVal || 'em branco'}`);
+        salvarDados(`📅 ${comumAtiva} • ${inf.dataUnificada} (${nomeCampo}): ${novoVal || 'em branco'}`);
         renderCalendario();
       }
     };
@@ -2562,7 +2773,7 @@
       const mesSel = document.getElementById('selecionarMes').value;
       const itensDoMes = sharedData.escala.filter(i => {
         const inf = infoData(i.dataISO);
-        return inf.ano === anoSel && inf.mes === mesSel;
+        return (i.comum || COMUM_PADRAO) === comumAtiva && inf.ano === anoSel && inf.mes === mesSel;
       });
 
       opcoesDisponiveisPopover = obterValoresColunaNoMes(itensDoMes, coluna);
@@ -2673,6 +2884,7 @@
       const anoSel = document.getElementById('selecionarAno').value;
       const mesSel = document.getElementById('selecionarMes').value;
 
+      document.getElementById('printComumTitulo').textContent = comumAtiva;
       document.getElementById('printMesTitulo').textContent = `${nomesMeses[mesSel]} / ${anoSel}`;
 
       sharedData.escala.sort((a, b) => {
@@ -2682,7 +2894,7 @@
 
       const itensDoMes = sharedData.escala.filter(i => {
         const inf = infoData(i.dataISO);
-        return inf.ano === anoSel && inf.mes === mesSel;
+        return (i.comum || COMUM_PADRAO) === comumAtiva && inf.ano === anoSel && inf.mes === mesSel;
       });
 
       atualizarIndicadoresCabeçalho();
@@ -2691,7 +2903,9 @@
       const contagemData = {};
       itensDoMes.forEach(i => contagemData[i.dataISO] = (contagemData[i.dataISO] || 0) + 1);
 
-      const apelidosCadastrados = [...new Set(sharedData.organistas.map(o => obterApelidoExibicao(o)).filter(Boolean))]
+      // Filtra somente as organistas cadastradas na Comum selecionada no topo
+      const organistasDaComum = sharedData.organistas.filter(o => (o.comum || COMUM_PADRAO) === comumAtiva);
+      const apelidosDaComum = [...new Set(organistasDaComum.map(o => obterApelidoExibicao(o)).filter(Boolean))]
         .sort((a, b) => a.localeCompare(b, 'pt-BR'));
 
       tbody.innerHTML = '';
@@ -2716,13 +2930,13 @@
           `<option value="${e.replace(/"/g, '&quot;')}" ${e === evNorm ? 'selected' : ''}>${e}</option>`
         ).join('');
 
-        const listaMeia = [...apelidosCadastrados];
+        const listaMeia = [...apelidosDaComum];
         if (meiaVal && !listaMeia.includes(meiaVal)) listaMeia.unshift(meiaVal);
         const optMeia = listaMeia.map(ap =>
           `<option value="${ap}" ${ap === meiaVal ? 'selected' : ''}>${ap}</option>`
         ).join('');
 
-        const listaCulto = [...apelidosCadastrados];
+        const listaCulto = [...apelidosDaComum];
         if (cultoVal && !listaCulto.includes(cultoVal)) listaCulto.unshift(cultoVal);
         const optCulto = listaCulto.map(ap =>
           `<option value="${ap}" ${ap === cultoVal ? 'selected' : ''}>${ap}</option>`
@@ -2790,20 +3004,21 @@
 
         area.classList.remove('printing-mode', 'hide-empty-rows');
 
+        const nomeArquivo = `rodizio-${comumAtiva.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.png`;
         canvas.toBlob(async (blob) => {
-          const file = new File([blob], 'rodizio-organistas.png', { type: 'image/png' });
+          const file = new File([blob], nomeArquivo, { type: 'image/png' });
           if (navigator.canShare && navigator.canShare({ files: [file] })) {
             await navigator.share({
               files: [file],
-              title: 'Rodízio de Organistas',
-              text: 'Rodízio de Organistas'
+              title: `Rodízio de Organistas - ${comumAtiva}`,
+              text: `Rodízio de Organistas - ${comumAtiva}`
             });
           } else {
             const link = document.createElement('a');
-            link.download = 'rodizio-organistas.png';
+            link.download = nomeArquivo;
             link.href = canvas.toDataURL('image/png');
             link.click();
-            window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent('Segue o Rodízio de Organistas.')}`, '_blank');
+            window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(`Segue o Rodízio de Organistas - ${comumAtiva}.`)}`, '_blank');
           }
         }, 'image/png');
       } catch (err) {
@@ -2816,6 +3031,8 @@
       window.aplicarTema();
       atualizarVersaoVisual();
       renderNotificacoes();
+      renderSeletoresComum();
+      renderComuns();
       renderOrganistas();
       renderEventos();
       renderCalendario();
